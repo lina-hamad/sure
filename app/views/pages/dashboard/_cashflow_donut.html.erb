@@ -1,6 +1,6 @@
 <%# locals: (cashflow_data:, accounts:, accessible_account_ids:, view_params:) %>
 <%
-  pill_button_class = "inline-flex items-center gap-1.5 bg-container border border-secondary font-medium rounded-lg pl-3 pr-2 py-2 text-sm cursor-pointer text-primary hover:bg-container-inset-hover focus:outline-hidden focus:ring-0 whitespace-nowrap"
+  pill_button_class = "inline-flex items-center gap-1.5 bg-container border border-secondary font-medium rounded-lg ps-3 pe-2 py-2 text-sm cursor-pointer text-primary hover:bg-container-inset-hover focus:outline-hidden focus:ring-0 whitespace-nowrap"
   selected_account_ids = cashflow_data[:account_ids] || accounts.map { |a| a.id.to_s }
   all_accounts_selected = selected_account_ids.size == accounts.size
   # TransactionsController falls back to the user's full accessible-accounts
@@ -138,7 +138,7 @@
             <div class="w-16 @2xl:w-40">
               <p><%= group[:label] %><span class="text-subdued mx-1">&middot;</span><%= group[:segments].size %></p>
             </div>
-            <div class="ml-auto text-right flex items-center gap-6">
+            <div class="ms-auto text-end flex items-center gap-6">
               <div class="w-16 @2xl:w-40">
                 <p class="privacy-sensitive normal-case text-primary"><%= format_money Money.new(group[:total], cashflow_data[:currency]) %></p>
               </div>
@@ -173,7 +173,7 @@
                     </div>
                     <span class="text-sm font-medium text-primary truncate"><%= segment[:name] %></span>
                   </div>
-                  <div class="flex items-center gap-4 flex-shrink-0 text-right">
+                  <div class="flex items-center gap-4 flex-shrink-0 text-end">
                     <span class="text-sm font-medium text-primary whitespace-nowrap privacy-sensitive"><%= format_money Money.new(segment[:amount], segment[:currency]) %></span>
                     <span class="text-sm text-secondary whitespace-nowrap w-10 @2xl:w-15 privacy-sensitive"><%= segment[:percentage] %>%</span>
                   </div>

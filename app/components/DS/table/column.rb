@@ -65,7 +65,7 @@ class DS::Table::Column < DesignSystemComponent
   private
     def alignment_classes
       class_names(
-        @align == :right ? "text-right" : "text-left",
+        @align == :right ? "text-end" : "text-start",
         ("tabular-nums whitespace-nowrap" if @numeric)
       )
     end

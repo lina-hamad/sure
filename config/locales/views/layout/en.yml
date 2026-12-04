@@ -22,6 +22,7 @@ en:
         transactions: Transactions
         zakat: Zakat
     auth:
+      language: Language
       existing_account: Already have an account?
       no_account: New to %{product_name}?
       sign_in: Sign in

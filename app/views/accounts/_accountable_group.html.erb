@@ -28,7 +28,7 @@
           <% end %>
         </div>
 
-        <div class="ml-auto text-right shrink-0">
+        <div class="ms-auto text-end shrink-0">
           <%= tag.p format_money(account_group.total_money), class: "text-sm font-medium text-primary whitespace-nowrap privacy-sensitive" %>
           <% group_version = sidebar_sparkline_versions(Current.family)[account_group.accountable_type] %>
           <%= tag.div id: sidebar_sparkline_wrapper_id(copy, "total", group_version), data: kept_element_data do %>
@@ -36,7 +36,7 @@
                                 src: accountable_sparkline_path(account_group.key, v: group_version),
                                 loading: "lazy",
                                 data: sparkline_frame_data do %>
-              <div class="flex items-center w-8 h-4 ml-auto">
+              <div class="flex items-center w-8 h-4 ms-auto">
                 <div class="w-6 h-px bg-loader"></div>
               </div>
             <% end %>
@@ -100,7 +100,7 @@
             <%= tag.p account.short_subtype_label, class: "text-sm text-secondary truncate" %>
           </div>
 
-          <div class="ml-auto text-right grow h-10">
+          <div class="ms-auto text-end grow h-10">
             <%= tag.p format_money(account.balance_money), class: "text-sm font-medium text-primary whitespace-nowrap privacy-sensitive" %>
             <% account_version = sidebar_sparkline_versions(Current.family)[account.id] %>
             <%= tag.div id: sidebar_sparkline_wrapper_id(copy, account.id, account_version), data: kept_element_data do %>
@@ -108,7 +108,7 @@
                                   src: sparkline_account_path(account, v: account_version),
                                   loading: "lazy",
                                   data: sparkline_frame_data do %>
-                <div class="flex items-center w-8 h-4 ml-auto">
+                <div class="flex items-center w-8 h-4 ms-auto">
                   <div class="w-6 h-px bg-loader"></div>
                 </div>
               <% end %>

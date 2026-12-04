@@ -1,0 +1,31 @@
+---
+ar:
+  helpers:
+    label:
+      user:
+        invite_code: رمز الدعوة
+    submit:
+      user:
+        create: متابعة
+  registrations:
+    closed: التسجيل مغلق حالياً.
+    create:
+      failure: حدثت مشكلة أثناء التسجيل.
+      invalid_invite_code: رمز الدعوة غير صالح، حاول مرة أخرى.
+      success: تم تسجيلك بنجاح.
+    new:
+      invitation_message: "دعاك %{inviter} للانضمام بصفة %{role}"
+      join_family_title: الانضمام إلى %{moniker} %{family}
+      role_admin: مسؤول
+      role_guest: ضيف
+      role_member: عضو
+      submit: إنشاء الحساب
+      title: أنشئ حسابك
+      welcome_body: للبدء، أنشئ حساباً جديداً. بعدها يمكنك ضبط بقية الإعدادات من داخل التطبيق.
+      welcome_title: أهلاً بك في %{product_name} المستضاف ذاتياً!
+      password_placeholder: أدخل كلمة المرور
+      password_requirements:
+        length: 8 أحرف على الأقل
+        case: أحرف كبيرة وصغيرة
+        number: رقم (0-9)
+        special: "رمز خاص (! @ # $ % وغيرها)"

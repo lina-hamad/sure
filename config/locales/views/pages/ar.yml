@@ -1,0 +1,142 @@
+---
+ar:
+  pages:
+    feedback:
+      title: ملاحظات
+      heading: أرسل ملاحظاتك
+    changelog:
+      title: ما الجديد
+    privacy:
+      title: سياسة الخصوصية
+      heading: سياسة الخصوصية
+    terms:
+      title: شروط الخدمة
+      heading: شروط الخدمة
+    dashboard:
+      welcome: "أهلاً بعودتك، %{name}"
+      subtitle: "إليك ما يحدث في أموالك"
+      new: "جديد"
+      sections_aria_label: "أقسام لوحة التحكم"
+      toggle_section: "إظهار أو إخفاء القسم"
+      customize:
+        start: "تخصيص"
+        done: "تم"
+        hide: "إخفاء %{title}"
+        hidden_title: "عناصر مخفية"
+        hidden_description: "أعد إضافة عنصر إلى لوحة التحكم."
+        none_hidden: "كل العناصر ظاهرة. أخفِ أي عنصر بزر العين."
+        all_hidden_title: "كل العناصر مخفية"
+        all_hidden_description: "خصّص لوحة التحكم لإعادة العناصر."
+      widget_size:
+        label: "ضبط الحجم"
+        width_label: "العرض"
+        half: "نصف"
+        full: "كامل"
+        height_label: "الارتفاع"
+        compact: "مضغوط"
+        auto: "تلقائي"
+        tall: "طويل"
+      net_worth_chart:
+        data_not_available: لا تتوفر بيانات للفترة المحددة
+        title: صافي الثروة
+      no_account_empty_state:
+        new_account: حساب جديد
+        no_account_subtitle: لم تُضف أي حسابات بعد، فلا توجد بيانات لعرضها. أضف حساباتك الأولى لترى بيانات لوحة التحكم.
+        no_account_title: لا توجد حسابات بعد
+      balance_sheet:
+        title: "الميزانية"
+        no_items: "لا توجد %{name} بعد"
+        add_accounts: "أضف حسابات %{name} لترى التفصيل الكامل"
+        no_asset: "لا توجد أصول بعد"
+        no_liability: "لا توجد التزامات بعد"
+        add_asset_accounts: "أضف حسابات أصولك لترى التفصيل الكامل"
+        add_liability_accounts: "أضف حسابات التزاماتك لترى التفصيل الكامل"
+        name: "الاسم"
+        weight: "النسبة"
+        value: "القيمة"
+        expand_all: "توسيع الكل"
+        collapse_all: "طي الكل"
+        classifications:
+          asset: "الأصول"
+          liability: "الالتزامات"
+      insights_feed:
+        title: "الرؤى"
+      cashflow_sankey:
+        loading: "جارٍ تحميل التدفق النقدي…"
+        load_error: "تعذّر تحميل التدفق النقدي. حاول مرة أخرى."
+        retry: "حاول مجدداً"
+        title: "التدفق النقدي"
+        zoom_out: "العودة للتدفق الكامل"
+        no_data_title: "لا توجد بيانات تدفق نقدي لهذه الفترة"
+        no_data_description: "أضف معاملات لعرض التدفق النقدي أو وسّع الفترة الزمنية"
+        add_transaction: "إضافة معاملة"
+      no_accounts:
+        title: "لا توجد حسابات بعد"
+        description: "أضف حسابات لعرض صافي الثروة"
+        add_account: "إضافة حساب"
+      outflows_donut:
+        title: "المصروفات"
+        total_outflows: "إجمالي المصروفات"
+        categories: "الفئات"
+        value: "القيمة"
+        weight: "النسبة"
+      cashflow_donut:
+        title: "حلقات التدفق النقدي"
+        date_range: "%{start_date} إلى %{end_date}"
+        month_picker_aria_label: "اختر الشهر"
+        filter_accounts: "تصفية الحسابات (%{count})"
+        filter_accounts_all: "كل الحسابات"
+        search_accounts: "ابحث في الحسابات"
+        apply: "تطبيق"
+        no_data: "لا يوجد تدفق نقدي لهذا الشهر"
+        spent: "المصروف"
+        of_income: "من دخل %{amount}"
+        left_amount: "متبقٍ %{amount}"
+        over_amount: "تجاوز بمقدار %{amount}"
+        left: "المتبقي للإنفاق"
+        over: "تجاوز الدخل"
+        inflows: "الداخل"
+        outflows: "الخارج"
+        weight: "النسبة"
+      investment_summary:
+        title: "الاستثمارات"
+        total_return: "إجمالي العائد"
+        holding: "الحيازة"
+        weight: "النسبة"
+        value: "القيمة"
+        return: "العائد"
+        period_activity: "نشاط %{period}"
+        contributions: "الإيداعات"
+        withdrawals: "السحوبات"
+        trades: "الصفقات"
+        no_investments: "لا توجد حسابات استثمار"
+        add_investment: "أضف حساب استثمار لمتابعة محفظتك"
+      money_flow:
+        title: "الداخل والخارج"
+        date_range: "%{start_date} إلى %{end_date}"
+        month_picker_aria_label: "اختر الشهر"
+        filter_accounts: "تصفية الحسابات (%{count})"
+        filter_accounts_all: "كل الحسابات"
+        search_accounts: "ابحث في الحسابات"
+        apply: "تطبيق"
+        balance: "صافي المعاملات"
+        chart_span: "آخر %{count} أشهر"
+        income: "الدخل"
+        expenses: "المصروفات"
+      spending_trend:
+        title: "الإنفاق"
+        date_range: "%{start_date} إلى %{end_date}"
+        month_picker_aria_label: "اختر الشهر"
+        compare_picker_aria_label: "اختر الأشهر للمقارنة"
+        compare_months:
+          zero: "مقارنة بالأشهر الماضية"
+          one: "مقارنة بالشهر الماضي"
+          two: "مقارنة بآخر شهرين"
+          few: "مقارنة بآخر %{count} أشهر"
+          many: "مقارنة بآخر %{count} شهراً"
+          other: "مقارنة بآخر %{count} شهر"
+        filter_categories: "تصفية الفئات (%{count})"
+        filter_categories_all: "كل الفئات"
+        search_categories: "ابحث في الفئات"
+        apply: "تطبيق"
+        no_data: "لا توجد بيانات إنفاق لهذا الشهر"

@@ -168,7 +168,7 @@ class DS::Dialog < DesignSystemComponent
     render DS::Button.new(
       variant: "icon",
       size: :sm,
-      class: "ml-auto shrink-0",
+      class: "ms-auto shrink-0",
       icon: "x",
       title: I18n.t("ds.dialog.close"),
       aria_label: I18n.t("ds.dialog.close"),

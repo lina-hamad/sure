@@ -6,7 +6,7 @@ class DS::DetailRowTest < ViewComponent::TestCase
 
     assert_selector "div.flex.justify-between.items-start"
     assert_selector "dt.text-secondary.text-sm", text: "Payee"
-    assert_selector "dd.text-primary.text-right.break-words", text: "Whole Foods"
+    assert_selector "dd.text-primary.text-end.break-words", text: "Whole Foods"
   end
 
   test "renders a value slot when the value needs its own markup" do
