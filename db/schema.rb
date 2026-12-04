@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -3176,14 +3176,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_200000) do
     t.uuid "user_id", null: false
     t.uuid "account_id", null: false
     t.string "category", null: false
-    t.decimal "zakatable_percentage", precision: 5, scale: 2
     t.decimal "due_amount", precision: 19, scale: 4
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_zakat_classifications_on_account_id"
     t.index ["user_id", "account_id"], name: "index_zakat_classifications_on_user_id_and_account_id", unique: true
     t.check_constraint "due_amount IS NULL OR due_amount >= 0::numeric", name: "chk_zakat_classifications_due_amount"
-    t.check_constraint "zakatable_percentage IS NULL OR zakatable_percentage >= 0::numeric AND zakatable_percentage <= 100::numeric", name: "chk_zakat_classifications_percentage"
   end
 
   create_table "zakat_profiles", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3194,7 +3192,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_200000) do
     t.string "manual_gold_price_currency"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "nisab_metal", default: "gold", null: false
+    t.decimal "manual_silver_price", precision: 19, scale: 4
+    t.string "manual_silver_price_currency"
+    t.boolean "deduct_debts", default: false, null: false
+    t.boolean "include_worn_jewelry", default: false, null: false
     t.index ["user_id"], name: "index_zakat_profiles_on_user_id", unique: true
+    t.check_constraint "nisab_metal::text = ANY (ARRAY['gold'::character varying, 'silver'::character varying]::text[])", name: "chk_zakat_profiles_nisab_metal"
   end
 
   add_foreign_key "account_providers", "accounts", on_delete: :cascade

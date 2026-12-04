@@ -29,7 +29,11 @@
     </div>
     <div class="flex justify-between gap-4 py-2">
       <dt class="text-secondary"><%= t(".debts") %></dt>
-      <dd class="text-primary tabular-nums privacy-sensitive">−<%= format_money(assessment.deductible_debts) %></dd>
+      <% if assessment.profile.deduct_debts? %>
+        <dd class="text-primary tabular-nums privacy-sensitive">−<%= format_money(assessment.deductible_debts) %></dd>
+      <% else %>
+        <dd class="text-secondary"><%= t(".debts_not_deducted") %></dd>
+      <% end %>
     </div>
     <div class="flex justify-between gap-4 py-2">
       <dt class="font-medium text-primary"><%= t(".net_base") %></dt>
@@ -37,10 +41,11 @@
     </div>
     <div class="flex justify-between gap-4 py-2">
       <dt class="text-secondary">
-        <%= t(".nisab", grams: Zakat::NISAB_GOLD_GRAMS) %>
-        <% if (quote = report.gold_quote) %>
+        <% metal = report.profile.nisab_metal %>
+        <%= t(".nisab.#{metal}", grams: Zakat::NISAB_GRAMS.fetch(metal)) %>
+        <% if (quote = report.quote) %>
           <span class="block text-xs">
-            <%= t(".gold_price.#{quote.source}", price: format_money(quote.per_gram), date: format_date(quote.date)) %>
+            <%= t(".price.#{quote.source}", price: format_money(quote.per_gram), date: format_date(quote.date)) %>
           </span>
         <% end %>
       </dt>

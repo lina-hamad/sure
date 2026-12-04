@@ -2,7 +2,8 @@
 # are documented in docs/zakat.md; keep the two in step.
 module Zakat
   RATE = BigDecimal("0.025")
-  NISAB_GOLD_GRAMS = 85
+  # Weight of pure metal whose value is the nisab for money.
+  NISAB_GRAMS = { "gold" => 85, "silver" => 595 }.freeze
   # A lunar (Hijri) year approximated in days.
   LUNAR_YEAR_DAYS = 354
 

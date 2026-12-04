@@ -22,6 +22,6 @@ class Zakat::ClassificationsController < ApplicationController
     end
 
     def classification_params
-      params.require(:zakat_classification).permit(:category, :zakatable_percentage, :due_amount)
+      params.require(:zakat_classification).permit(:category, :due_amount)
     end
 end

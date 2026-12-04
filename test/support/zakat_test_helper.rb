@@ -9,13 +9,14 @@ module ZakatTestHelper
     account.balances.create!(date: date, currency: account.currency, balance: amount, start_cash_balance: amount)
   end
 
-  # A manual gold price that puts the nisab at the given amount.
-  def profile_with_nisab(user, nisab)
-    Zakat::Profile.new(user: user, manual_gold_price: BigDecimal(nisab) / Zakat::NISAB_GOLD_GRAMS,
-                       manual_gold_price_currency: user.family.currency)
+  # A manual metal price that puts the nisab at the given amount.
+  def profile_with_nisab(user, nisab, metal: "gold")
+    Zakat::Profile.new(:user_id => user.id, :nisab_metal => metal,
+                       "manual_#{metal}_price" => BigDecimal(nisab) / Zakat::NISAB_GRAMS.fetch(metal),
+                       "manual_#{metal}_price_currency" => user.family.currency)
   end
 
-  def gold_quote_for_nisab(user, nisab)
-    Zakat::GoldPrice.quote(date: Date.current, currency: user.family.currency, profile: profile_with_nisab(user, nisab))
+  def quote_for_nisab(user, nisab, metal: "gold")
+    Zakat::MetalPrice.quote(date: Date.current, currency: user.family.currency, profile: profile_with_nisab(user, nisab, metal: metal))
   end
 end

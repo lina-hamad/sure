@@ -17,21 +17,21 @@ class Zakat::Report
   end
 
   def assessment
-    @assessment ||= Zakat::Assessment.new(user: user, date: hawl.assess_on)
+    @assessment ||= Zakat::Assessment.new(user: user, date: hawl.assess_on, profile: profile)
   end
 
-  def gold_quote
-    return @gold_quote if defined?(@gold_quote)
+  def quote
+    return @quote if defined?(@quote)
 
-    @gold_quote = Zakat::GoldPrice.quote(date: hawl.assess_on, currency: assessment.currency, profile: profile)
+    @quote = Zakat::MetalPrice.quote(date: hawl.assess_on, currency: assessment.currency, profile: profile)
   end
 
   def nisab
-    assessment.nisab(gold_quote)
+    assessment.nisab(quote)
   end
 
   def zakat_due
-    assessment.zakat_due(gold_quote)
+    assessment.zakat_due(quote)
   end
 
   # Month-end estimates, newest first. Each month is measured against the same
@@ -39,10 +39,10 @@ class Zakat::Report
   def months
     @months ||= (1..MONTHS).map do |months_ago|
       date = (today << months_ago).end_of_month
-      month = Zakat::Assessment.new(user: user, date: date, accounts: assessment.accounts,
+      month = Zakat::Assessment.new(user: user, date: date, profile: profile, accounts: assessment.accounts,
                                     classifications: assessment.classifications)
 
-      Month.new(date: date, net_base: month.net_base, estimate: month.zakat_due(gold_quote), incomplete: month.incomplete?)
+      Month.new(date: date, net_base: month.net_base, estimate: month.zakat_due(quote), incomplete: month.incomplete?)
     end
   end
 end

@@ -2,7 +2,8 @@ class Zakat::Profile < ApplicationRecord
   belongs_to :user
 
   validates :user_id, uniqueness: true
-  validates :manual_gold_price, numericality: { greater_than: 0 }, allow_nil: true
+  validates :nisab_metal, inclusion: { in: Zakat::NISAB_GRAMS.keys }
+  validates :manual_gold_price, :manual_silver_price, numericality: { greater_than: 0 }, allow_nil: true
   validate :dates_not_in_future
 
   # The date the current lunar year is counted from.

@@ -5,16 +5,24 @@
 # Only accounts the user owns are assessed: Zakat is a personal duty, and an
 # account shared with someone is not their wealth.
 class Zakat::Assessment
-  # status: :zakatable, :exempt, :debt_deducted, :debt_deferred, :needs_info,
-  # :not_supported, :no_history or :missing_rate
+  # status: :zakatable, :exempt, :debt_deducted, :debt_deferred, :debt_ignored,
+  # :needs_info, :not_supported, :no_history or :missing_rate
   Line = Data.define(:account, :category, :classification, :status, :balance, :counted, :recorded)
 
-  attr_reader :user, :date, :currency
+  # Categories the user should be warned about, whatever they count for.
+  NOTICES = {
+    interest: %w[bond time_deposit],
+    life_insurance: %w[life_insurance],
+    company_zakat: %w[long_term]
+  }.freeze
 
-  def initialize(user:, date: Date.current, accounts: nil, classifications: nil)
+  attr_reader :user, :date, :currency, :profile
+
+  def initialize(user:, date: Date.current, profile: nil, accounts: nil, classifications: nil)
     @user = user
     @date = date
     @currency = user.family.currency
+    @profile = profile || user.zakat_profile || Zakat::Profile.new
     @accounts = accounts
     @classifications = classifications
   end
@@ -41,13 +49,17 @@ class Zakat::Assessment
     lines.any? { |line| line.status.in?(%i[needs_info no_history missing_rate]) }
   end
 
-  def nisab(gold_quote)
-    gold_quote && gold_quote.per_gram * Zakat::NISAB_GOLD_GRAMS
+  def notices
+    NOTICES.select { |_, categories| lines.any? { |line| line.category.in?(categories) } }.keys
+  end
+
+  def nisab(quote)
+    quote && quote.per_gram * Zakat::NISAB_GRAMS.fetch(quote.metal)
   end
 
   # nil when the nisab is unknown.
-  def zakat_due(gold_quote)
-    threshold = nisab(gold_quote)
+  def zakat_due(quote)
+    threshold = nisab(quote)
     return nil unless threshold
 
     net_base >= threshold ? net_base * Zakat::RATE : zero
@@ -97,14 +109,16 @@ class Zakat::Assessment
       # An overdrawn or overpaid account holds nothing to count.
       positive = [ amount, 0 ].max
 
+      return [ :debt_ignored, 0 ] if account.liability? && !profile.deduct_debts?
+
       case category
-      when nil then [ :needs_info, 0 ]
       when "not_supported" then [ :not_supported, 0 ]
-      when "long_term" then [ :zakatable, positive * classification.zakatable_percentage / 100 ]
+      when "jewelry_worn" then profile.include_worn_jewelry? ? [ :zakatable, positive ] : [ :exempt, 0 ]
       when *Zakat::Classification::ZAKATABLE then [ :zakatable, positive ]
       when *Zakat::Classification::EXEMPT then [ :exempt, 0 ]
       when "debt_deferred" then [ :debt_deferred, 0 ]
       when "debt_due" then evaluate_due_debt(account, classification, positive)
+      else [ :needs_info, 0 ]
       end
     end
 

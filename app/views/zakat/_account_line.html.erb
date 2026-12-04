@@ -28,22 +28,20 @@
     <p class="text-xs text-secondary"><%= t(".no_history") %></p>
   <% end %>
 
-  <%= render DS::Disclosure.new(title: t(".change"), align: :left, open: line.status == :needs_info) do %>
-    <%= styled_form_with scope: :zakat_classification, url: zakat_account_classification_path(account), method: :patch, namespace: dom_id(account), class: "space-y-3" do |f| %>
-      <%= f.select :category, zakat_category_options(account),
-            { label: t(".category"), include_blank: t(".use_default"), selected: line.classification&.category } %>
+  <%# While debts are not deducted, how a debt is classified changes nothing. %>
+  <% unless line.status == :debt_ignored %>
+    <%= render DS::Disclosure.new(title: t(".change"), align: :left, open: line.status == :needs_info) do %>
+      <%= styled_form_with scope: :zakat_classification, url: zakat_account_classification_path(account), method: :patch, namespace: dom_id(account), class: "space-y-3" do |f| %>
+        <%= f.select :category, zakat_category_options(account),
+              { label: t(".category"), include_blank: t(".use_default"), selected: line.classification&.category } %>
 
-      <% if account.accountable_type == "Investment" %>
-        <%= f.number_field :zakatable_percentage, label: t(".zakatable_percentage"), min: 0, max: 100, step: "0.01",
-              value: line.classification&.zakatable_percentage %>
+        <% if account.liability? %>
+          <%= f.number_field :due_amount, label: t(".due_amount", currency: account.currency), min: 0, step: "0.01",
+                value: line.classification&.due_amount %>
+        <% end %>
+
+        <%= f.submit t(".save") %>
       <% end %>
-
-      <% if account.liability? %>
-        <%= f.number_field :due_amount, label: t(".due_amount", currency: account.currency), min: 0, step: "0.01",
-              value: line.classification&.due_amount %>
-      <% end %>
-
-      <%= f.submit t(".save") %>
     <% end %>
   <% end %>
 <% end %>

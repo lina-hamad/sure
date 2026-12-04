@@ -15,12 +15,22 @@ class Zakat::ClassificationTest < ActiveSupport::TestCase
     assert classification.errors.of_kind?(:category, :inclusion)
   end
 
-  test "requires the zakatable share for long-term shares" do
-    account = create_zakat_account(Investment.new, balance: 100)
-    classification = Zakat::Classification.new(user: @user, account: account, category: "long_term")
+  test "settles investment subtypes whose name is enough" do
+    expected = { "gold_etf" => "gold_silver", "roth_ira" => "retirement", "fd" => "time_deposit",
+                 "corporate_bond" => "bond", "sgb" => "not_supported", "brokerage" => nil }
 
-    assert_not classification.valid?
-    assert classification.errors.of_kind?(:zakatable_percentage, :blank)
+    expected.each do |subtype, category|
+      account = create_zakat_account(Investment.new, balance: 100, subtype: subtype)
+
+      assert_equal [ category ], [ Zakat::Classification.default_category_for(account) ], subtype
+    end
+  end
+
+  test "knows every category it offers" do
+    known = Zakat::Classification::ZAKATABLE + Zakat::Classification::EXEMPT +
+      Zakat::Classification::DEBTS + %w[jewelry_worn not_supported]
+
+    assert_empty Zakat::Classification::ALLOWED.values.flatten.uniq - known
   end
 
   test "rejects an account the user does not own" do

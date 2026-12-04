@@ -7,8 +7,8 @@
     <p class="text-sm text-secondary mt-1"><%= t(".subtitle") %></p>
   </header>
 
-  <% if @report.gold_quote.nil? %>
-    <%= render DS::Alert.new(variant: :warning, message: t(".no_gold_price")) %>
+  <% if @report.quote.nil? %>
+    <%= render DS::Alert.new(variant: :warning, message: t(".no_metal_price")) %>
   <% end %>
   <% if hawl.status == :not_set %>
     <%= render DS::Alert.new(variant: :info, message: t(".no_hawl_date")) %>
@@ -18,6 +18,9 @@
   <% end %>
   <% if assessment.incomplete? %>
     <%= render DS::Alert.new(variant: :warning, message: t(".incomplete")) %>
+  <% end %>
+  <% assessment.notices.each do |notice| %>
+    <%= render DS::Alert.new(variant: :warning, message: t(".notices.#{notice}")) %>
   <% end %>
 
   <%= render "zakat/summary", report: @report %>

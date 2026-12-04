@@ -5,7 +5,7 @@ class Zakat::AssessmentTest < ActiveSupport::TestCase
 
   setup do
     @user = users(:empty)
-    @quote = gold_quote_for_nisab(@user, 7000)
+    @quote = quote_for_nisab(@user, 7000)
   end
 
   test "charges 2.5% of cash at or above the nisab" do
@@ -20,28 +20,51 @@ class Zakat::AssessmentTest < ActiveSupport::TestCase
     assert_equal Money.new(0, "USD"), assessment.zakat_due(@quote)
   end
 
+  test "measures the nisab in the metal of the quote" do
+    create_zakat_account(Depository.new, balance: 6500)
+    silver = quote_for_nisab(@user, 595, metal: "silver")
+
+    assert_equal Money.new(595, "USD"), assessment.nisab(silver)
+    assert_equal Money.new(162.5, "USD"), assessment.zakat_due(silver)
+  end
+
+  test "ignores debts unless the user chooses to deduct them" do
+    create_zakat_account(Depository.new, balance: 12_000)
+    create_zakat_account(CreditCard.new, balance: 2000)
+    create_zakat_account(Loan.new, balance: 5000)
+
+    result = assessment
+
+    assert_equal Money.new(12_000, "USD"), result.net_base
+    assert_not result.incomplete?
+  end
+
   test "deducts only the part of a loan that is due now" do
     create_zakat_account(Depository.new, balance: 12_000)
     loan = create_zakat_account(Loan.new, balance: 21_000)
     classify(loan, "debt_due", due_amount: 1000)
 
-    assert_equal Money.new(1000, "USD"), assessment.deductible_debts
-    assert_equal Money.new(275, "USD"), assessment.zakat_due(@quote)
+    result = assessment(profile: deducting_debts)
+
+    assert_equal Money.new(1000, "USD"), result.deductible_debts
+    assert_equal Money.new(275, "USD"), result.zakat_due(@quote)
   end
 
-  test "deducts a whole credit card balance by default" do
+  test "deducts a whole credit card balance when debts are deducted" do
     create_zakat_account(Depository.new, balance: 12_000)
     create_zakat_account(CreditCard.new, balance: 2000)
 
-    assert_equal Money.new(10_000, "USD"), assessment.net_base
+    assert_equal Money.new(10_000, "USD"), assessment(profile: deducting_debts).net_base
   end
 
-  test "leaves a loan out and flags it until the due amount is known" do
+  test "flags a loan until the due amount is known when debts are deducted" do
     create_zakat_account(Depository.new, balance: 12_000)
     create_zakat_account(Loan.new, balance: 5000)
 
-    assert_equal Money.new(12_000, "USD"), assessment.net_base
-    assert assessment.incomplete?
+    result = assessment(profile: deducting_debts)
+
+    assert_equal Money.new(12_000, "USD"), result.net_base
+    assert result.incomplete?
   end
 
   test "does not guess about property or ordinary investments" do
@@ -63,17 +86,42 @@ class Zakat::AssessmentTest < ActiveSupport::TestCase
     assert_equal Money.new(80_000, "USD"), assessment.zakatable_total
   end
 
-  test "counts the zakatable share of long-term shares" do
+  test "does not count long-term shares, receivables or term deposits" do
     shares = create_zakat_account(Investment.new, balance: 50_000, subtype: "brokerage")
-    classify(shares, "long_term", zakatable_percentage: 40)
+    owed = create_zakat_account(OtherAsset.new, balance: 3000)
+    create_zakat_account(Depository.new, balance: 9000, subtype: "cd")
+    classify(shares, "long_term")
+    classify(owed, "receivable")
 
-    assert_equal Money.new(20_000, "USD"), assessment.zakatable_total
+    result = assessment
+
+    assert_equal %i[exempt exempt exempt], result.lines.map(&:status)
+    assert_equal %i[interest company_zakat], result.notices
   end
 
-  test "marks retirement accounts as not supported" do
+  test "does not count retirement or life insurance before they are received" do
     create_zakat_account(Investment.new, balance: 50_000, subtype: "401k")
+    create_zakat_account(Investment.new, balance: 20_000, subtype: "life_insurance")
 
-    assert_equal [ :not_supported ], assessment.lines.map(&:status)
+    result = assessment
+
+    assert_equal %i[exempt exempt], result.lines.map(&:status)
+    assert_equal [ :life_insurance ], result.notices
+  end
+
+  test "counts worn jewelry only when the user chooses to" do
+    jewelry = create_zakat_account(OtherAsset.new, balance: 4000)
+    classify(jewelry, "jewelry_worn")
+
+    assert_equal Money.new(0, "USD"), assessment.zakatable_total
+    assert_equal Money.new(4000, "USD"), assessment(profile: Zakat::Profile.new(include_worn_jewelry: true)).zakatable_total
+  end
+
+  test "asks again about an account saved with a category that no longer exists" do
+    account = create_zakat_account(OtherAsset.new, balance: 4000)
+    classify(account, "receivable").update_column(:category, "doubtful_receivable")
+
+    assert_equal [ :needs_info ], assessment.lines.map(&:status)
   end
 
   test "reads balances at the assessment date and follows later corrections" do
@@ -133,8 +181,12 @@ class Zakat::AssessmentTest < ActiveSupport::TestCase
   end
 
   private
-    def assessment(date: Date.current)
-      Zakat::Assessment.new(user: @user, date: date)
+    def assessment(date: Date.current, profile: nil)
+      Zakat::Assessment.new(user: @user, date: date, profile: profile)
+    end
+
+    def deducting_debts
+      Zakat::Profile.new(deduct_debts: true)
     end
 
     def classify(account, category, **attributes)
