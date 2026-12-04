@@ -55,6 +55,15 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     assert_select ".translation_missing", count: 0
   end
 
+  test "switches language and keeps the same address" do
+    patch user_path(@user), params: { user: { locale: "ar", redirect_to: "zakat" } }
+
+    assert_redirected_to zakat_path
+    follow_redirect!
+    assert_select "html[dir=rtl]"
+    assert_equal "ar", @user.reload.locale
+  end
+
   test "has an Arabic text for every English one" do
     keys = ->(locale) { flat_keys(YAML.load_file(Rails.root.join("config/locales/views/zakat/#{locale}.yml"))[locale]) }
     plural_forms = /\.(zero|two|few|many)\z/

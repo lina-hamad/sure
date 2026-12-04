@@ -2,9 +2,25 @@
 <% hawl = @report.hawl %>
 
 <div class="space-y-4 pb-6 lg:pb-12">
-  <header>
-    <h1 class="text-2xl font-semibold text-primary"><%= t(".title") %></h1>
-    <p class="text-sm text-secondary mt-1"><%= t(".subtitle") %></p>
+  <header class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold text-primary"><%= t(".title") %></h1>
+      <p class="text-sm text-secondary mt-1"><%= t(".subtitle") %></p>
+    </div>
+
+    <%# Saves the user's language, so the same address and the rest of the app follow it.
+        Turbo is off because the page direction lives on <html>, which Turbo keeps. %>
+    <nav class="flex gap-1" aria-label="<%= t("layouts.auth.language") %>">
+      <% { "en" => "English", "ar" => "العربية" }.each do |locale, name| %>
+        <%= render DS::Button.new(
+              text: name, lang: locale, size: :sm,
+              variant: I18n.locale.to_s == locale ? :secondary : :ghost,
+              href: user_path(Current.user), method: :patch,
+              params: { user: { locale: locale, redirect_to: "zakat" } },
+              form: { data: { turbo: false } }
+            ) %>
+      <% end %>
+    </nav>
   </header>
 
   <% if @report.quote.nil? %>
