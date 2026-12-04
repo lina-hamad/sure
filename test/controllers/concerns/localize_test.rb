@@ -13,6 +13,23 @@ class LocalizeTest < ActionDispatch::IntegrationTest
     assert_select "button", text: /Войти/i
   end
 
+  test "renders Arabic right to left and keeps the language picked before sign-in" do
+    get new_session_url(locale: "ar")
+    assert_response :success
+    assert_select "html[lang=ar][dir=rtl]"
+    assert_select "button", text: /تسجيل الدخول/
+
+    get new_registration_url
+    assert_response :success
+    assert_select "html[dir=rtl]"
+    assert_select "h2, h1, button, input[type=submit]", text: /إنشاء الحساب|أنشئ حسابك/
+  end
+
+  test "keeps left to right for English" do
+    get new_session_url(locale: "en")
+    assert_select "html[lang=en][dir=ltr]"
+  end
+
   test "uses Accept-Language for onboarding when user locale is not set" do
     sign_in users(:family_admin)
 

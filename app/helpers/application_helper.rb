@@ -52,19 +52,26 @@ module ApplicationHelper
     end
   end
 
+  DIRECTIONAL_ICONS = %w[
+    arrow-left arrow-right chevron-left chevron-right chevrons-left chevrons-right
+    arrow-left-right move-left move-right undo-2 redo-2 log-out log-in
+  ].freeze
+
   def icon(key, size: "md", color: "default", custom: false, as_button: false, **opts)
     extra_classes = opts.delete(:class)
     sizes = { xs: "w-3 h-3", sm: "w-4 h-4", md: "w-5 h-5", lg: "w-6 h-6", xl: "w-7 h-7", "2xl": "w-8 h-8" }
     colors = { default: "text-secondary", white: "text-inverse", success: "text-success", warning: "text-warning", destructive: "text-destructive", info: "text-info", current: "text-current" }
 
+    resolved_key = normalize_icon_key(key)
+
     icon_classes = class_names(
       "shrink-0",
       sizes[size.to_sym],
       colors[color.to_sym],
+      # Arrows and chevrons point the reading direction, so mirror them in RTL locales.
+      { "rtl:-scale-x-100" => DIRECTIONAL_ICONS.include?(resolved_key.to_s) },
       extra_classes
     )
-
-    resolved_key = normalize_icon_key(key)
 
     if custom
       inline_svg_tag("#{resolved_key}.svg", class: icon_classes, **opts)

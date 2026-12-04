@@ -21,6 +21,7 @@ ar:
         goals: الأهداف
         transactions: المعاملات
     auth:
+      language: اللغة
       existing_account: لديك حساب بالفعل؟
       no_account: جديد على %{product_name}؟
       sign_in: تسجيل الدخول

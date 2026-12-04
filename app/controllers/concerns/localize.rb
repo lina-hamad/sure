@@ -9,7 +9,7 @@ module Localize
 
   private
     def switch_locale(&action)
-      locale = locale_from_param || locale_from_user || locale_from_accept_language || locale_from_family || I18n.default_locale
+      locale = locale_from_param || locale_from_user || locale_from_session || locale_from_accept_language || locale_from_family || I18n.default_locale
       I18n.with_locale(locale, &action)
     end
 
@@ -108,7 +108,20 @@ module Localize
       return unless params[:locale].is_a?(String) && params[:locale].present?
 
       locale = params[:locale].to_sym
-      locale if I18n.available_locales.include?(locale)
+      return unless I18n.available_locales.include?(locale)
+
+      # Remember a language picked before signing in (the auth pages' language switch),
+      # so the next signed-out page and sign-up keep it.
+      session[:locale] = locale.to_s
+      locale
+    end
+
+    def locale_from_session
+      locale = session[:locale]
+      return if locale.blank?
+
+      locale_sym = locale.to_sym
+      locale_sym if I18n.available_locales.include?(locale_sym)
     end
 
     def switch_timezone(&action)

@@ -1,0 +1,33 @@
+---
+ar:
+  sessions:
+    create:
+      invalid_credentials: البريد الإلكتروني أو كلمة المرور غير صحيحة.
+      local_login_disabled: تسجيل الدخول بكلمة المرور معطّل. يرجى استخدام الدخول الموحّد.
+      account_deactivated: تم تعطيل هذا الحساب. يرجى التواصل مع المسؤول.
+    destroy:
+      logout_successful: تم تسجيل خروجك بنجاح.
+    post_logout:
+      logout_successful: تم تسجيل خروجك بنجاح.
+    failure:
+      failed: تعذّرت المصادقة.
+      sso_provider_unavailable: "مزوّد الدخول الموحّد غير متاح حالياً. حاول لاحقاً أو تواصل مع المسؤول."
+      sso_invalid_response: "وصل رد غير صالح من مزوّد الدخول الموحّد. حاول مرة أخرى."
+      sso_failed: "فشلت المصادقة عبر الدخول الموحّد. حاول مرة أخرى."
+    new:
+      email: البريد الإلكتروني
+      email_placeholder: you@example.com
+      forgot_password: نسيت كلمة المرور؟
+      password: كلمة المرور
+      submit: تسجيل الدخول
+      title: Sure
+      password_placeholder: أدخل كلمة المرور
+      openid_connect: الدخول عبر OpenID Connect
+      oidc: الدخول عبر OpenID Connect
+      google_auth_connect: الدخول عبر Google
+      local_login_admin_only: تسجيل الدخول المحلي متاح للمسؤولين فقط.
+      passkey_button: الدخول بمفتاح المرور
+      passkey_unsupported: هذا المتصفح لا يدعم مفاتيح المرور.
+      no_auth_methods_enabled: لا توجد طريقة تسجيل دخول مفعّلة حالياً. يرجى التواصل مع المسؤول.
+      demo_banner_title: "وضع العرض التجريبي"
+      demo_banner_message: "هذه بيئة تجريبية، وبيانات الدخول معبّأة مسبقاً للتسهيل. يرجى عدم إدخال معلومات حقيقية أو حساسة."
