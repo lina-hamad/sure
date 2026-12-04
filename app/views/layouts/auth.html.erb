@@ -34,6 +34,12 @@
         </div>
       </div>
 
+      <nav class="flex justify-center gap-3 text-sm text-secondary mt-6" aria-label="<%= t("layouts.auth.language") %>">
+        <%= link_to "English", url_for(request.query_parameters.merge(locale: "en")), lang: "en", class: class_names("hover:text-primary", "text-primary font-medium" => I18n.locale == :en) %>
+        <span aria-hidden="true">·</span>
+        <%= link_to "العربية", url_for(request.query_parameters.merge(locale: "ar")), lang: "ar", class: class_names("hover:text-primary", "text-primary font-medium" => I18n.locale == :ar) %>
+      </nav>
+
       <%= render "layouts/shared/footer" %>
     </div>
   </div>
