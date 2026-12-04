@@ -174,8 +174,16 @@ module LanguagesHelper
     "nl",   # Dutch
     "hu",   # Hungarian
     "vi",   # Vietnamese
-    "uk"    # Ukrainian
+    "uk",   # Ukrainian
+    "ar"    # Arabic
   ].freeze
+
+  # Locales whose script is written right to left; the layout sets `dir="rtl"` for them.
+  RTL_LOCALES = %w[ar].freeze
+
+  def text_direction(locale = I18n.locale)
+    RTL_LOCALES.include?(locale.to_s.split("-").first) ? "rtl" : "ltr"
+  end
 
   COUNTRY_MAPPING = {
     AF: "🇦🇫 Afghanistan",

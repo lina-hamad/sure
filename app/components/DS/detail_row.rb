@@ -68,7 +68,7 @@ class DS::DetailRow < DesignSystemComponent
   # all. Letting the cell shrink is what lets either behavior happen.
   def value_classes
     class_names(
-      "min-w-0 text-sm text-primary text-right",
+      "min-w-0 text-sm text-primary text-end",
       truncate ? "truncate" : "break-words",
       value_class
     )

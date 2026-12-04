@@ -30,9 +30,9 @@ class DS::TableTest < ViewComponent::TestCase
   test "right-aligns a numeric column's header and cells with tabular digits" do
     render_table
 
-    assert_selector "thead th:last-child.text-right.tabular-nums.whitespace-nowrap"
-    assert_selector "tbody td:last-child.text-right.tabular-nums.whitespace-nowrap", count: 2
-    assert_selector "tbody td:first-child.text-left", count: 2
+    assert_selector "thead th:last-child.text-end.tabular-nums.whitespace-nowrap"
+    assert_selector "tbody td:last-child.text-end.tabular-nums.whitespace-nowrap", count: 2
+    assert_selector "tbody td:first-child.text-start", count: 2
     assert_no_selector "tbody td:first-child.tabular-nums"
   end
 
@@ -42,9 +42,9 @@ class DS::TableTest < ViewComponent::TestCase
       table.with_column("Name", align: :nonsense) { |row| row[:name] }
     end
 
-    assert_selector "thead th:first-child.text-right"
+    assert_selector "thead th:first-child.text-end"
     assert_no_selector "thead th:first-child.tabular-nums"
-    assert_selector "thead th:last-child.text-left"
+    assert_selector "thead th:last-child.text-start"
   end
 
   test "passes each row and its index to the cell block and applies column classes to body cells only" do

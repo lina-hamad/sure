@@ -26,7 +26,7 @@ class DS::ActionRow < DesignSystemComponent
 
   def classes
     class_names(
-      "items-center gap-1.5 w-full rounded-lg px-2 py-1.5 text-sm text-left cursor-pointer",
+      "items-center gap-1.5 w-full rounded-lg px-2 py-1.5 text-sm text-start cursor-pointer",
       "hover:bg-container-inset-hover focus-ring disabled:opacity-50 disabled:cursor-not-allowed",
       tone == :primary ? "font-medium text-primary" : "text-secondary",
       hidden ? "hidden" : "flex",

@@ -8,7 +8,7 @@
     <div class="opacity-70">
       <%= t(".current") %>
     </div>
-    <div class="ml-auto privacy-sensitive">
+    <div class="ms-auto privacy-sensitive">
       <%= format_money(account.balance_money, precision: 0) %>
     </div>
   </div>
@@ -16,7 +16,7 @@
     <div class="opacity-70">
       <%= t(".scheduled") %>
     </div>
-    <div class="ml-auto privacy-sensitive">
+    <div class="ms-auto privacy-sensitive">
       <%= "#{'+' if account.scheduled_entries_total_money.amount.positive?}#{format_money(account.scheduled_entries_total_money, precision: 0)}" %>
     </div>
   </div>
@@ -27,7 +27,7 @@
     <div class="font-bold opacity-70">
       <%= t(".projected") %>
     </div>
-    <div class="font-bold ml-auto privacy-sensitive">
+    <div class="font-bold ms-auto privacy-sensitive">
       <%= format_money(account.projected_balance_money, precision: 0) %>
     </div>
   </div>
