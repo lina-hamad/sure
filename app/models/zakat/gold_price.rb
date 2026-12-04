@@ -5,6 +5,9 @@ class Zakat::GoldPrice
   SYMBOL = "GC=F"
   GRAMS_PER_TROY_OUNCE = BigDecimal("31.1034768")
   PROVIDER = :yahoo_finance
+  LAST_PRICE_CACHE_KEY = "zakat/gold_price/last"
+  # Oldest price shown in place of one the provider cannot deliver right now.
+  FALLBACK_DAYS = 7
 
   Quote = Data.define(:per_gram, :date, :source)
 
@@ -38,13 +41,23 @@ class Zakat::GoldPrice
 
       def fetch_ounce_price(date)
         Rails.cache.fetch([ "zakat/gold_price", date ], expires_in: 12.hours, skip_nil: true) do
-          provider = Provider::Registry.for_concept(:securities).get_provider(PROVIDER)
-          response = provider&.fetch_security_price(symbol: SYMBOL, date: date)
+          request_ounce_price(date)
+        end || last_known_price(date)
+      end
 
-          if response&.success? && response.data&.price.to_d.positive?
-            { amount: response.data.price.to_d, currency: response.data.currency, date: response.data.date.to_date }
-          end
-        end
+      def request_ounce_price(date)
+        provider = Provider::Registry.for_concept(:securities).get_provider(PROVIDER)
+        response = provider&.fetch_security_price(symbol: SYMBOL, date: date)
+        return nil unless response&.success? && response.data&.price.to_d.positive?
+
+        price = { amount: response.data.price.to_d, currency: response.data.currency, date: response.data.date.to_date }
+        Rails.cache.write(LAST_PRICE_CACHE_KEY, price, expires_in: FALLBACK_DAYS.days)
+        price
+      end
+
+      def last_known_price(date)
+        price = Rails.cache.read(LAST_PRICE_CACHE_KEY)
+        price if price && price[:date].between?(date - FALLBACK_DAYS, date)
       end
   end
 end

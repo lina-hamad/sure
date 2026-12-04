@@ -28,6 +28,20 @@ class Zakat::GoldPriceTest < ActiveSupport::TestCase
     assert_nil Zakat::GoldPrice.quote(date: Date.current, currency: "USD")
   end
 
+  test "falls back to a recent price when the provider fails" do
+    Rails.stubs(:cache).returns(ActiveSupport::Cache::MemoryStore.new)
+    price = OpenStruct.new(price: Zakat::GoldPrice::GRAMS_PER_TROY_OUNCE * 100, currency: "USD", date: Date.current - 1)
+    stub_provider(OpenStruct.new(success?: true, data: price))
+    Zakat::GoldPrice.quote(date: Date.current - 1, currency: "USD")
+    stub_provider(OpenStruct.new(success?: false, data: nil))
+
+    quote = Zakat::GoldPrice.quote(date: Date.current, currency: "USD")
+
+    assert_equal Money.new(100, "USD"), quote.per_gram
+    assert_equal Date.current - 1, quote.date
+    assert_nil Zakat::GoldPrice.quote(date: Date.current + 30, currency: "USD")
+  end
+
   private
     def stub_provider(response)
       provider = mock
