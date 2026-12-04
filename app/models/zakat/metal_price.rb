@@ -1,6 +1,6 @@
-# Price of one gram of the nisab metal in a given currency. The market figure is
-# the COMEX front-month future (USD per troy ounce), which can differ from the
-# spot price; a user's own figure takes precedence.
+# Price of one gram of the nisab metal in a given currency. A user's own figure
+# takes precedence. The market figure comes from Zakat::CurrencyApi, or else from
+# Yahoo Finance's COMEX front-month future, which can differ from the spot price.
 class Zakat::MetalPrice
   SYMBOLS = { "gold" => "GC=F", "silver" => "SI=F" }.freeze
   GRAMS_PER_TROY_OUNCE = BigDecimal("31.1034768")
@@ -48,13 +48,17 @@ class Zakat::MetalPrice
       end
 
       def request_ounce_price(metal, date)
+        price = Zakat::CurrencyApi.ounce_price(metal, date) || yahoo_ounce_price(metal, date)
+        Rails.cache.write(last_price_key(metal), price, expires_in: FALLBACK_DAYS.days) if price
+        price
+      end
+
+      def yahoo_ounce_price(metal, date)
         provider = Provider::Registry.for_concept(:securities).get_provider(PROVIDER)
         response = provider&.fetch_security_price(symbol: SYMBOLS.fetch(metal), date: date)
         return nil unless response&.success? && response.data&.price.to_d.positive?
 
-        price = { amount: response.data.price.to_d, currency: response.data.currency, date: response.data.date.to_date }
-        Rails.cache.write(last_price_key(metal), price, expires_in: FALLBACK_DAYS.days)
-        price
+        { amount: response.data.price.to_d, currency: response.data.currency, date: response.data.date.to_date }
       end
 
       def last_known_price(metal, date)

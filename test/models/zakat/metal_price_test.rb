@@ -2,6 +2,19 @@ require "test_helper"
 require "ostruct"
 
 class Zakat::MetalPriceTest < ActiveSupport::TestCase
+  # Yahoo is exercised below as the fallback.
+  setup { Zakat::CurrencyApi.stubs(:ounce_price).returns(nil) }
+
+  test "takes the open dataset before Yahoo" do
+    Zakat::CurrencyApi.stubs(:ounce_price).with("gold", Date.current)
+      .returns({ amount: Zakat::MetalPrice::GRAMS_PER_TROY_OUNCE * 120, currency: "USD", date: Date.current })
+    Provider::Registry.expects(:for_concept).never
+
+    quote = Zakat::MetalPrice.quote(date: Date.current, currency: "USD")
+
+    assert_equal Money.new(120, "USD"), quote.per_gram
+  end
+
   test "prefers the price the user entered" do
     profile = Zakat::Profile.new(manual_gold_price: 120, manual_gold_price_currency: "USD")
     Provider::Registry.expects(:for_concept).never

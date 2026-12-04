@@ -101,8 +101,10 @@ Following the consultant gives a lower amount than the linked IIFA resolutions f
 
 ## Gold and silver prices, exchange rates
 
-- The market price is Yahoo Finance's `GC=F` (gold) or `SI=F` (silver), the COMEX front-month future in USD per troy ounce, divided by 31.1034768. It can differ from the spot price and from local retail or official figures. Yahoo's interface is unofficial and rate limited.
-- A fetched price is cached for 12 hours. If the provider fails, a price up to 7 days old is used and shown with its date. With none available, the amount due is shown as unknown.
+- The market price is USD per troy ounce divided by 31.1034768, from the open [currency-api](https://github.com/fawazahmed0/exchange-api) dataset (CC0, no key, updated daily, past days kept), read from its CDN or its second host. It is a community project, not an official quote. Only the date and the metal are sent.
+- If it does not answer, Yahoo Finance's `GC=F` (gold) or `SI=F` (silver) COMEX front-month future is used. Yahoo's interface is unofficial and rate limited, and a future can differ from the spot price.
+- Neither figure is a local retail or official price.
+- A fetched price is cached for 12 hours. If both sources fail, a price up to 7 days old is used and shown with its date. With none available, the amount due is shown as unknown.
 - A price you enter replaces the market price for every date shown.
 - Exchange rates come from the instance's configured provider. Not every provider covers every currency; set `EXCHANGE_RATE_PROVIDER=yahoo_finance` for currencies such as JOD.
 
@@ -144,7 +146,7 @@ No Zakat result is stored. Each page load reads the current balances, so adding,
 | One date's position | `app/models/zakat/assessment.rb` |
 | Account categories and defaults | `app/models/zakat/classification.rb` |
 | Lunar year | `app/models/zakat/hawl.rb` |
-| Gold and silver price | `app/models/zakat/metal_price.rb` |
+| Gold and silver price | `app/models/zakat/metal_price.rb`, `app/models/zakat/currency_api.rb` |
 | Page data, including months | `app/models/zakat/report.rb` |
 | Tables | `zakat_profiles`, `zakat_classifications` |
 | Tests | `test/models/zakat/`, `test/controllers/zakat_controller_test.rb` |
