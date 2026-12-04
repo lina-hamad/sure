@@ -24,6 +24,11 @@ module ZakatHelper
     jewelry joint exempt scope
   ].freeze
 
+  # Isolated left-to-right, so a numeric date keeps its order inside Arabic text.
+  def zakat_date(date)
+    "⁦#{format_date(date)}⁩"
+  end
+
   def zakat_status_tone(status)
     STATUS_TONES.fetch(status)
   end

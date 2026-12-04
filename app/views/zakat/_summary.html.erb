@@ -6,9 +6,9 @@
   <p class="text-sm text-secondary">
     <% case hawl.status %>
     <% when :complete %>
-      <%= t(".due_for", date: format_date(hawl.assess_on)) %>
+      <%= t(".due_for", date: zakat_date(hawl.assess_on)) %>
     <% when :upcoming %>
-      <%= t(".estimate_until", date: format_date(hawl.next_due_on)) %>
+      <%= t(".estimate_until", date: zakat_date(hawl.next_due_on)) %>
     <% else %>
       <%= t(".estimate_today") %>
     <% end %>
@@ -19,7 +19,7 @@
   </p>
 
   <% if hawl.complete? %>
-    <p class="text-xs text-secondary mt-1"><%= t(".next_due", date: format_date(hawl.next_due_on)) %></p>
+    <p class="text-xs text-secondary mt-1"><%= t(".next_due", date: zakat_date(hawl.next_due_on)) %></p>
   <% end %>
 
   <dl class="mt-4 divide-y divide-secondary text-sm">
@@ -45,7 +45,7 @@
         <%= t(".nisab.#{metal}", grams: Zakat::NISAB_GRAMS.fetch(metal)) %>
         <% if (quote = report.quote) %>
           <span class="block text-xs">
-            <%= t(".price.#{quote.source}", price: format_money(quote.per_gram), date: format_date(quote.date)) %>
+            <%= t(".price.#{quote.source}", price: format_money(quote.per_gram), date: zakat_date(quote.date)) %>
           </span>
         <% end %>
       </dt>

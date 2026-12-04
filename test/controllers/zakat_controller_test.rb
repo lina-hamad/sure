@@ -46,6 +46,22 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     assert_nil @user.reload.zakat_profile
   end
 
+  test "shows the page in Arabic, right to left, with every text translated" do
+    get zakat_path(locale: :ar)
+
+    assert_response :success
+    assert_select "html[dir=rtl]"
+    assert_select "h1", "الزكاة"
+    assert_select ".translation_missing", count: 0
+  end
+
+  test "has an Arabic text for every English one" do
+    keys = ->(locale) { flat_keys(YAML.load_file(Rails.root.join("config/locales/views/zakat/#{locale}.yml"))[locale]) }
+    plural_forms = /\.(zero|two|few|many)\z/
+
+    assert_equal keys.call("en"), keys.call("ar").grep_v(plural_forms)
+  end
+
   test "saves the Zakat year" do
     patch zakat_profile_path, params: { zakat_profile: { last_paid_on: "2025-01-10", manual_gold_price: "110" } }
 
@@ -76,4 +92,9 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :not_found
   end
+
+  private
+    def flat_keys(hash, prefix = "")
+      hash.flat_map { |key, value| value.is_a?(Hash) ? flat_keys(value, "#{prefix}#{key}.") : "#{prefix}#{key}" }.sort
+    end
 end

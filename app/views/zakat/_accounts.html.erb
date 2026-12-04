@@ -1,7 +1,7 @@
 <%# locals: (assessment:) %>
 <%= render DS::Card.new do %>
   <h2 class="text-lg font-medium text-primary"><%= t(".title") %></h2>
-  <p class="text-sm text-secondary mt-1"><%= t(".help", date: format_date(assessment.date)) %></p>
+  <p class="text-sm text-secondary mt-1"><%= t(".help", date: zakat_date(assessment.date)) %></p>
 
   <% if assessment.lines.empty? %>
     <p class="text-sm text-secondary mt-4"><%= t(".empty") %></p>

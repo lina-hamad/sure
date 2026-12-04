@@ -127,7 +127,7 @@ No Zakat result is stored. Each page load reads the current balances, so adding,
 - Whether the company or fund behind a long-term holding actually pays Zakat.
 - Recording payments, or calculating several missed years.
 - A Gregorian year at an adjusted rate.
-- Languages other than English.
+- Languages other than English and Arabic.
 
 ## Open questions
 
