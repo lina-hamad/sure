@@ -54,7 +54,7 @@ class Zakat::Assessment
   end
 
   def accounts
-    @accounts ||= user.owned_accounts.where(family_id: user.family_id).visible.alphabetically.to_a
+    @accounts ||= user.owned_accounts.where(family_id: user.family_id).visible.alphabetically.includes(:accountable).to_a
   end
 
   def classifications
