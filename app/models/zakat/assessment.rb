@@ -1,0 +1,137 @@
+# A user's Zakat position on one date, in the family currency, read from the
+# stored daily balances. Nothing is persisted, so edits and imports show up as
+# soon as the account balances are recalculated.
+#
+# Only accounts the user owns are assessed: Zakat is a personal duty, and an
+# account shared with someone is not their wealth.
+class Zakat::Assessment
+  # status: :zakatable, :exempt, :debt_deducted, :debt_deferred, :needs_info,
+  # :not_supported or :missing_rate
+  Line = Data.define(:account, :category, :classification, :status, :balance, :counted, :recorded)
+
+  attr_reader :user, :date, :currency
+
+  def initialize(user:, date: Date.current, accounts: nil, classifications: nil)
+    @user = user
+    @date = date
+    @currency = user.family.currency
+    @accounts = accounts
+    @classifications = classifications
+  end
+
+  def lines
+    @lines ||= accounts.map { |account| build_line(account) }
+  end
+
+  def zakatable_total
+    total_for(:zakatable)
+  end
+
+  def deductible_debts
+    total_for(:debt_deducted)
+  end
+
+  def net_base
+    [ zakatable_total - deductible_debts, zero ].max
+  end
+
+  # True when some account could change the result once the user classifies it
+  # or an exchange rate becomes available.
+  def incomplete?
+    lines.any? { |line| line.status.in?(%i[needs_info missing_rate]) }
+  end
+
+  def nisab(gold_quote)
+    gold_quote && gold_quote.per_gram * Zakat::NISAB_GOLD_GRAMS
+  end
+
+  # nil when the nisab is unknown.
+  def zakat_due(gold_quote)
+    threshold = nisab(gold_quote)
+    return nil unless threshold
+
+    net_base >= threshold ? net_base * Zakat::RATE : zero
+  end
+
+  def accounts
+    @accounts ||= user.owned_accounts.where(family_id: user.family_id).visible.alphabetically.to_a
+  end
+
+  def classifications
+    @classifications ||= Zakat::Classification.where(user: user).index_by(&:account_id)
+  end
+
+  private
+    def zero
+      Money.new(0, currency)
+    end
+
+    def total_for(status)
+      lines.select { |line| line.status == status }.sum(zero, &:counted)
+    end
+
+    def build_line(account)
+      classification = classifications[account.id]
+      category = classification&.category || Zakat::Classification.default_category_for(account)
+      amount, recorded = balance_on_date(account)
+      balance = Money.new(amount, account.currency)
+      status, counted_amount = evaluate(account, category, classification, amount)
+      counted = zero
+
+      if counted_amount.positive?
+        begin
+          counted = Money.new(counted_amount, account.currency).exchange_to(currency, date: date)
+        rescue Money::ConversionError
+          status = :missing_rate
+        end
+      end
+
+      Line.new(account: account, category: category, classification: classification, status: status,
+               balance: balance, counted: counted, recorded: recorded)
+    end
+
+    # Returns the status and the amount, in account currency, that it applies to.
+    def evaluate(account, category, classification, amount)
+      # An overdrawn or overpaid account holds nothing to count.
+      positive = [ amount, 0 ].max
+
+      case category
+      when nil then [ :needs_info, 0 ]
+      when "not_supported" then [ :not_supported, 0 ]
+      when "long_term" then [ :zakatable, positive * classification.zakatable_percentage / 100 ]
+      when *Zakat::Classification::ZAKATABLE then [ :zakatable, positive ]
+      when *Zakat::Classification::EXEMPT then [ :exempt, 0 ]
+      when "debt_deferred" then [ :debt_deferred, 0 ]
+      when "debt_due" then evaluate_due_debt(account, classification, positive)
+      end
+    end
+
+    # A credit card balance is due as a whole. For loans and other liabilities
+    # only the user knows which part is payable now.
+    def evaluate_due_debt(account, classification, owed)
+      due = classification&.due_amount
+      due ||= owed if account.accountable_type == "CreditCard"
+      return [ :needs_info, 0 ] if due.nil?
+
+      [ :debt_deducted, [ due, owed ].min ]
+    end
+
+    # [amount, recorded]. recorded is false when there is no balance history on
+    # or before the date.
+    def balance_on_date(account)
+      row = balance_rows[[ account.id, account.currency ]]
+      return [ row.end_balance, true ] if row
+      return [ account.balance || 0, true ] if date >= Date.current
+
+      [ 0, false ]
+    end
+
+    def balance_rows
+      @balance_rows ||= Balance
+        .where(account_id: accounts.map(&:id))
+        .where(date: ..date)
+        .select("DISTINCT ON (balances.account_id, balances.currency) balances.*")
+        .order(:account_id, :currency, date: :desc)
+        .index_by { |row| [ row.account_id, row.currency ] }
+    end
+end
