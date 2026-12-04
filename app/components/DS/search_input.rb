@@ -50,25 +50,25 @@ class DS::SearchInput < DesignSystemComponent
       # the browser default so it doesn't compete with the panel's
       # state.
       "bg-container text-primary text-base sm:text-sm placeholder:text-secondary font-normal " \
-        "h-10 pl-10 w-full border-none rounded-lg " \
+        "h-10 ps-10 w-full border-none rounded-lg " \
         "focus:outline-hidden focus:ring-0"
     else
       # Canonical `.focus-ring` (#2136) — one shared keyboard-focus
       # indicator across every DS primitive. Replaces the earlier neutral
       # `outline-gray-900 / theme-dark:outline-white` pair.
-      "block w-full border border-secondary rounded-md py-2.5 pl-10 pr-3 bg-container text-base sm:text-sm " \
+      "block w-full border border-secondary rounded-md py-2.5 ps-10 pe-3 bg-container text-base sm:text-sm " \
         "focus-ring"
     end
   end
 
   def icon_classes
-    variant == :embedded ? "absolute inset-0 ml-2 transform top-1/2 -translate-y-1/2" : "text-secondary"
+    variant == :embedded ? "absolute inset-0 ms-2 transform top-1/2 -translate-y-1/2" : "text-secondary"
   end
 
   def icon_wrapper_classes
     # Standalone variant wraps the icon in a positioned div; embedded
     # places the icon as an absolutely-positioned sibling so the parent
     # panel can stay in control of vertical alignment.
-    variant == :embedded ? nil : "absolute inset-0 ml-2 top-1/2 -translate-y-1/2 pointer-events-none"
+    variant == :embedded ? nil : "absolute inset-0 ms-2 top-1/2 -translate-y-1/2 pointer-events-none"
   end
 end

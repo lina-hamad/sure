@@ -1,0 +1,180 @@
+---
+ar:
+  accounts:
+    not_authorized: "ليس لديك صلاحية لإدارة هذا الحساب"
+    scheduled_balance_tooltip:
+      description: رصيدك بعد ترحيل كل المعاملات المجدولة
+      current: الرصيد الحالي
+      scheduled: مجدول
+      projected: الرصيد المتوقع
+    account:
+      complete_setup: إكمال الإعداد
+      edit: تعديل
+      link_provider: ربط بمزوّد
+      unlink_provider: فك الربط بالمزوّد
+      troubleshoot: حل المشكلات
+      enable: تفعيل الحساب
+      disable: تعطيل الحساب
+      exclude_from_reports: استبعاد من كل التقارير
+      include_in_reports: تضمين في التقارير
+      excluded_from_reports_indicator: مستبعد من التقارير
+      set_default: تعيين كافتراضي
+      remove_default: إلغاء التعيين كافتراضي
+      default_label: افتراضي
+      delete: حذف الحساب
+      sharing: المشاركة
+    chart:
+      data_not_available: لا تتوفر بيانات للفترة المحددة
+    create:
+      success: "تم إنشاء حساب %{type}"
+    destroy:
+      success: "تمت جدولة حذف حساب %{type}"
+      cannot_delete_linked: "لا يمكن حذف حساب مرتبط. يرجى فك الربط أولاً."
+      failed: "تعذّر الحذف. حاول لاحقاً."
+    empty:
+      empty_message: أضف حساباً عبر الربط أو الاستيراد أو الإدخال اليدوي.
+      new_account: حساب جديد
+      no_accounts: لا توجد حسابات بعد
+    form:
+      balance: "الرصيد في تاريخ:"
+      opening_balance_date_label: تاريخ الرصيد الافتتاحي
+      name_label: اسم الحساب
+      name_placeholder: مثال لاسم حساب
+      additional_details: تفاصيل إضافية
+      institution_name_label: اسم المؤسسة
+      institution_name_placeholder: مثلاً بنك فلسطين
+      institution_domain_label: نطاق المؤسسة
+      institution_domain_placeholder: مثلاً bop.ps
+      institution_domain_hint: يُستخدم للعثور على شعار المؤسسة.
+      logo_label: الأيقونة
+      notes_label: ملاحظات
+      notes_placeholder: احفظ معلومات إضافية مثل أرقام الحسابات أو رقم الآيبان.
+      exclude_from_reports: استبعاد من كل التقارير
+    index:
+      accounts: الحسابات
+      cancel_sync: إلغاء المزامنة
+      manual_accounts:
+        other_accounts: حسابات أخرى
+      new_account: حساب جديد
+      sync: مزامنة الكل
+    sync_all:
+      syncing: "جارٍ مزامنة الحسابات..."
+    new:
+      import_accounts: استيراد حسابات
+      container:
+        select: اختيار
+        navigate: تنقّل
+        close: إغلاق
+        next: التالي
+        previous: السابق
+      method_selector:
+        connected_entry: ربط حساب
+        link_with_provider: "ربط عبر %{provider}"
+        manual_entry: إدخال رصيد الحساب
+        title: كيف تريد إضافته؟
+      title: ماذا تريد أن تضيف؟
+    health_status:
+      sync_failed:
+        message: فشلت آخر مزامنة
+      sync_hint: قد تكون الأرقام هنا قديمة. زامن مرة أخرى لتحديثها.
+      sync_stale:
+        message: لم تكتمل آخر مزامنة
+    show:
+      tabs:
+        activity: النشاط
+        extra_repayments: دفعات إضافية
+        holdings: الحيازات
+        overview: نظرة عامة
+        schedule: الجدول
+        statements: الكشوفات
+      activity:
+        amount: المبلغ
+        balance: الرصيد
+        date: التاريخ
+        entries: قيود
+        entry: قيد
+        filter: تصفية
+        new: جديد
+        new_activity: نشاط جديد
+        new_balance: رصيد جديد
+        new_trade: صفقة جديدة
+        new_transaction: معاملة جديدة
+        new_transfer: تحويل جديد
+        no_entries: لا توجد قيود
+        search:
+          placeholder: ابحث في القيود بالاسم
+        search_placeholder: ابحث في القيود بالاسم
+        title: النشاط
+      chart:
+        balance: الرصيد
+        owed: المبلغ المستحق
+      header:
+        complete_setup: إكمال الإعداد
+      menu:
+        confirm_accept: حذف "%{name}"
+        confirm_title: حذف الحساب؟
+        delete_account: حذف الحساب
+        edit: تعديل
+        import: استيراد معاملات
+        import_trades: استيراد صفقات
+        import_transactions: استيراد معاملات
+        manage: إدارة الحسابات
+        sharing: المشاركة
+        statements: الكشوفات
+        exclude_from_reports: استبعاد من كل التقارير
+        include_in_reports: تضمين في التقارير
+    update:
+      success: "تم تحديث حساب %{type}"
+    sidebar:
+      missing_data: بيانات تاريخية ناقصة
+      missing_data_description: "يستخدم %{product} مزوّدين خارجيين لجلب أسعار الصرف التاريخية وأسعار الأوراق المالية وغيرها. هذه البيانات لازمة لحساب الأرصدة التاريخية بدقة."
+      configure_providers: اضبط المزوّدين من هنا.
+      tabs:
+        all: الكل
+        assets: الأصول
+        debts: الديون
+      new_asset: أصل جديد
+      new_debt: دين جديد
+      new_account: حساب جديد
+      new_account_group: "%{account_group} جديد"
+      expand_all: توسيع الكل
+      collapse_all: طي الكل
+      reorder_account: "نقل %{account}"
+      reorder_hint: اسحب لإعادة الترتيب. باستخدام لوحة المفاتيح، اضغط Enter ثم الأسهم.
+      sort_mode:
+        start: ترتيب الحسابات
+        hint: اسحب الحسابات من المقبض لإعادة ترتيبها.
+        done: تم
+    types:
+      depository: نقدي
+      investment: استثمار
+      crypto: عملة رقمية
+      property: عقار
+      vehicle: مركبة
+      other_asset: أصل آخر
+      credit_card: بطاقة ائتمان
+      loan: قرض
+      other_liability: التزام آخر
+    types_plural:
+      depository: النقد
+      investment: الاستثمارات
+      crypto: العملات الرقمية
+      property: العقارات
+      vehicle: المركبات
+      other_asset: أصول أخرى
+      credit_card: بطاقات الائتمان
+      loan: القروض
+      other_liability: التزامات أخرى
+    tax_treatments:
+      taxable: خاضع للضريبة
+      tax_deferred: مؤجل الضريبة
+      tax_exempt: معفى من الضريبة
+      tax_advantaged: بمزايا ضريبية
+    subtype_regions:
+      us: الولايات المتحدة
+      uk: المملكة المتحدة
+      ca: كندا
+      au: أستراليا
+      eu: أوروبا
+      in: الهند
+      generic: عام

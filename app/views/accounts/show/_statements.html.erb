@@ -14,7 +14,7 @@
           <%= form.select :statement_year,
                           coverage.available_years.map { |year| [ year, year ] },
                           { selected: coverage.selected_year },
-                          class: "bg-container border border-secondary rounded-lg px-3 py-2 text-sm pr-7 cursor-pointer text-primary focus:outline-hidden focus:ring-0",
+                          class: "bg-container border border-secondary rounded-lg px-3 py-2 text-sm pe-7 cursor-pointer text-primary focus:outline-hidden focus:ring-0",
                           data: { "auto-submit-form-target": "auto" },
                           aria: { label: t("account_statements.account_tab.year_label") } %>
         <% end %>
@@ -65,10 +65,10 @@
         <table class="w-full">
           <thead>
             <tr class="text-xs uppercase font-medium text-secondary border-b border-divider">
-              <th class="px-3 py-3 text-left min-w-56"><%= t("account_statements.table.file") %></th>
-              <th class="px-3 py-3 text-left min-w-44"><%= t("account_statements.table.period") %></th>
-              <th class="px-3 py-3 text-left min-w-32"><%= t("account_statements.table.reconciliation") %></th>
-              <th class="px-3 py-3 text-right min-w-24"><%= t("account_statements.table.actions") %></th>
+              <th class="px-3 py-3 text-start min-w-56"><%= t("account_statements.table.file") %></th>
+              <th class="px-3 py-3 text-start min-w-44"><%= t("account_statements.table.period") %></th>
+              <th class="px-3 py-3 text-start min-w-32"><%= t("account_statements.table.reconciliation") %></th>
+              <th class="px-3 py-3 text-end min-w-24"><%= t("account_statements.table.actions") %></th>
             </tr>
           </thead>
           <tbody>
