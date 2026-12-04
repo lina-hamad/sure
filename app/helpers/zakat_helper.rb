@@ -6,6 +6,7 @@ module ZakatHelper
     debt_deferred: :neutral,
     needs_info: :warning,
     missing_rate: :warning,
+    no_history: :warning,
     not_supported: :error
   }.freeze
 
@@ -27,8 +28,8 @@ module ZakatHelper
     case line.status
     when :needs_info
       line.category == "debt_due" ? t("zakat.reasons.needs_due_amount") : t("zakat.reasons.needs_category")
-    when :missing_rate
-      t("zakat.reasons.missing_rate")
+    when :missing_rate, :no_history
+      t("zakat.reasons.#{line.status}")
     else
       t("zakat.reasons.#{line.category}", percentage: number_to_percentage(line.classification&.zakatable_percentage || 0, precision: 0))
     end

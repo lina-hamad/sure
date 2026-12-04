@@ -37,7 +37,7 @@ en:
       help: Balances on %{date}. Only accounts you own are included, not accounts shared with you.
       empty: You do not own any accounts yet.
     account_line:
-      no_history: There is no balance record for this account on that date, so nothing is counted.
+      no_history: There is no balance record for this account on that date.
       change: Change how this account counts
       category: This account is
       use_default: Use the default
@@ -87,6 +87,7 @@ en:
       debt_deferred: Not deducted
       needs_info: Needs information
       missing_rate: No exchange rate
+      no_history: No record
       not_supported: Not supported
     reasons:
       cash: Money you hold is zakatable.
@@ -105,6 +106,7 @@ en:
       needs_category: Not counted until you say what this account is.
       needs_due_amount: Not deducted until you enter the amount payable now.
       missing_rate: Not counted because no exchange rate to your currency is available.
+      no_history: Not counted because there is no balance record on that date. If you had it then, add its value with that date.
     account_types:
       Depository: Cash
       Investment: Investment

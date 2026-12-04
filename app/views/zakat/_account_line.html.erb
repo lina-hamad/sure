@@ -1,13 +1,15 @@
 <%# locals: (line:) %>
 <% account = line.account %>
+<% type_label = t("zakat.account_types.#{account.accountable_type}") %>
+<% subtype_label = account.long_subtype_label if account.subtype.present? %>
 
 <%= tag.li id: dom_id(account, :zakat), class: "py-3 space-y-2" do %>
   <div class="flex flex-wrap items-start justify-between gap-2">
     <div class="min-w-0">
       <p class="text-sm font-medium text-primary"><%= account.name %></p>
       <p class="text-xs text-secondary">
-        <%= t("zakat.account_types.#{account.accountable_type}") %><% if account.subtype.present? %> · <%= account.subtype.humanize %><% end %>
-        · <span class="tabular-nums privacy-sensitive"><%= format_money(line.balance) %></span>
+        <%= type_label %><% if subtype_label && !subtype_label.casecmp?(type_label) %> · <%= subtype_label %><% end %>
+        <% if line.recorded %> · <span class="tabular-nums privacy-sensitive"><%= format_money(line.balance) %></span><% end %>
       </p>
     </div>
 
@@ -22,7 +24,7 @@
   </div>
 
   <p class="text-xs text-secondary"><%= zakat_line_reason(line) %></p>
-  <% unless line.recorded %>
+  <% unless line.recorded || line.status == :no_history %>
     <p class="text-xs text-secondary"><%= t(".no_history") %></p>
   <% end %>
 

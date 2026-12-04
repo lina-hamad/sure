@@ -95,6 +95,7 @@ class Zakat::AssessmentTest < ActiveSupport::TestCase
     line = assessment(date: 1.year.ago.to_date).lines.sole
 
     assert_not line.recorded
+    assert_equal :no_history, line.status
     assert_equal Money.new(0, "USD"), line.counted
   end
 

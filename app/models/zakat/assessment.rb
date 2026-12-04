@@ -6,7 +6,7 @@
 # account shared with someone is not their wealth.
 class Zakat::Assessment
   # status: :zakatable, :exempt, :debt_deducted, :debt_deferred, :needs_info,
-  # :not_supported or :missing_rate
+  # :not_supported, :no_history or :missing_rate
   Line = Data.define(:account, :category, :classification, :status, :balance, :counted, :recorded)
 
   attr_reader :user, :date, :currency
@@ -35,10 +35,10 @@ class Zakat::Assessment
     [ zakatable_total - deductible_debts, zero ].max
   end
 
-  # True when some account could change the result once the user classifies it
+  # True when some account could change the result once the user completes it
   # or an exchange rate becomes available.
   def incomplete?
-    lines.any? { |line| line.status.in?(%i[needs_info missing_rate]) }
+    lines.any? { |line| line.status.in?(%i[needs_info no_history missing_rate]) }
   end
 
   def nisab(gold_quote)
@@ -76,6 +76,8 @@ class Zakat::Assessment
       amount, recorded = balance_on_date(account)
       balance = Money.new(amount, account.currency)
       status, counted_amount = evaluate(account, category, classification, amount)
+      # Without a record the balance is unknown, not zero.
+      status = :no_history if !recorded && status.in?(%i[zakatable debt_deducted])
       counted = zero
 
       if counted_amount.positive?
