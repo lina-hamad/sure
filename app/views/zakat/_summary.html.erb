@@ -1,0 +1,56 @@
+<%# locals: (report:) %>
+<% assessment = report.assessment %>
+<% hawl = report.hawl %>
+
+<%= render DS::Card.new do %>
+  <p class="text-sm text-secondary">
+    <% case hawl.status %>
+    <% when :complete %>
+      <%= t(".due_for", date: format_date(hawl.assess_on)) %>
+    <% when :upcoming %>
+      <%= t(".estimate_until", date: format_date(hawl.next_due_on)) %>
+    <% else %>
+      <%= t(".estimate_today") %>
+    <% end %>
+  </p>
+
+  <p class="text-3xl font-semibold text-primary tabular-nums privacy-sensitive mt-1">
+    <%= report.zakat_due ? format_money(report.zakat_due) : t(".unknown") %>
+  </p>
+
+  <% if hawl.complete? %>
+    <p class="text-xs text-secondary mt-1"><%= t(".next_due", date: format_date(hawl.next_due_on)) %></p>
+  <% end %>
+
+  <dl class="mt-4 divide-y divide-secondary text-sm">
+    <div class="flex justify-between gap-4 py-2">
+      <dt class="text-secondary"><%= t(".zakatable_total") %></dt>
+      <dd class="text-primary tabular-nums privacy-sensitive"><%= format_money(assessment.zakatable_total) %></dd>
+    </div>
+    <div class="flex justify-between gap-4 py-2">
+      <dt class="text-secondary"><%= t(".debts") %></dt>
+      <dd class="text-primary tabular-nums privacy-sensitive">−<%= format_money(assessment.deductible_debts) %></dd>
+    </div>
+    <div class="flex justify-between gap-4 py-2">
+      <dt class="font-medium text-primary"><%= t(".net_base") %></dt>
+      <dd class="font-medium text-primary tabular-nums privacy-sensitive"><%= format_money(assessment.net_base) %></dd>
+    </div>
+    <div class="flex justify-between gap-4 py-2">
+      <dt class="text-secondary">
+        <%= t(".nisab", grams: Zakat::NISAB_GOLD_GRAMS) %>
+        <% if (quote = report.gold_quote) %>
+          <span class="block text-xs">
+            <%= t(".gold_price.#{quote.source}", price: format_money(quote.per_gram), date: format_date(quote.date)) %>
+          </span>
+        <% end %>
+      </dt>
+      <dd class="text-primary tabular-nums"><%= report.nisab ? format_money(report.nisab) : t(".unknown") %></dd>
+    </div>
+  </dl>
+
+  <% if report.nisab %>
+    <p class="text-sm text-primary mt-3">
+      <%= assessment.net_base >= report.nisab ? t(".above_nisab") : t(".below_nisab") %>
+    </p>
+  <% end %>
+<% end %>

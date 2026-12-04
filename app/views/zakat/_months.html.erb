@@ -1,0 +1,15 @@
+<%# locals: (report:) %>
+<%= render DS::Card.new do %>
+  <h2 class="text-lg font-medium text-primary"><%= t(".title") %></h2>
+  <p class="text-sm text-secondary mt-1 mb-4"><%= t(".help") %></p>
+
+  <%= render DS::Table.new(rows: report.months, inset: true, label: t(".title")) do |table| %>
+    <% table.with_column(t(".month")) { |month| l(month.date, format: "%b %Y") } %>
+    <% table.with_column(t(".net_base"), numeric: true, class: "privacy-sensitive") { |month| format_money(month.net_base) } %>
+    <% table.with_column(t(".estimate"), numeric: true, class: "privacy-sensitive") do |month| %>
+      <%= month.estimate ? format_money(month.estimate) : t(".unknown") %><%= " *" if month.incomplete %>
+    <% end %>
+  <% end %>
+
+  <p class="text-xs text-secondary mt-2"><%= t(".footnote") %></p>
+<% end %>

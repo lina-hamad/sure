@@ -1,0 +1,12 @@
+<%# locals: (profile:) %>
+<%= render DS::Card.new do %>
+  <h2 class="text-lg font-medium text-primary"><%= t(".title") %></h2>
+  <p class="text-sm text-secondary mt-1 mb-4"><%= t(".help") %></p>
+
+  <%= styled_form_with model: profile, scope: :zakat_profile, url: zakat_profile_path, method: :patch, class: "space-y-3" do |f| %>
+    <%= f.date_field :last_paid_on, label: t(".last_paid_on"), max: Date.current %>
+    <%= f.date_field :nisab_reached_on, label: t(".nisab_reached_on"), max: Date.current %>
+    <%= f.number_field :manual_gold_price, label: t(".manual_gold_price", currency: Current.family.currency), step: "0.01", min: 0 %>
+    <%= f.submit t(".save") %>
+  <% end %>
+<% end %>

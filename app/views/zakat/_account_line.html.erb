@@ -1,0 +1,47 @@
+<%# locals: (line:) %>
+<% account = line.account %>
+
+<%= tag.li id: dom_id(account, :zakat), class: "py-3 space-y-2" do %>
+  <div class="flex flex-wrap items-start justify-between gap-2">
+    <div class="min-w-0">
+      <p class="text-sm font-medium text-primary"><%= account.name %></p>
+      <p class="text-xs text-secondary">
+        <%= t("zakat.account_types.#{account.accountable_type}") %><% if account.subtype.present? %> · <%= account.subtype.humanize %><% end %>
+        · <span class="tabular-nums privacy-sensitive"><%= format_money(line.balance) %></span>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <%= render DS::Pill.new(label: t("zakat.statuses.#{line.status}"), tone: zakat_status_tone(line.status), marker: false) %>
+      <% if line.status.in?(%i[zakatable debt_deducted]) %>
+        <span class="text-sm font-medium text-primary tabular-nums privacy-sensitive">
+          <%= "−" if line.status == :debt_deducted %><%= format_money(line.counted) %>
+        </span>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="text-xs text-secondary"><%= zakat_line_reason(line) %></p>
+  <% unless line.recorded %>
+    <p class="text-xs text-secondary"><%= t(".no_history") %></p>
+  <% end %>
+
+  <%= render DS::Disclosure.new(title: t(".change"), align: :left, open: line.status == :needs_info) do %>
+    <%= styled_form_with scope: :zakat_classification, url: zakat_account_classification_path(account), method: :patch, namespace: dom_id(account), class: "space-y-3" do |f| %>
+      <%= f.select :category, zakat_category_options(account),
+            { label: t(".category"), include_blank: t(".use_default"), selected: line.classification&.category } %>
+
+      <% if account.accountable_type == "Investment" %>
+        <%= f.number_field :zakatable_percentage, label: t(".zakatable_percentage"), min: 0, max: 100, step: "0.01",
+              value: line.classification&.zakatable_percentage %>
+      <% end %>
+
+      <% if account.liability? %>
+        <%= f.number_field :due_amount, label: t(".due_amount", currency: account.currency), min: 0, step: "0.01",
+              value: line.classification&.due_amount %>
+      <% end %>
+
+      <%= f.submit t(".save") %>
+    <% end %>
+  <% end %>
+<% end %>

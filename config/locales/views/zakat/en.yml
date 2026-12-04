@@ -1,0 +1,132 @@
+---
+en:
+  zakat:
+    show:
+      title: Zakat
+      subtitle: Your expected Zakat, calculated from the accounts you own.
+      no_gold_price: The gold price could not be fetched, so the nisab and the amount due are unknown. Enter the price of one gram below.
+      no_hawl_date: Add the date you last paid Zakat, or the date your wealth first reached the nisab. Until then this is an estimate for today.
+      missed_years:
+        one: Another lunar year has also passed since that date. It is not included here; please calculate it separately.
+        other: "%{count} other lunar years have also passed since that date. They are not included here; please calculate them separately."
+      incomplete: Some accounts are not counted yet. Complete them in the account list, because the result may change.
+    summary:
+      due_for: Zakat for the lunar year ending %{date}
+      estimate_until: Estimate from today's balances. Your year completes on %{date}.
+      estimate_today: Estimate if Zakat were due today
+      next_due: Your next year completes on %{date}.
+      unknown: Unknown
+      zakatable_total: Zakatable wealth
+      debts: Debts due now
+      net_base: Net zakatable wealth
+      nisab: Nisab (%{grams} g of gold)
+      gold_price:
+        market: "%{price} per gram, market price of %{date}"
+        manual: "%{price} per gram, entered by you"
+      above_nisab: Your net zakatable wealth reaches the nisab, so 2.5% of it is due.
+      below_nisab: Your net zakatable wealth is below the nisab, so no Zakat is due.
+    settings:
+      title: Your Zakat year
+      help: The year is counted from the date you last paid. If you have never paid, use the date your wealth first reached the nisab.
+      last_paid_on: Date you last paid Zakat
+      nisab_reached_on: Date your wealth first reached the nisab
+      manual_gold_price: Price of 1 g of 24k gold in %{currency} (leave empty to use the market price)
+      save: Save
+    accounts:
+      title: How each account was counted
+      help: Balances on %{date}. Only accounts you own are included, not accounts shared with you.
+      empty: You do not own any accounts yet.
+    account_line:
+      no_history: There is no balance record for this account on that date, so nothing is counted.
+      change: Change how this account counts
+      category: This account is
+      use_default: Use the default
+      zakatable_percentage: Zakatable share of the company's assets in % (long-term shares only)
+      due_amount: Amount payable now in %{currency}
+      save: Save
+    months:
+      title: Month by month
+      help: What 2.5% of your net zakatable wealth would have been at the end of each month. This is an estimate, not a monthly obligation.
+      month: Month
+      net_base: Net zakatable wealth
+      estimate: Estimate
+      unknown: Unknown
+      footnote: Uses the same nisab for every month. * Some accounts were not counted.
+    rules:
+      title: Rules used
+      source: Source
+      nisab: The nisab for money is measured in gold, 85 g (Palestinian Dar al-Ifta, fatwa 886).
+      rate: The rate is 2.5% of net zakatable wealth for a lunar year.
+      hawl: A lunar year is taken as 354 days. The nisab is checked on the date the year completes, not on every day of the year.
+      debts: Only debts payable now are deducted; deferred debts are not (Palestinian Supreme Fatwa Council, quoted in fatwa 891).
+      shares: Shares held for trading count at market value (International Islamic Fiqh Academy, resolution 28).
+      long_term_shares: Long-term shares count by their share of the company's zakatable assets (resolution 121).
+      receivables: Money owed to you by someone able to pay counts every year; a doubtful debt counts once received (resolution 1).
+      jewelry: Items for personal use, including jewelry worn, are not counted (Jordanian Iftaa, fatwa 525). Scholars differ on jewelry.
+      exempt: A home, a private car and other personal belongings are not counted. Property held for sale is. Rented property is not, but rent you keep in an account is.
+      scope: Not covered are crops, livestock, mined resources, company Zakat, Zakat al-Fitr, retirement funds, life insurance and interest-bearing products. Interest is not separated from balances.
+      disclaimer: This is a calculation aid, not a religious ruling. Ask a qualified scholar about your own case.
+    categories:
+      cash: Cash or bank money
+      crypto: Cryptocurrency
+      gold_silver: Gold or silver (savings or investment)
+      trading: Held for trading
+      trade_goods: Held for sale (trade)
+      receivable: Money owed to me, expected to be repaid
+      doubtful_receivable: Money owed to me, repayment doubtful
+      long_term: Long-term shares
+      personal_use: For my own use
+      rental: Rented out
+      debt_due: A debt with an amount payable now
+      debt_deferred: A debt with nothing payable now
+      not_supported: Not covered by this calculator
+    statuses:
+      zakatable: Counted
+      exempt: Not counted
+      debt_deducted: Deducted
+      debt_deferred: Not deducted
+      needs_info: Needs information
+      missing_rate: No exchange rate
+      not_supported: Not supported
+    reasons:
+      cash: Money you hold is zakatable.
+      crypto: Counted at market value, like money.
+      gold_silver: Gold and silver kept as wealth are zakatable.
+      trading: Assets held for trading are zakatable at market value.
+      trade_goods: Anything held for sale is zakatable at its current value.
+      receivable: A debt you expect to be repaid is zakatable.
+      doubtful_receivable: A doubtful debt is counted only once you receive it.
+      long_term: "%{percentage} of the value counts, the share you entered for the company's zakatable assets."
+      personal_use: Belongings for your own use are not zakatable.
+      rental: The rented asset itself is not zakatable.
+      debt_due: The part payable now is deducted.
+      debt_deferred: Deferred debts are not deducted.
+      not_supported: This calculator has no rule for this kind of account. It is left out; ask a scholar.
+      needs_category: Not counted until you say what this account is.
+      needs_due_amount: Not deducted until you enter the amount payable now.
+      missing_rate: Not counted because no exchange rate to your currency is available.
+    account_types:
+      Depository: Cash
+      Investment: Investment
+      Crypto: Crypto
+      Property: Property
+      Vehicle: Vehicle
+      OtherAsset: Other asset
+      CreditCard: Credit card
+      Loan: Loan
+      OtherLiability: Other liability
+    profiles:
+      update:
+        success: Zakat year saved.
+    classifications:
+      update:
+        success: Account updated.
+  activerecord:
+    errors:
+      models:
+        zakat/profile:
+          attributes:
+            last_paid_on:
+              in_future: cannot be in the future
+            nisab_reached_on:
+              in_future: cannot be in the future

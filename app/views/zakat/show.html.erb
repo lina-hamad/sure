@@ -1,0 +1,28 @@
+<% assessment = @report.assessment %>
+<% hawl = @report.hawl %>
+
+<div class="space-y-4 pb-6 lg:pb-12">
+  <header>
+    <h1 class="text-2xl font-semibold text-primary"><%= t(".title") %></h1>
+    <p class="text-sm text-secondary mt-1"><%= t(".subtitle") %></p>
+  </header>
+
+  <% if @report.gold_quote.nil? %>
+    <%= render DS::Alert.new(variant: :warning, message: t(".no_gold_price")) %>
+  <% end %>
+  <% if hawl.status == :not_set %>
+    <%= render DS::Alert.new(variant: :info, message: t(".no_hawl_date")) %>
+  <% end %>
+  <% if hawl.missed_years.positive? %>
+    <%= render DS::Alert.new(variant: :warning, message: t(".missed_years", count: hawl.missed_years)) %>
+  <% end %>
+  <% if assessment.incomplete? %>
+    <%= render DS::Alert.new(variant: :warning, message: t(".incomplete")) %>
+  <% end %>
+
+  <%= render "zakat/summary", report: @report %>
+  <%= render "zakat/settings", profile: @report.profile %>
+  <%= render "zakat/accounts", assessment: assessment %>
+  <%= render "zakat/months", report: @report %>
+  <%= render "zakat/rules" %>
+</div>
