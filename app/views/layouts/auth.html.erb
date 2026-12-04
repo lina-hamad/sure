@@ -3,6 +3,17 @@
     <div class="flex flex-col min-h-full px-6 py-12 bg-surface">
       <div class="grow flex flex-col justify-center">
         <div class="sm:mx-auto sm:w-full sm:max-w-md">
+          <nav class="flex justify-center mb-6" aria-label="<%= t("layouts.auth.language") %>">
+            <div class="bg-surface-inset rounded-lg p-1 flex gap-1">
+              <% { "en" => "English", "ar" => "العربية" }.each do |code, name| %>
+                <%= link_to name, url_for(request.query_parameters.merge(locale: code)),
+                      lang: code,
+                      aria: { current: (I18n.locale.to_s == code ? "true" : nil) },
+                      class: class_names("px-4 py-1.5 rounded-md text-sm font-medium",
+                                         I18n.locale.to_s == code ? "bg-surface shadow-sm text-primary" : "text-secondary hover:text-primary") %>
+              <% end %>
+            </div>
+          </nav>
           <div class="flex justify-center mt-2 md:mb-6">
             <%= image_tag "logomark.svg", class: "w-16 mb-6" %>
           </div>
@@ -33,12 +44,6 @@
           <%= yield %>
         </div>
       </div>
-
-      <nav class="flex justify-center gap-3 text-sm text-secondary mt-6" aria-label="<%= t("layouts.auth.language") %>">
-        <%= link_to "English", url_for(request.query_parameters.merge(locale: "en")), lang: "en", class: class_names("hover:text-primary", "text-primary font-medium" => I18n.locale == :en) %>
-        <span aria-hidden="true">·</span>
-        <%= link_to "العربية", url_for(request.query_parameters.merge(locale: "ar")), lang: "ar", class: class_names("hover:text-primary", "text-primary font-medium" => I18n.locale == :ar) %>
-      </nav>
 
       <%= render "layouts/shared/footer" %>
     </div>
