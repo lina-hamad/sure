@@ -14,7 +14,7 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get accounts_url
     assert_response :success
-    assert_select "p.ml-auto.privacy-sensitive"
+    assert_select "p.ms-auto.privacy-sensitive"
   end
 
   # Every provider but FinanceKit, which lists its accounts on its own, shows its
