@@ -29,6 +29,21 @@ involved: [Discord](https://discord.gg/36ZGBsxYEK) • [Website](https://sure.am
 > This repository is a community fork of the now-abandoned Maybe Finance project. <br />
 > Learn more in their [final release](https://github.com/maybe-finance/maybe/releases/tag/v0.6.0) doc.
 
+## Zakat and Arabic (this fork)
+
+This fork adds a **Zakat** page and a full **Arabic, right-to-left** version of Sure.
+
+- **Zakat, worked out from your own records.** Sure shows the zakat you expect to pay and explains it step by step: which accounts count and why, the nisab, the hawl (a full lunar year), and the rate. Each account shows its zakat category and the ruling behind it, with its source.
+- **Always up to date.** Nothing is stored: every visit recomputes from Sure's daily balances, so adding, editing, deleting or importing records, backdated ones included, changes the result.
+- **Month by month.** What you would owe if your year ended at the end of each of the last 12 months.
+- **Your choices.** Nisab on gold, silver or their average; debts deducted or not; worn jewelry zakatable or not; hijri (2.5%) or gregorian (2.577%) year. Per account: change the category, and for long-term shares say whether the company pays zakat.
+- **Rulings** follow the International Zakat Organization, reviewed and approved by the project's sheikh.
+- **Arabic:** pick the language on the sign-in page; it stays on every page and is saved to your account.
+
+Docs: [how it works](docs/zakat/README.md) · [rules and sources](docs/zakat/rules.md) · [demo family and script](docs/zakat/demo.md)
+
+Try it: `bin/rails demo_data:zakat`, then sign in as `zakat@example.com` and open **Zakat** in the sidebar.
+
 ## Backstory
 
 The [Maybe Finance](https://github.com/maybe-finance/maybe) (archived/abandoned repo) team spent most of 2021–2022 building a full-featured personal finance and wealth management app. It even included an “Ask an Advisor” feature that connected users with a real CFP/CFA — all included with your subscription.
