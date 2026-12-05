@@ -1,0 +1,6 @@
+<%# A round button that stays in the corner and opens the booklet. %>
+<div class="fixed end-6 bottom-24 lg:bottom-6 z-20">
+  <%= render DS::Link.new(href: zakat_booklet_path, frame: :modal, icon: "book-open", size: :lg,
+        class: "rounded-full shadow-border-xs", id: "zakat-booklet-button",
+        aria: { label: t("zakat_booklet.open") }, title: t("zakat_booklet.open")) %>
+</div>

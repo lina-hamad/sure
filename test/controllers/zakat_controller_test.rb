@@ -19,11 +19,12 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{ActionView::RecordIdentifier.dom_id(accounts(:depository), :zakat)}"
   end
 
-  test "ends with the booklet, open on its first page" do
-    get zakat_path
+  test "offers the booklet from a button on the Zakat pages" do
+    [ zakat_path, zakat_assets_path ].each do |path|
+      get path
 
-    assert_select "[data-controller=zakat-booklet] [data-zakat-booklet-target=page]", count: 7
-    assert_select "[data-zakat-booklet-target=page]:not(.hidden)", count: 1
+      assert_select "a#zakat-booklet-button[href=?][data-turbo-frame=modal]", zakat_booklet_path
+    end
   end
 
   test "loads the hawl line on its own, after the headline figure" do

@@ -3,6 +3,7 @@ en:
   zakat_booklet:
     title: A little Zakat booklet
     hint: The basics in a few short pages
+    open: Open the Zakat booklet
     previous: Previous
     next: Next
     pages:

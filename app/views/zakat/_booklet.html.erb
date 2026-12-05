@@ -1,30 +1,44 @@
-<%# A short, plain-language guide to Zakat, one page at a time. %>
-<% pages = t("zakat_booklet.pages") %>
-<div class="space-y-3" data-controller="zakat-booklet" data-action="turbo:morph@window->zakat-booklet#show">
-  <% pages.each_with_index do |page, index| %>
-    <article class="<%= class_names("min-h-72 space-y-3 rounded-lg border border-primary bg-surface-inset p-4", hidden: index.positive?) %>" data-zakat-booklet-target="page">
-      <h3 class="text-base font-semibold text-primary"><%= page[:title] %></h3>
-      <% if page[:verse] %>
-        <figure class="text-center space-y-1">
-          <blockquote class="text-lg text-primary" lang="ar" dir="rtl"><%= page[:verse] %></blockquote>
-          <figcaption class="text-xs text-secondary"><%= page[:verse_source] %></figcaption>
-        </figure>
+<%# An open book: two facing pages at a time, starting with the cover. %>
+<% pages = [ { cover: true } ] + t("zakat_booklet.pages") %>
+<% spreads = pages.each_slice(2).to_a %>
+<div class="space-y-3 pb-2" data-controller="zakat-booklet"
+     data-action="keydown.left@window->zakat-booklet#previous keydown.right@window->zakat-booklet#next">
+  <% spreads.each_with_index do |spread, index| %>
+    <div class="<%= class_names("grid md:grid-cols-2 overflow-hidden rounded-xl border border-primary bg-surface-inset", hidden: index.positive?) %>" data-zakat-booklet-target="page">
+      <% spread.each_with_index do |page, side| %>
+        <article class="<%= class_names("min-h-96 p-6 space-y-3", "border-t md:border-t-0 md:border-s border-primary": side == 1) %>">
+          <% if page[:cover] %>
+            <div class="flex h-full flex-col items-center justify-center gap-3 text-center">
+              <%= icon "book-open", size: "2xl" %>
+              <h3 class="text-2xl font-semibold text-primary"><%= t("zakat_booklet.title") %></h3>
+              <p class="text-sm text-secondary"><%= t("zakat_booklet.hint") %></p>
+            </div>
+          <% else %>
+            <h3 class="text-lg font-semibold text-primary"><%= page[:title] %></h3>
+            <% if page[:verse] %>
+              <figure class="text-center space-y-1">
+                <blockquote class="text-lg text-primary" lang="ar" dir="rtl"><%= page[:verse] %></blockquote>
+                <figcaption class="text-xs text-secondary"><%= page[:verse_source] %></figcaption>
+              </figure>
+            <% end %>
+            <ul class="list-disc ps-5 space-y-2 text-sm text-primary">
+              <% page[:points].each do |point| %>
+                <li><%= point %></li>
+              <% end %>
+            </ul>
+            <% if page[:note] %>
+              <p class="text-xs text-secondary"><%= page[:note] %></p>
+            <% end %>
+          <% end %>
+        </article>
       <% end %>
-      <ul class="list-disc ps-5 space-y-2 text-sm text-primary">
-        <% page[:points].each do |point| %>
-          <li><%= point %></li>
-        <% end %>
-      </ul>
-      <% if page[:note] %>
-        <p class="text-xs text-secondary"><%= page[:note] %></p>
-      <% end %>
-    </article>
+    </div>
   <% end %>
 
   <div class="flex items-center justify-between gap-3">
     <%= render DS::Button.new(text: t("zakat_booklet.previous"), variant: :outline, icon: "chevron-left", type: "button", disabled: true,
           data: { zakat_booklet_target: "previous", action: "zakat-booklet#previous" }) %>
-    <p class="text-xs text-secondary" aria-live="polite" data-zakat-booklet-target="position">1 / <%= pages.size %></p>
+    <p class="text-xs text-secondary" aria-live="polite" data-zakat-booklet-target="position">1 / <%= spreads.size %></p>
     <%= render DS::Button.new(text: t("zakat_booklet.next"), variant: :outline, icon: "chevron-right", icon_position: :right, type: "button",
           data: { zakat_booklet_target: "next", action: "zakat-booklet#next" }) %>
   </div>

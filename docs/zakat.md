@@ -50,7 +50,7 @@ A chart of net zakatable wealth across the year being assessed, every 14 days, a
 
 ### The booklet
 
-At the bottom of the page, a short booklet explains the basics one page at a time. Its text is in `config/locales/views/zakat_booklet/` and follows the rules above. It has not yet been reviewed by a scholar.
+A round book button on the Zakat and My Assets pages opens a short booklet that explains the basics, two facing pages at a time. Its text is in `config/locales/views/zakat_booklet/` and follows the rules above. It has not yet been reviewed by a scholar.
 
 ### Monthly view
 

@@ -513,6 +513,7 @@ Rails.application.routes.draw do
     get "assets/new", to: "assets#new", as: :new_asset
     post "assets", to: "assets#create"
     get "metal_prices", to: "metal_prices#show", as: :metal_prices
+    get "booklet", to: "booklets#show", as: :booklet
   end
 
   # Family-wide investment hub, built on the Reports section framework.

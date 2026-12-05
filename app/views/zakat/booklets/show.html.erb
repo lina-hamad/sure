@@ -1,0 +1,6 @@
+<%= render DS::Dialog.new(width: "full", content_class: "lg:!w-3/5 lg:!max-w-5xl") do |dialog| %>
+  <% dialog.with_header(title: t("zakat_booklet.title"), subtitle: t("zakat_booklet.hint")) %>
+  <% dialog.with_body do %>
+    <%= render "zakat/booklet" %>
+  <% end %>
+<% end %>

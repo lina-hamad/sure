@@ -50,8 +50,7 @@
   <%= render "zakat/section", title: t("zakat.rules.title"), hint: t("zakat.rules.hint"),
         body: render("zakat/rules") %>
 
-  <%= render "zakat/section", title: t("zakat_booklet.title"), hint: t("zakat_booklet.hint"), open: true,
-        body: render("zakat/booklet") %>
-
   <p class="text-xs text-secondary"><%= t(".disclaimer") %></p>
+
+  <%= render "zakat/booklet_button" %>
 </div>

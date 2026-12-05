@@ -3,6 +3,7 @@ ar:
   zakat_booklet:
     title: دليل الزكاة الصغير
     hint: أهم ما تحتاج معرفته في صفحات قليلة
+    open: افتح دليل الزكاة
     previous: السابق
     next: التالي
     pages:
