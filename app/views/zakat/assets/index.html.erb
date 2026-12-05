@@ -14,7 +14,10 @@
       </h1>
       <p class="text-sm text-secondary"><%= t("zakat_assets.subtitle") %></p>
     </div>
-    <%= render DS::Link.new(text: t("zakat_assets.see_zakat"), href: zakat_path, variant: :primary, icon: "arrow-right", icon_position: :right) %>
+    <div class="flex flex-wrap gap-2">
+      <%= render DS::Link.new(text: t("zakat_quick_asset.add"), href: zakat_new_asset_path, variant: :secondary, icon: "plus", frame: :modal) %>
+      <%= render DS::Link.new(text: t("zakat_assets.see_zakat"), href: zakat_path, variant: :primary, icon: "arrow-right", icon_position: :right) %>
+    </div>
   </header>
 
   <div class="grid gap-4 sm:grid-cols-2">

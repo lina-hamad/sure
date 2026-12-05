@@ -1,0 +1,16 @@
+---
+en:
+  zakat_quick_asset:
+    add: Add asset
+    title: Add Asset
+    category: Category
+    value: Value (%{currency})
+    acquired: When did you acquire this?
+    acquired_hint: Used for Hawl. If unsure, prefer an earlier date rather than leaving it blank.
+    name: Name
+    optional: optional
+    name_placeholder: e.g., My asset
+    save_close: Save & close
+    save_another: Save & add another
+    saved: "%{name} added."
+    invalid: Please check the details and try again.

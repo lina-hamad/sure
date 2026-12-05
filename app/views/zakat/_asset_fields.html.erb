@@ -1,4 +1,6 @@
-<%# locals: (account:) %>
+<%# locals: (account:, types: nil, selected: nil, extra: nil) %>
+<%# With types and extra (the quick Add Asset dialog), the type becomes the
+    category and extra holds the value, date and name fields. %>
 <%# The Zakat section of Sure's own account form. Name, value, acquired date and
     notes stay Sure's fields; this only adds what Zakat needs. %>
 <% profile = Current.user.zakat_profile %>
@@ -11,8 +13,9 @@
       <% if account.accountable_type == "Property" %>
         <%= render "zakat/property_fields", account: account, classification: classification %>
       <% else %>
-      <% types = Zakat::AssetType.for(account) %>
-      <% selected = classification&.asset_type || Zakat::AssetType.default_key_for(account) %>
+      <% quick = extra.present? %>
+      <% types ||= Zakat::AssetType.for(account) %>
+      <% selected = classification&.asset_type || selected || Zakat::AssetType.default_key_for(account) %>
       <% current = Zakat::AssetType.find(selected) %>
       <% type_data = types.to_h { |type| [ type.key, { name: t("zakat_asset.types.#{type.key}.name"), percent: type.percent, metal: type.metal,
                                                          ownership: type.ownership, ruling: t("zakat_asset.types.#{type.key}.ruling") } ] } %>
@@ -26,20 +29,20 @@
              data-zakat-asset-summary-value="<%= t("zakat_asset.summary", type: "__TYPE__", percent: "__PERCENT__") %>"
              data-zakat-asset-rule-value="<%= t("zakat_asset.rule_decides") %>"
              class="space-y-3">
-          <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <label class="flex items-center justify-between gap-3 cursor-pointer" <%= "hidden" if quick %>>
             <span>
               <span class="block text-sm font-medium text-primary"><%= t("zakat_asset.track") %></span>
               <span class="block text-xs text-secondary"><%= t("zakat_asset.track_hint") %></span>
             </span>
             <%= hidden_field_tag "zakat[track]", "0", id: nil %>
-            <%= check_box_tag "zakat[track]", "1", classification.present?, id: "zakat_track",
+            <%= check_box_tag "zakat[track]", "1", quick || classification.present?, id: "zakat_track",
                   class: "checkbox checkbox--light", data: { zakat_asset_target: "track", action: "zakat-asset#toggle" } %>
           </label>
 
-          <div class="space-y-3" data-zakat-asset-target="fields" <%= "hidden" unless classification %>>
+          <div class="space-y-3" data-zakat-asset-target="fields" <%= "hidden" unless quick || classification %>>
             <div class="form-field">
               <div class="form-field__body">
-                <label for="zakat_asset_type" class="form-field__label"><%= t("zakat_asset.type") %></label>
+                <label for="zakat_asset_type" class="form-field__label"><%= quick ? t("zakat_quick_asset.category") : t("zakat_asset.type") %></label>
                 <%= select_tag "zakat[asset_type]", options_for_select(types.map { |type| [ t("zakat_asset.types.#{type.key}.name"), type.key ] }, selected),
                       id: "zakat_asset_type", class: "form-field__input",
                       data: { zakat_asset_target: "type", action: "zakat-asset#changeType" } %>
@@ -87,7 +90,11 @@
               </div>
             </div>
 
-            <p class="text-xs text-secondary"><%= t("zakat_asset.acquired_hint") %></p>
+            <% if quick %>
+              <%= extra %>
+            <% else %>
+              <p class="text-xs text-secondary"><%= t("zakat_asset.acquired_hint") %></p>
+            <% end %>
 
             <details class="group rounded-xl border border-secondary bg-surface">
               <summary class="flex items-center gap-3 cursor-pointer p-3 list-none">
