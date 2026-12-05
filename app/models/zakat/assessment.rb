@@ -69,7 +69,7 @@ class Zakat::Assessment
     threshold = nisab(quote)
     return nil unless threshold
 
-    net_base >= threshold ? net_base * Zakat::RATE : zero
+    net_base >= threshold ? net_base * profile.rate : zero
   end
 
   def accounts

@@ -33,18 +33,18 @@
   <% if hawl.missed_years.positive? %>
     <%= render DS::Alert.new(variant: :warning, message: t(".missed_years", count: hawl.missed_years)) %>
   <% end %>
-  <% assessment.notices.each do |notice| %>
-    <%= render DS::Alert.new(variant: :warning, message: t(".notices.#{notice}")) %>
-  <% end %>
-
   <% if hawl.status == :not_set || pending.any? %>
     <%= render "zakat/todo", profile: @report.profile, ask_date: hawl.status == :not_set, lines: pending %>
+  <% end %>
+
+  <% assessment.notices.each do |notice| %>
+    <%= render DS::Alert.new(variant: :warning, message: t(".notices.#{notice}")) %>
   <% end %>
 
   <%= render "zakat/section", title: t("zakat.accounts.title"),
         hint: t("zakat.accounts.help", date: zakat_date(assessment.date)),
         body: render("zakat/accounts", lines: assessment.lines - pending, any_accounts: assessment.lines.any?) %>
-  <%= render "zakat/section", title: t("zakat.months.title"), hint: t("zakat.months.help"),
+  <%= render "zakat/section", title: t("zakat.months.title"), hint: t("zakat.months.help", rate: zakat_rate(@report.profile)),
         body: render("zakat/months", report: @report) %>
   <%= render "zakat/section", title: t("zakat.settings.title"), hint: t("zakat.settings.hint"),
         open: @report.quote.nil?,

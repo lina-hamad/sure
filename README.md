@@ -29,6 +29,16 @@ involved: [Discord](https://discord.gg/36ZGBsxYEK) • [Website](https://sure.am
 > This repository is a community fork of the now-abandoned Maybe Finance project. <br />
 > Learn more in their [final release](https://github.com/maybe-finance/maybe/releases/tag/v0.6.0) doc.
 
+## Zakat and Arabic (this fork)
+
+This fork adds a **Zakat** page and an Arabic, right-to-left interface.
+
+- The expected Zakat is calculated from your own records, with the amount first and every step, account and rule one click away.
+- Nothing is stored: adding, editing, deleting or importing records, backdated ones included, changes the result once balances are recalculated.
+- You choose a gold or silver nisab, a Hijri or Gregorian year, and whether to deduct debts or count worn jewelry.
+
+Read [the rules, sources, assumptions and limits](docs/zakat.md) and [the demo script](docs/zakat-demo.md). Try it with `bin/rails demo_data:zakat`.
+
 ## Backstory
 
 The [Maybe Finance](https://github.com/maybe-finance/maybe) (archived/abandoned repo) team spent most of 2021–2022 building a full-featured personal finance and wealth management app. It even included an “Ask an Advisor” feature that connected users with a real CFP/CFA — all included with your subscription.

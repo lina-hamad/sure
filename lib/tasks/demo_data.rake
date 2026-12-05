@@ -11,6 +11,12 @@ namespace :demo_data do
     puts "Apple Wallet demo ready: #{item.accounts.count} linked accounts."
   end
 
+  desc "Load the Zakat demo family, with 14 months of history"
+  task zakat: :environment do
+    family = Demo::ZakatGenerator.new.generate!
+    puts "Zakat demo ready: #{family.accounts.count} accounts. Sign in as #{Demo::ZakatGenerator::EMAIL} or #{Demo::ZakatGenerator::MEMBER_EMAIL}."
+  end
+
   desc "Load empty demo dataset (no financial data)"
   task empty: :environment do
     start = Time.now

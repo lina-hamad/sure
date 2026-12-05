@@ -1,11 +1,13 @@
 # Zakat on a user's own accounts. The rules, their sources and the known limits
 # are documented in docs/zakat.md; keep the two in step.
 module Zakat
-  RATE = BigDecimal("0.025")
+  # The rate and the length of a year for each calendar the user can follow.
+  CALENDARS = {
+    "hijri" => { rate: BigDecimal("0.025"), year_days: 354 },
+    "gregorian" => { rate: BigDecimal("0.02577"), year_days: 365 }
+  }.freeze
   # Weight of pure metal whose value is the nisab for money.
   NISAB_GRAMS = { "gold" => 85, "silver" => 595 }.freeze
-  # A lunar (Hijri) year approximated in days.
-  LUNAR_YEAR_DAYS = 354
 
   def self.table_name_prefix
     "zakat_"

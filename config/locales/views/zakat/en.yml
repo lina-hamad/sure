@@ -29,8 +29,11 @@ en:
       price:
         market: "%{price} per gram, market price of %{date}"
         manual: "%{price} per gram, entered by you"
-      above_nisab: Your net zakatable wealth is %{net}. That reaches the nisab of %{nisab}, so 2.5% of it is due.
+      above_nisab: Your net zakatable wealth is %{net}. That reaches the nisab of %{nisab}, so %{rate} of it is due.
       below_nisab: Your net zakatable wealth is %{net}. That is %{gap} below the nisab of %{nisab}, so no Zakat is due.
+      below_at_start: When this year began on %{date}, your net zakatable wealth was %{net}, below the nisab of %{nisab}. So a full year has not passed and nothing is due for it. Enter the date your wealth reached the nisab. If you had money then that is not recorded, add it with that date.
+      start_of_year: Net zakatable wealth when the year began (%{date})
+      rate: Rate
       nisab_help: The nisab is the smallest wealth on which Zakat is due.
       incomplete: Not final. Some accounts are not counted yet.
       how: How was this calculated?
@@ -44,6 +47,7 @@ en:
       help: The year is counted from the date you last paid. If you have never paid, use the date your wealth first reached the nisab.
       last_paid_on: Date you last paid Zakat
       nisab_reached_on: Date your wealth first reached the nisab
+      calendar: Count the year as
       nisab_metal: Measure the nisab in
       manual_gold_price: Price of 1 g of 24k gold in %{currency} (leave empty to use the market price)
       manual_silver_price: Price of 1 g of pure silver in %{currency} (leave empty to use the market price)
@@ -52,6 +56,9 @@ en:
       include_worn_jewelry: Count jewelry that is worn
       include_worn_jewelry_help: Scholars differ. Off by default.
       save: Save
+    calendar_options:
+      hijri: Hijri year (354 days, 2.5%)
+      gregorian: Gregorian year (365 days, 2.577%)
     metal_options:
       gold: Gold (%{grams} g)
       silver: Silver (%{grams} g)
@@ -70,7 +77,7 @@ en:
     months:
       title: Month by month
       empty: No earlier month has a balance record yet.
-      help: What 2.5% of your net zakatable wealth would have been at the end of each month. This is an estimate, not a monthly obligation.
+      help: What %{rate} of your net zakatable wealth would have been at the end of each month. This is an estimate, not a monthly obligation.
       month: Month
       net_base: Net zakatable wealth
       estimate: Estimate
@@ -81,8 +88,8 @@ en:
       hint: What counts, what does not, and the sources
       source: Source
       nisab: The nisab for money is measured in gold (85 g) by default; you may choose silver (595 g).
-      rate: The rate is 2.5% of net zakatable wealth for a lunar year.
-      hawl: A lunar year is taken as 354 days. The whole balance on the day it completes counts, including money gained during the year. Dips below the nisab in between are ignored.
+      rate: The rate is 2.5% of net zakatable wealth for a lunar year, or 2.577% if you count a Gregorian year.
+      hawl: A lunar year is taken as 354 days. Your wealth must reach the nisab both when the year begins and when it completes; dips in between are ignored. The whole balance on the day it completes counts, including money gained during the year.
       debts: Debts are not deducted unless you choose to. If you do, only the part payable now is deducted.
       shares: Shares held for trading count at market value.
       long_term_shares: Shares and fund units held long term are not counted; their Zakat is on the company or fund.

@@ -50,6 +50,14 @@ module ZakatHelper
     Zakat::Classification.allowed_categories_for(account).map { |category| [ t("zakat.categories.#{category}"), category ] }
   end
 
+  def zakat_rate(profile)
+    number_to_percentage(profile.rate * 100, precision: 3, strip_insignificant_zeros: true)
+  end
+
+  def zakat_calendar_options
+    Zakat::CALENDARS.keys.map { |calendar| [ t("zakat.calendar_options.#{calendar}"), calendar ] }
+  end
+
   def zakat_metal_options
     Zakat::NISAB_GRAMS.map { |metal, grams| [ t("zakat.metal_options.#{metal}", grams: grams), metal ] }
   end

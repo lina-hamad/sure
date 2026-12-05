@@ -24,7 +24,7 @@ class Zakat::ProfilesController < ApplicationController
     def profile_params
       params.require(:zakat_profile).permit(
         :last_paid_on, :nisab_reached_on, :nisab_metal, :manual_gold_price, :manual_silver_price,
-        :deduct_debts, :include_worn_jewelry
+        :deduct_debts, :include_worn_jewelry, :calendar
       )
     end
 end

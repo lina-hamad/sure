@@ -30,8 +30,25 @@ class Zakat::Report
     assessment.nisab(quote)
   end
 
+  # Nothing is due on a completed year that began below the nisab. Only the start
+  # and the end of the year are checked, not the days between.
   def zakat_due
-    assessment.zakat_due(quote)
+    due = assessment.zakat_due(quote)
+    due && below_nisab_at_start? ? Money.new(0, assessment.currency) : due
+  end
+
+  # The position on the day the completed year began, measured against the same
+  # nisab as the headline figure.
+  def start_assessment
+    return unless hawl.complete?
+
+    @start_assessment ||= assessment_on(hawl.start_on)
+  end
+
+  def below_nisab_at_start?
+    return false unless start_assessment && nisab
+
+    start_assessment.net_base < nisab
   end
 
   # Month-end estimates, newest first, for months with at least one balance
@@ -40,11 +57,16 @@ class Zakat::Report
   def months
     @months ||= (1..MONTHS).filter_map do |months_ago|
       date = (today << months_ago).end_of_month
-      month = Zakat::Assessment.new(user: user, date: date, profile: profile, accounts: assessment.accounts,
-                                    classifications: assessment.classifications)
+      month = assessment_on(date)
       next if month.lines.none?(&:recorded)
 
       Month.new(date: date, net_base: month.net_base, estimate: month.zakat_due(quote), incomplete: month.incomplete?)
     end
   end
+
+  private
+    def assessment_on(date)
+      Zakat::Assessment.new(user: user, date: date, profile: profile, accounts: assessment.accounts,
+                            classifications: assessment.classifications)
+    end
 end

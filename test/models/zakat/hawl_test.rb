@@ -29,6 +29,25 @@ class Zakat::HawlTest < ActiveSupport::TestCase
     assert_equal 0, hawl.missed_years
   end
 
+  test "knows when the assessed year began" do
+    assert_nil Zakat::Hawl.for(nil, today: TODAY).start_on
+    assert_equal TODAY - 100, Zakat::Hawl.for(TODAY - 100, today: TODAY).start_on
+    assert_equal TODAY - 800 + 354, Zakat::Hawl.for(TODAY - 800, today: TODAY).start_on
+  end
+
+  test "follows a Gregorian year when asked to" do
+    profile = Zakat::Profile.new(calendar: "gregorian", last_paid_on: TODAY - 365)
+
+    assert_equal TODAY, profile.hawl(TODAY).assess_on
+    assert_equal BigDecimal("0.02577"), profile.rate
+  end
+
+  test "counts from the later of the two dates" do
+    profile = Zakat::Profile.new(last_paid_on: TODAY - 500, nisab_reached_on: TODAY - 40)
+
+    assert_equal TODAY - 40, profile.anchor_date
+  end
+
   test "counts earlier years that are not assessed" do
     hawl = Zakat::Hawl.for(TODAY - 800, today: TODAY)
 

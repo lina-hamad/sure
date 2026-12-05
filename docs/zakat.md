@@ -18,14 +18,16 @@ The page shows the amount first, with one sentence saying why. Below it, **To ma
 ```
 net zakatable wealth = zakatable assets − debts payable now, if you chose to deduct them   (never below 0)
 nisab                = 85 g × price of 1 g of gold, or 595 g × price of 1 g of silver
-Zakat                = net zakatable wealth × 2.5%                                          (0 if below the nisab)
+Zakat                = net zakatable wealth × 2.5% (Gregorian year: 2.577%)               (0 if below the nisab)
 ```
 
 Amounts are read from Sure's daily account balances on the assessment date and converted to the family currency with the exchange rate for that date. A negative balance counts as zero.
 
 ### Which date is assessed
 
-A lunar year is taken as 354 days, counted from the last payment date, or from the date the nisab was first reached.
+A lunar year is taken as 354 days; a user who counts a Gregorian year gets 365 days and 2.577%. It is counted from the last payment date or the date the wealth reached the nisab, whichever is later.
+
+Nothing is due for a completed year whose first day was below the nisab. Only the first and last day are checked.
 
 | Situation | Date assessed | What the page shows |
 |---|---|---|
@@ -68,7 +70,7 @@ The page also warns when you hold:
 
 ## Rules and sources
 
-The choices below were made by the team's religious consultant (a holder of a Zakat certificate), answering a written list of questions on 2026-12-04. Published sources are linked only where they say what the calculator does.
+The choices below were made by the team's religious consultant (a holder of a Zakat certificate), answering a written list of questions on 2026-12-04. In each question the first option was the view of the International Zakat Organization (izakat.org) or the closest to it; its texts were not re-checked for this document. Published sources are linked only where they say what the calculator does.
 
 | Rule | Basis |
 |---|---|
@@ -86,7 +88,9 @@ The choices below were made by the team's religious consultant (a holder of a Za
 | Deposits held as guarantee are not counted | Consultant |
 | Undivided inheritance is not counted until divided | Consultant |
 | A joint account is treated as one wealth | Consultant |
-| The whole balance on the anniversary counts; dips in between are ignored | Consultant |
+| The nisab is checked on the first and last day of the year; dips in between are ignored | Consultant |
+| The whole balance on the anniversary counts, including money gained during the year | Consultant |
+| 2.5% for a Hijri year, 2.577% for a Gregorian year | Agreed points the consultant did not object to |
 | Home and private car not counted; property for sale or investment counted | Team decision with the consultant |
 
 Following the consultant gives a lower amount than the linked IIFA resolutions for long-term shares, receivables and term deposits.
@@ -130,7 +134,6 @@ No Zakat result is stored. Each page load reads the current balances, so adding,
 - Gold or silver held by weight or karat (enter its value as an account).
 - Whether the company or fund behind a long-term holding actually pays Zakat.
 - Recording payments, or calculating several missed years.
-- A Gregorian year at an adjusted rate.
 - Languages other than English and Arabic.
 
 ## Open questions
@@ -140,6 +143,10 @@ No Zakat result is stored. Each page load reads the current balances, so adding,
 - How heirs should pay on an undivided inheritance.
 - How to treat sold trade goods: the team's view is that Zakat is on the profit, which the calculator cannot yet separate.
 
+## Demo
+
+`bin/rails demo_data:zakat` creates a sample family. See [zakat-demo.md](zakat-demo.md).
+
 ## For developers
 
 | Part | Location |
@@ -147,7 +154,7 @@ No Zakat result is stored. Each page load reads the current balances, so adding,
 | Rule constants | `app/models/zakat.rb` |
 | One date's position | `app/models/zakat/assessment.rb` |
 | Account categories and defaults | `app/models/zakat/classification.rb` |
-| Lunar year | `app/models/zakat/hawl.rb` |
+| Zakat year | `app/models/zakat/hawl.rb` |
 | Gold and silver price | `app/models/zakat/metal_price.rb`, `app/models/zakat/currency_api.rb` |
 | Page data, including months | `app/models/zakat/report.rb` |
 | Tables | `zakat_profiles`, `zakat_classifications` |
