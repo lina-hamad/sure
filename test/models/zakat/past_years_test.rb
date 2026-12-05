@@ -12,30 +12,39 @@ class Zakat::PastYearsTest < ActiveSupport::TestCase
     @profile.last_paid_on = Date.current - 708
   end
 
-  test "calculates each unpaid year and totals them" do
+  test "takes earlier unpaid Zakat off before the later year" do
     record_balance(@account, date: Date.current - 708, amount: 20_000)
 
     assert_equal [ Money.new(500, "USD") ], report.past_years.map(&:due)
-    assert_equal Money.new(500, "USD"), report.zakat_due
-    assert_equal Money.new(1_000, "USD"), report.total_due
-    assert report.total_final?
-  end
-
-  test "shows the total under the other opinion" do
-    record_balance(@account, date: Date.current - 708, amount: 20_000)
-
-    assert_equal Money.new(BigDecimal("987.5"), "USD"), report.total_due(deduct: true)
-  end
-
-  test "takes earlier unpaid Zakat off later years when debts are deducted" do
-    @profile.deduct_debts = true
-    record_balance(@account, date: Date.current - 708, amount: 20_000)
-
     assert_equal Money.new(500, "USD"), report.earlier_unpaid
     assert_equal Money.new(19_500, "USD"), report.net_base
     assert_equal Money.new(BigDecimal("487.5"), "USD"), report.zakat_due
     assert_equal Money.new(BigDecimal("987.5"), "USD"), report.total_due
+    assert report.total_final?
+  end
+
+  test "shows the total under the opinion that does not deduct it" do
+    record_balance(@account, date: Date.current - 708, amount: 20_000)
+
     assert_equal Money.new(1_000, "USD"), report.total_due(deduct: false)
+  end
+
+  test "carries the deduction across several years" do
+    @profile.last_paid_on = Date.current - 354 * 3
+    record_balance(@account, date: Date.current - 354 * 3, amount: 20_000)
+
+    assert_equal [ Money.new(500, "USD"), Money.new(BigDecimal("487.5"), "USD") ], report.past_years.map(&:due)
+    assert_equal Money.new(BigDecimal("1462.8125"), "USD"), report.total_due
+  end
+
+  test "owes nothing once earlier unpaid Zakat takes the wealth below the nisab" do
+    record_balance(@account, date: Date.current - 708, amount: 8_600)
+    record_balance(@account, date: Date.current - 1, amount: 8_600)
+
+    assert report.below_nisab_at_start?
+    assert_equal Money.new(0, "USD"), report.zakat_due
+    assert_equal Money.new(215, "USD"), report.total_due
+    assert_equal Money.new(430, "USD"), report.total_due(deduct: false)
   end
 
   test "reads each year from the balances of its own dates" do
@@ -44,7 +53,7 @@ class Zakat::PastYearsTest < ActiveSupport::TestCase
     record_balance(@account, date: Date.current - 1, amount: 20_000)
 
     assert_equal [ Money.new(300, "USD") ], report.past_years.map(&:due)
-    assert_equal Money.new(800, "USD"), report.total_due
+    assert_equal Money.new(BigDecimal("792.5"), "USD"), report.total_due
   end
 
   test "owes nothing for a year that began below the nisab" do

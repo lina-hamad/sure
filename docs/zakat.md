@@ -42,7 +42,7 @@ Every year completed since the date entered counts as unpaid. When there is more
 - Each year is read from the balances on its own first and last day, with the metal price of its last day.
 - A year with no balance record on its first or last day, or no metal price, is shown as **Unknown** and the total is marked as not final. It is never treated as zero.
 - At most 10 earlier years are calculated; the page says how many older ones were left out.
-- Scholars differ on whether the unpaid Zakat of an earlier year comes off the wealth of later years. The calculator ties this to **Deduct debts payable now**: off (default) it is not deducted, on it is. The page also shows the total under the other view.
+- The unpaid Zakat of earlier years comes off the wealth before a later year is calculated and its nisab checked, whatever the choice for other debts. Scholars differ; the page also shows the total without this deduction.
 
 ### Monthly view
 
@@ -77,7 +77,7 @@ The page also warns when you hold:
 
 ## Rules and sources
 
-The choices below were made by the team's religious consultant (a holder of a Zakat certificate), answering a written list of questions on 2026-12-04. In each question the first option was the view of the International Zakat Organization (izakat.org) or the closest to it; its texts were not re-checked for this document. Published sources are linked only where they say what the calculator does.
+Unless marked as research, the choices below were made by the team's religious consultant (a holder of a Zakat certificate), answering a written list of questions on 2026-12-04. In each question the first option was the view of the International Zakat Organization (izakat.org) or the closest to it; its texts were not re-checked for this document. Published sources are linked only where they say what the calculator does.
 
 | Rule | Basis |
 |---|---|
@@ -98,7 +98,7 @@ The choices below were made by the team's religious consultant (a holder of a Za
 | The nisab is checked on the first and last day of the year; dips in between are ignored | Consultant |
 | The whole balance on the anniversary counts, including money gained during the year | Consultant |
 | Every missed year is still due and calculated on its own | Research: [IslamQA 69940](https://islamqa.info/ar/answers/69940), [NZF](https://nzf.org.uk/knowledge/what-if-i-missed-a-number-of-years-of-zakat). **Not yet reviewed by the consultant** |
-| Unpaid Zakat of earlier years is deducted only with the debts option | Research, **not yet reviewed by the consultant**. For deducting: [NZF](https://nzf.org.uk/knowledge/will-an-outstanding-zakat-debt-be-deductible-when-calculating-my-zakat-for-this-year/), [SeekersGuidance (Hanafi)](https://seekersguidance.org/answers/hanafi-fiqh/how-do-i-pay-zakat-from-previous-years/). Not deducting by default follows the consultant's answer on debts and gives the higher amount |
+| Unpaid Zakat of earlier years is deducted before a later year is calculated | Research adopted by the team, **not yet reviewed by the consultant**: [NZF](https://nzf.org.uk/knowledge/will-an-outstanding-zakat-debt-be-deductible-when-calculating-my-zakat-for-this-year/), [SeekersGuidance (Hanafi)](https://seekersguidance.org/answers/hanafi-fiqh/how-do-i-pay-zakat-from-previous-years/), [Hanafi answer on IslamQA.org](https://islamqa.org/hanafi/themufti/153477/how-does-a-person-deduct-ones-debts-and-liabilities-when-calculating-missed-zakaat-for-previous-years/). [Others hold](https://almaal.org/delaying-zakat) that it is not deducted; that total is shown too |
 | 2.5% for a Hijri year, 2.577% for a Gregorian year | Agreed points the consultant did not object to |
 | Home and private car not counted; property for sale or investment counted | Team decision with the consultant |
 

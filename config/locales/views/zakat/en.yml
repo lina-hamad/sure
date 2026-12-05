@@ -34,6 +34,7 @@ en:
       above_nisab: Your net zakatable wealth is %{net}. That reaches the nisab of %{nisab}, so %{rate} of it is due.
       below_nisab: Your net zakatable wealth is %{net}. That is %{gap} below the nisab of %{nisab}, so no Zakat is due.
       below_at_start: When this year began on %{date}, your net zakatable wealth was %{net}, below the nisab of %{nisab}. So a full year has not passed and nothing is due for it. Enter the date your wealth reached the nisab. If you had money then that is not recorded, add it with that date.
+      below_after_unpaid: After taking off the unpaid Zakat of earlier years (%{unpaid}), your net zakatable wealth when this year began on %{date} was %{net}, below the nisab of %{nisab}. So nothing is due for it.
       start_of_year: Net zakatable wealth when the year began (%{date})
       rate: Rate
       nisab_help: The nisab is the smallest wealth on which Zakat is due.
@@ -48,8 +49,7 @@ en:
       unknown: Unknown
       total: "Total for these years: %{amount}"
       total_not_final: "Total so far: %{amount}. Not final, because something could not be counted."
-      not_deducting: "Each year is calculated without taking off the unpaid Zakat of earlier years. Scholars differ: taking it off first would by itself make the total %{other}. Turning on \"Deduct debts payable now\" does that, and deducts your other debts too."
-      deducting: "Because you deduct debts, the unpaid Zakat of earlier years is taken off before each later year. Scholars differ: without that, the total would be %{other}."
+      deducting: "The unpaid Zakat of earlier years is taken off before each later year is calculated. Scholars differ: without that, the total would be %{other}."
       assumed_unpaid: Every year completed since the date you entered is counted as unpaid. If you paid some, change the date you last paid under Settings.
       manual_price: Your own metal price is used for every year, which may differ from the price at that time.
       left_out:
@@ -109,7 +109,7 @@ en:
       nisab: The nisab for money is measured in gold (85 g) by default; you may choose silver (595 g).
       rate: The rate is 2.5% of net zakatable wealth for a lunar year, or 2.577% if you count a Gregorian year.
       hawl: A lunar year is taken as 354 days. Your wealth must reach the nisab both when the year begins and when it completes; dips in between are ignored. The whole balance on the day it completes counts, including money gained during the year.
-      missed_years: Every completed year you did not pay for is still due and is calculated on its own, with the nisab checked at its start and end. Scholars differ on taking the unpaid Zakat of earlier years off later ones; it is done only if you deduct debts.
+      missed_years: Every completed year you did not pay for is still due and is calculated on its own, with the nisab checked at its start and end. The unpaid Zakat of earlier years is taken off before a later year is calculated. Scholars differ.
       debts: Debts are not deducted unless you choose to. If you do, only the part payable now is deducted.
       shares: Shares held for trading count at market value.
       long_term_shares: Shares and fund units held long term are not counted; their Zakat is on the company or fund.

@@ -3,7 +3,7 @@
 <% latest = Zakat::Report::Year.new(end_on: hawl.assess_on, net_base: report.net_base, nisab: report.nisab,
      due: report.zakat_due, status: nil, incomplete: report.assessment.incomplete?) %>
 <% total = report.total_due %>
-<% other_total = report.total_due(deduct: !report.profile.deduct_debts?) %>
+<% other_total = report.total_due(deduct: false) %>
 
 <dl class="divide-y divide-secondary text-sm">
   <% (report.past_years + [ latest ]).each do |year| %>
@@ -30,11 +30,7 @@
   </p>
 
   <p class="text-secondary privacy-sensitive">
-    <% if report.profile.deduct_debts? %>
-      <%= t(".deducting", other: other_total ? format_money(other_total) : t(".unknown")) %>
-    <% else %>
-      <%= t(".not_deducting", other: other_total ? format_money(other_total) : t(".unknown")) %>
-    <% end %>
+    <%= t(".deducting", other: other_total ? format_money(other_total) : t(".unknown")) %>
   </p>
 
   <p class="text-xs text-secondary"><%= t(".assumed_unpaid") %></p>

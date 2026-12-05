@@ -29,7 +29,7 @@ He holds 15,000 today but held 2,500 when his year began, so a full year has not
 
 ## Unpaid earlier years
 
-Change Amina's **date you last paid** to 708 days (two lunar years) ago and save. The earlier year closes with 106,940 and owes **2,673.50**; with the current 2,821 the total is **5,494.50**. Set the date back to 354 days ago afterwards.
+Change Amina's **date you last paid** to 708 days (two lunar years) ago and save. The earlier year closes with 106,940 and owes **2,673.50**. That comes off the current year, which owes **2,754.16**, so the total is **5,427.66** (5,494.50 without the deduction). Set the date back to 354 days ago afterwards.
 
 ## Five-minute demo
 
@@ -37,7 +37,7 @@ Change Amina's **date you last paid** to 708 days (two lunar years) ago and save
 |---|---|---|
 | 0:00–1:00 | Rules and sources | The questions sent to the team's consultant, what was chosen, where it differs from IIFA, what is not supported |
 | 1:00–2:30 | Amina in Arabic: **2,821**, the sentence, "to make this accurate" | The answer first, then only what is missing. Classify the painting as trade goods: **2,841** |
-| 2:30–3:00 | "How was this calculated?" and the account list; then set the last payment two lunar years back | Start of year, nisab, rate, and a reason on every account; unpaid years each calculated and totalled (**5,494.50**), then set the date back |
+| 2:30–3:00 | "How was this calculated?" and the account list; then set the last payment two lunar years back | Start of year, nisab, rate, and a reason on every account; unpaid years each calculated and totalled (**5,427.66**), then set the date back |
 | 3:00–3:45 | Add a deposit of 10,000 to the current account dated 13 months ago, then reload | Nothing is stored: after the account syncs the start of year, the months and the amount (+250) change |
 | 3:45–4:15 | Sign in as Omar | Not due: the year began below the nisab. He cannot change Amina's answers |
 | 4:15–5:00 | Architecture | Computed from daily balances on each visit; assessment, classification, year and price are separate models; owner-only changes; price from an open dataset with a Yahoo fallback; tests |
