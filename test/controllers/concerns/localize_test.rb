@@ -13,43 +13,33 @@ class LocalizeTest < ActionDispatch::IntegrationTest
     assert_select "button", text: /Войти/i
   end
 
-  test "renders Arabic right to left and keeps the language picked before sign-in" do
+  test "renders Arabic right to left only when asked for in the address" do
     get new_session_url(locale: "ar")
     assert_response :success
     assert_select "html[lang=ar][dir=rtl]"
     assert_select "button", text: /تسجيل الدخول/
-
-    get new_registration_url
-    assert_response :success
-    assert_select "html[dir=rtl]"
-    assert_select "h2, h1, button, input[type=submit]", text: /إنشاء الحساب|أنشئ حسابك/
   end
 
-  test "a language picked on the sign-in page becomes the user's language" do
-    user = users(:family_admin)
-    user.update!(locale: "en")
-
+  test "sign-in and sign-up stay in English after Arabic was used" do
     get new_session_url(locale: "ar")
-    sign_in user
-    get root_url
 
-    assert_select "html[lang=ar][dir=rtl]"
-    assert_equal "ar", user.reload.locale
+    get new_session_url
+    assert_select "html[lang=en][dir=ltr]"
+    get new_registration_url
+    assert_select "html[lang=en][dir=ltr]"
   end
 
-  test "the picked language stays on every page and after signing out" do
+  test "an Arabic browser, profile or cookie does not switch the interface" do
     user = users(:family_admin)
-    user.update!(locale: "en")
+    user.update!(locale: "ar")
+    cookies[:locale] = "ar"
+
+    get new_session_url, headers: { "Accept-Language" => "ar" }
+    assert_select "html[lang=en][dir=ltr]"
+
     sign_in user
-
-    get root_url(locale: "ar")
-    get accounts_url
-    assert_select "html[lang=ar][dir=rtl]"
-    assert_equal "ar", user.reload.locale
-
-    delete session_url(Current.session)
-    get new_session_url
-    assert_select "html[lang=ar][dir=rtl]"
+    get accounts_url, headers: { "Accept-Language" => "ar" }
+    assert_select "html[lang=en][dir=ltr]"
   end
 
   test "ignores a language that is not supported in the cookie" do

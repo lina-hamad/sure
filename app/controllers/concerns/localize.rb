@@ -8,8 +8,13 @@ module Localize
   end
 
   private
+    # Languages offered only when asked for in the URL (?locale=ar): never
+    # picked up from a cookie, the profile, the family or the browser, so the
+    # interface (sign-in and sign-up included) stays in English by default.
+    PARAM_ONLY_LOCALES = %i[ar].freeze
+
     def switch_locale(&action)
-      locale = locale_from_param || locale_picked_before_sign_in || locale_from_user || locale_from_cookie || locale_from_accept_language || locale_from_family || I18n.default_locale
+      locale = locale_from_param || automatic_locale || I18n.default_locale
       remember_locale(locale) if Current.user
       I18n.with_locale(locale, &action)
     end
@@ -19,6 +24,15 @@ module Localize
     # signing out keeps it too.
     def remember_locale(locale)
       cookies.permanent[:locale] = locale.to_s unless cookies[:locale] == locale.to_s
+    end
+
+    # The first language found in the usual places, skipping param-only ones.
+    def automatic_locale
+      %i[locale_picked_before_sign_in locale_from_user locale_from_cookie locale_from_accept_language locale_from_family].each do |source|
+        locale = send(source)
+        return locale if locale && !PARAM_ONLY_LOCALES.include?(locale.to_sym)
+      end
+      nil
     end
 
     # A language picked on the sign-in or sign-up page becomes the user's

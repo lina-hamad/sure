@@ -118,7 +118,9 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to zakat_path
     follow_redirect!
-    assert_select "html[dir=rtl]"
+    # Arabic is offered only through the address now, so the saved choice
+    # does not switch the page.
+    assert_select "html[dir=ltr]"
     assert_equal "ar", @user.reload.locale
   end
 

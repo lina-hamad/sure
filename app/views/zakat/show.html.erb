@@ -8,12 +8,14 @@
       <h1 class="text-2xl font-semibold text-primary"><%= t(".title") %></h1>
       <p class="text-sm text-secondary mt-1"><%= t(".subtitle") %></p>
     </div>
-    <%# One request at a time: the form lets only the first press through, and
-        Turbo disables the button and shows "Calculating..." while it runs. %>
-    <%= render DS::Button.new(text: t("zakat.calculate.button"), href: zakat_calculate_path, method: :post, icon: "calculator",
-          id: "zakat-calculate", data: { turbo_submits_with: t("zakat.calculate.working") },
-          form: { data: { controller: "zakat-calculate", action: "submit->zakat-calculate#guard turbo:submit-end->zakat-calculate#reset" } }) %>
-
+    <div class="flex flex-wrap gap-2">
+      <%= render DS::Link.new(text: t("zakat_assets.title"), href: zakat_assets_path, variant: :secondary, icon: "wallet", id: "zakat-my-assets") %>
+      <%# One request at a time: the form lets only the first press through, and
+          Turbo disables the button and shows "Calculating..." while it runs. %>
+      <%= render DS::Button.new(text: t("zakat.calculate.button"), href: zakat_calculate_path, method: :post, icon: "calculator",
+            id: "zakat-calculate", data: { turbo_submits_with: t("zakat.calculate.working") },
+            form: { data: { controller: "zakat-calculate", action: "submit->zakat-calculate#guard turbo:submit-end->zakat-calculate#reset" } }) %>
+    </div>
   </header>
 
   <% if @report.quote.nil? %>
