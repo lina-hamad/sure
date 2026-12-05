@@ -25,6 +25,33 @@ class LocalizeTest < ActionDispatch::IntegrationTest
     assert_select "h2, h1, button, input[type=submit]", text: /إنشاء الحساب|أنشئ حسابك/
   end
 
+  test "a language picked on the sign-in page becomes the user's language" do
+    user = users(:family_admin)
+    user.update!(locale: "en")
+
+    get new_session_url(locale: "ar")
+    sign_in user
+    get root_url
+
+    assert_select "html[lang=ar][dir=rtl]"
+    assert_equal "ar", user.reload.locale
+  end
+
+  test "the picked language stays on every page and after signing out" do
+    user = users(:family_admin)
+    user.update!(locale: "en")
+    sign_in user
+
+    get root_url(locale: "ar")
+    get accounts_url
+    assert_select "html[lang=ar][dir=rtl]"
+    assert_equal "ar", user.reload.locale
+
+    delete session_url(Current.session)
+    get new_session_url
+    assert_select "html[lang=ar][dir=rtl]"
+  end
+
   test "keeps left to right for English" do
     get new_session_url(locale: "en")
     assert_select "html[lang=en][dir=ltr]"

@@ -9,8 +9,26 @@ module Localize
 
   private
     def switch_locale(&action)
-      locale = locale_from_param || locale_from_user || locale_from_session || locale_from_accept_language || locale_from_family || I18n.default_locale
+      locale = locale_from_param || locale_picked_before_sign_in || locale_from_user || locale_from_cookie || locale_from_accept_language || locale_from_family || I18n.default_locale
+      remember_locale(locale) if Current.user
       I18n.with_locale(locale, &action)
+    end
+
+    # The language a person picks stays with them on every page: saved to their
+    # profile when signed in, and in a cookie so the sign-in page after
+    # signing out keeps it too.
+    def remember_locale(locale)
+      cookies.permanent[:locale] = locale.to_s unless cookies[:locale] == locale.to_s
+    end
+
+    # A language picked on the sign-in or sign-up page becomes the user's
+    # language once they are signed in.
+    def locale_picked_before_sign_in
+      return unless Current.user && cookies.delete(:locale_picked)
+
+      locale = locale_from_cookie
+      Current.user.update_column(:locale, locale.to_s) if locale && Current.user.locale != locale.to_s
+      locale
     end
 
     def locale_from_user
@@ -110,14 +128,17 @@ module Localize
       locale = params[:locale].to_sym
       return unless I18n.available_locales.include?(locale)
 
-      # Remember a language picked before signing in (the auth pages' language switch),
-      # so the next signed-out page and sign-up keep it.
-      session[:locale] = locale.to_s
+      cookies.permanent[:locale] = locale.to_s
+      if Current.user
+        Current.user.update_column(:locale, locale.to_s) unless Current.user.locale == locale.to_s
+      else
+        cookies[:locale_picked] = "1"
+      end
       locale
     end
 
-    def locale_from_session
-      locale = session[:locale]
+    def locale_from_cookie
+      locale = cookies[:locale]
       return if locale.blank?
 
       locale_sym = locale.to_sym
