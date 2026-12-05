@@ -48,6 +48,10 @@ Every year completed since the date entered counts as unpaid. When there is more
 
 A chart of net zakatable wealth across the year being assessed, every 14 days, against the nisab. It says whether the year began and ended above the nisab (the rule) and how many times the wealth dipped below it in between (for information; dips do not break the year). It loads after the rest of the page.
 
+### The booklet
+
+At the bottom of the page, a short booklet explains the basics one page at a time. Its text is in `config/locales/views/zakat_booklet/` and follows the rules above. It has not yet been reviewed by a scholar.
+
 ### Monthly view
 
 For each of the last 12 month ends that has a balance record, the page shows net zakatable wealth and 2.5% of it, compared with the same nisab as the headline figure. It is an estimate for planning. Zakat on money is not a monthly obligation.

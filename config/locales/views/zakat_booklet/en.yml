@@ -1,0 +1,52 @@
+---
+en:
+  zakat_booklet:
+    title: A little Zakat booklet
+    hint: The basics in a few short pages
+    previous: Previous
+    next: Next
+    pages:
+      - title: What is Zakat?
+        verse: "﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا﴾"
+        verse_source: Quran 9:103
+        points:
+          - The third pillar of Islam.
+          - A small share of your wealth, given to those entitled to it.
+          - The word means growth and purification.
+      - title: When is it due?
+        points:
+          - "Nisab: your wealth reaches the value of 85 g of gold, or 595 g of silver if you chose silver."
+          - "Hawl: a lunar year passes."
+          - This calculator checks the nisab on the first and last day of the year. Scholars differ on a dip in between.
+      - title: How much?
+        points:
+          - 2.5% for a lunar year, or 2.577% if you count a Gregorian year.
+          - "Example: 20,000 above the nisab gives 500."
+          - Below the nisab, nothing is due.
+      - title: Money, gold and silver
+        points:
+          - Cash at home and in the bank counts, including savings for a need.
+          - Gold and silver kept as savings or investment count at their value.
+          - Jewelry you wear is not counted unless you choose to count it. Scholars differ.
+          - Interest is not given as Zakat. Dispose of all of it.
+      - title: Shares, homes and cars
+        points:
+          - Shares bought to sell count at market value.
+          - For long-term shares, the uninvested cash counts. Check that the company pays its Zakat.
+          - Your home, your car and your furniture do not count.
+          - Property held for sale or investment counts at its current value.
+      - title: Debts and missed years
+        points:
+          - Money owed to you is not counted until you receive it. Scholars differ.
+          - Your own debts are not deducted unless you choose to deduct them. Scholars differ.
+          - Zakat does not lapse with time. Each missed year is calculated on its own.
+          - Unpaid Zakat of an earlier year comes off before the next year is calculated. Scholars differ.
+      - title: Who receives it?
+        verse: "﴿إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ﴾"
+        verse_source: Quran 9:60
+        points:
+          - The poor and the needy.
+          - Those who collect and distribute it, and those whose hearts are to be reconciled.
+          - Freeing captives, and people in debt who cannot pay.
+          - In the cause of God, and the stranded traveller.
+        note: This booklet is a short summary, not a religious ruling. Ask a qualified scholar about your own case.

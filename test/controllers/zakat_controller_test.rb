@@ -19,6 +19,13 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{ActionView::RecordIdentifier.dom_id(accounts(:depository), :zakat)}"
   end
 
+  test "ends with the booklet, open on its first page" do
+    get zakat_path
+
+    assert_select "[data-controller=zakat-booklet] [data-zakat-booklet-target=page]", count: 7
+    assert_select "[data-zakat-booklet-target=page]:not(.hidden)", count: 1
+  end
+
   test "loads the hawl line on its own, after the headline figure" do
     get zakat_path
     assert_select "turbo-frame#zakat_timeline[loading=lazy][src=?]", zakat_timeline_path

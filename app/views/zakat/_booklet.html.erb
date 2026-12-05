@@ -1,0 +1,31 @@
+<%# A short, plain-language guide to Zakat, one page at a time. %>
+<% pages = t("zakat_booklet.pages") %>
+<div class="space-y-3" data-controller="zakat-booklet" data-action="turbo:morph@window->zakat-booklet#show">
+  <% pages.each_with_index do |page, index| %>
+    <article class="<%= class_names("min-h-72 space-y-3 rounded-lg border border-primary bg-surface-inset p-4", hidden: index.positive?) %>" data-zakat-booklet-target="page">
+      <h3 class="text-base font-semibold text-primary"><%= page[:title] %></h3>
+      <% if page[:verse] %>
+        <figure class="text-center space-y-1">
+          <blockquote class="text-lg text-primary" lang="ar" dir="rtl"><%= page[:verse] %></blockquote>
+          <figcaption class="text-xs text-secondary"><%= page[:verse_source] %></figcaption>
+        </figure>
+      <% end %>
+      <ul class="list-disc ps-5 space-y-2 text-sm text-primary">
+        <% page[:points].each do |point| %>
+          <li><%= point %></li>
+        <% end %>
+      </ul>
+      <% if page[:note] %>
+        <p class="text-xs text-secondary"><%= page[:note] %></p>
+      <% end %>
+    </article>
+  <% end %>
+
+  <div class="flex items-center justify-between gap-3">
+    <%= render DS::Button.new(text: t("zakat_booklet.previous"), variant: :outline, icon: "chevron-left", type: "button", disabled: true,
+          data: { zakat_booklet_target: "previous", action: "zakat-booklet#previous" }) %>
+    <p class="text-xs text-secondary" aria-live="polite" data-zakat-booklet-target="position">1 / <%= pages.size %></p>
+    <%= render DS::Button.new(text: t("zakat_booklet.next"), variant: :outline, icon: "chevron-right", icon_position: :right, type: "button",
+          data: { zakat_booklet_target: "next", action: "zakat-booklet#next" }) %>
+  </div>
+</div>
