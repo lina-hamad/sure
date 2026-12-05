@@ -7,6 +7,12 @@ class Zakat::AssetsControllerTest < ActionDispatch::IntegrationTest
     @user.create_zakat_profile!(setup_completed_at: Time.current)
   end
 
+  test "the Zakat item in the navigation opens My Assets" do
+    get root_path
+
+    assert_select "a[href=?]", zakat_assets_path, minimum: 1
+  end
+
   test "shows the totals, the Cash & Savings section and the debts tab" do
     get zakat_assets_path
 
