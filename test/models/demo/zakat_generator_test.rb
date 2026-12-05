@@ -36,7 +36,9 @@ class Demo::ZakatGeneratorTest < ActiveSupport::TestCase
     report = report_for(@amina)
 
     assert_equal [ Money.new(BigDecimal("2723.5"), "USD") ], report.past_years.map(&:due)
-    assert_equal Money.new(BigDecimal("5594.5"), "USD"), report.total_due
+    assert_equal Money.new(BigDecimal("2802.9125"), "USD"), report.zakat_due
+    assert_equal Money.new(BigDecimal("5526.4125"), "USD"), report.total_due
+    assert_equal Money.new(BigDecimal("5594.5"), "USD"), report.total_due(deduct: false)
     assert report.past_years.none?(&:incomplete) || report.assessment.incomplete?
   end
 

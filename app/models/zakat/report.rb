@@ -36,10 +36,10 @@ class Zakat::Report
     assessment.nisab(quote)
   end
 
-  # Unpaid Zakat of earlier years that comes off the latest year. Like other debts,
-  # it is deducted only when the user chooses to deduct debts.
+  # Unpaid Zakat of earlier years, which comes off the latest year. It is owed
+  # whatever the user chose for other debts.
   def earlier_unpaid
-    profile.deduct_debts? ? unpaid_total(past_years) : zero
+    unpaid_total(past_years)
   end
 
   def net_base
@@ -69,7 +69,7 @@ class Zakat::Report
   end
 
   # Completed, unpaid years before the latest one, oldest first.
-  def past_years(deduct: profile.deduct_debts?)
+  def past_years(deduct: true)
     @past_years ||= {}
     @past_years[deduct] ||= build_past_years(deduct)
   end
@@ -80,8 +80,8 @@ class Zakat::Report
   end
 
   # Latest and earlier years together, nil when the latest amount is unknown.
-  # Pass deduct: to see the result under the other opinion.
-  def total_due(deduct: profile.deduct_debts?)
+  # Pass deduct: false for the opinion that does not take earlier unpaid Zakat off.
+  def total_due(deduct: true)
     years = past_years(deduct: deduct)
     latest = latest_due(deduct ? unpaid_total(years) : zero)
     latest && years.filter_map(&:due).sum(latest)
