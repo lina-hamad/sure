@@ -120,6 +120,20 @@ en:
     other:
       title: Other assets
       hint: Investments, gold, property and more. Each gets its own section next.
+    next_calculate: "Next: Calculate"
+    sections:
+      label: Asset categories
+      all: All Assets
+      empty: No assets yet. Add your first one.
+      cash: Cash & Savings
+      gold: Gold & Silver
+      investments: Investments
+      retirement: Retirement Accounts
+      crypto: Cryptocurrency
+      business: Business Assets
+      money_owed: Money Owed to You
+      real_estate: Real Estate
+      other: Other
     debts:
       deducted: Your debts are deducted in full from your zakatable wealth.
       not_deducted: Your debts are not deducted. You can change this in the Zakat settings.

@@ -1,0 +1,61 @@
+<%# locals: (overview:) %>
+<%# Categories on the left; on the right every category with accounts as a
+    card that opens to its accounts. Picking a category shows only that one. %>
+<% currency = overview.currency %>
+<% sections = overview.sections %>
+
+<div class="grid gap-4 pt-4 md:grid-cols-[14rem_1fr]" data-controller="zakat-sections">
+  <nav class="space-y-1 md:border-e md:border-secondary md:pe-3" aria-label="<%= t("zakat_assets.sections.label") %>">
+    <button type="button" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-start text-secondary hover:bg-surface-hover aria-[current=true]:bg-success/10 aria-[current=true]:text-success aria-[current=true]:font-medium"
+            data-zakat-sections-target="tab" data-key="all" data-action="zakat-sections#show" aria-current="true">
+      <%= icon("wallet-cards", size: "sm", color: "current") %>
+      <span class="grow"><%= t("zakat_assets.sections.all") %></span>
+      <span class="rounded-full bg-success text-inverse text-xs px-2"><%= overview.asset_rows.size %></span>
+    </button>
+    <% sections.each do |section| %>
+      <button type="button" class="w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-start text-secondary hover:bg-surface-hover aria-[current=true]:bg-success/10 aria-[current=true]:text-success aria-[current=true]:font-medium"
+              data-zakat-sections-target="tab" data-key="<%= section.key %>" data-action="zakat-sections#show" aria-current="false">
+        <%= icon(Zakat::AssetsOverview::SECTIONS.fetch(section.key), size: "sm", color: "current") %>
+        <span class="grow truncate"><%= t("zakat_assets.sections.#{section.key}") %></span>
+        <% if section.rows.any? %>
+          <span class="rounded-full bg-surface-inset text-xs px-2"><%= section.rows.size %></span>
+        <% end %>
+      </button>
+    <% end %>
+  </nav>
+
+  <div class="space-y-3 min-w-0">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="text-base font-semibold text-primary" data-zakat-sections-target="heading"><%= t("zakat_assets.sections.all") %></h2>
+      <%= render DS::Link.new(text: t("zakat_quick_asset.title"), href: zakat_new_asset_path, variant: :primary, icon: "plus", frame: :modal, id: "zakat-add-asset") %>
+    </div>
+
+    <% sections.each do |section| %>
+      <details class="group bg-container rounded-xl shadow-border-xs" id="<%= { "cash" => "zakat-cash-savings", "gold" => "zakat-gold-silver" }.fetch(section.key, "zakat-section-#{section.key}") %>"
+               data-zakat-search-target="group" data-zakat-sections-target="section" data-key="<%= section.key %>"
+               data-has-rows="<%= section.rows.any? %>" <%= "hidden" if section.rows.empty? %> <%= "open" if section.key == "cash" %>>
+        <summary class="flex items-center gap-3 p-4 cursor-pointer list-none">
+          <span class="text-secondary"><%= icon(Zakat::AssetsOverview::SECTIONS.fetch(section.key), color: "current") %></span>
+          <span class="grow text-sm font-semibold text-primary"><%= t("zakat_assets.sections.#{section.key}") %> <span class="font-normal text-secondary">(<%= section.rows.size %>)</span></span>
+          <span class="text-end">
+            <span class="block text-sm font-semibold tabular-nums text-primary privacy-sensitive"><%= format_money(section.total(currency)) %></span>
+            <span class="block text-xs text-success privacy-sensitive"><%= t("zakat_assets.cash.counts", amount: format_money(section.counted(currency))) %></span>
+          </span>
+          <%= icon("chevron-down", size: "sm", color: "current", class: "text-secondary group-open:rotate-180") %>
+        </summary>
+        <% if section.rows.any? %>
+          <ul class="divide-y divide-secondary border-t border-secondary">
+            <% section.rows.each do |row| %>
+              <%= render "zakat/assets/row", row: row %>
+            <% end %>
+          </ul>
+        <% end %>
+      </details>
+    <% end %>
+
+    <div class="rounded-xl border border-dashed border-secondary p-6 text-center space-y-3" data-zakat-sections-target="empty" <%= "hidden" if overview.asset_rows.any? %>>
+      <p class="text-sm text-secondary"><%= t("zakat_assets.sections.empty") %></p>
+      <%= render DS::Link.new(text: t("zakat_quick_asset.title"), href: zakat_new_asset_path, variant: :secondary, icon: "plus", frame: :modal) %>
+    </div>
+  </div>
+</div>

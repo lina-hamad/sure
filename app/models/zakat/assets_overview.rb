@@ -53,6 +53,35 @@ class Zakat::AssetsOverview
     Group.new(key: "other", rows: asset_rows.reject { |row| row.category.in?(CASH_CATEGORIES + GOLD_CATEGORIES) })
   end
 
+  # The sections of the My Assets page, in order, with their icons.
+  SECTIONS = {
+    "cash" => "wallet", "gold" => "gem", "investments" => "trending-up", "retirement" => "piggy-bank",
+    "crypto" => "bitcoin", "business" => "building-2", "money_owed" => "hand-coins", "real_estate" => "house", "other" => "package"
+  }.freeze
+
+  TYPE_SECTIONS = {
+    "gold_silver" => "gold", "gold_fund" => "gold", "trading_shares" => "investments", "long_term_shares" => "investments",
+    "retirement_pretax" => "retirement", "retirement_after_tax" => "retirement", "crypto_held" => "crypto", "crypto_traded" => "crypto",
+    "business_inventory" => "business", "business_cash" => "business", "business_equipment" => "business", "money_owed" => "money_owed"
+  }.freeze
+
+  CATEGORY_SECTIONS = {
+    "cash" => "cash", "gold_silver" => "gold", "jewelry_worn" => "gold", "trading" => "investments", "long_term" => "investments",
+    "retirement" => "retirement", "crypto" => "crypto", "trade_goods" => "business", "receivable" => "money_owed"
+  }.freeze
+
+  # Every section, empty ones included, so the page can list them all.
+  def sections
+    grouped = asset_rows.group_by { |row| section_for(row) }
+    SECTIONS.keys.map { |key| Group.new(key: key, rows: grouped.fetch(key, [])) }
+  end
+
+  def section_for(row)
+    return "real_estate" if row.account.accountable_type == "Property"
+
+    TYPE_SECTIONS[row.line.classification&.asset_type] || CATEGORY_SECTIONS[row.category] || "other"
+  end
+
   # Everything the user owns, at its value today, overdrawn accounts as zero.
   def total_assets
     sum(asset_rows.filter_map(&:value).select { |money| money.amount.positive? })
