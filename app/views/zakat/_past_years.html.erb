@@ -1,0 +1,48 @@
+<%# locals: (report:) %>
+<% hawl = report.hawl %>
+<% latest = Zakat::Report::Year.new(end_on: hawl.assess_on, net_base: report.net_base, nisab: report.nisab,
+     due: report.zakat_due, status: nil, incomplete: report.assessment.incomplete?) %>
+<% total = report.total_due %>
+<% other_total = report.total_due(deduct: !report.profile.deduct_debts?) %>
+
+<dl class="divide-y divide-secondary text-sm">
+  <% (report.past_years + [ latest ]).each do |year| %>
+    <div class="flex justify-between gap-4 py-2">
+      <dt class="text-primary">
+        <%= t(".year_end", date: zakat_date(year.end_on)) %>
+        <span class="block text-xs text-secondary privacy-sensitive">
+          <%= t(".net_base", amount: format_money(year.net_base)) %>
+        </span>
+        <span class="block text-xs text-secondary">
+          <%= t(".nisab", amount: year.nisab ? format_money(year.nisab) : t(".unknown")) %>
+        </span>
+      </dt>
+      <dd class="text-primary tabular-nums privacy-sensitive">
+        <%= year.due ? format_money(year.due) : t(".unknown") %><%= " *" if year.incomplete %>
+      </dd>
+    </div>
+  <% end %>
+</dl>
+
+<div class="space-y-2 mt-3 text-sm">
+  <p class="font-medium text-primary privacy-sensitive">
+    <%= t(report.total_final? ? ".total" : ".total_not_final", amount: total ? format_money(total) : t(".unknown")) %>
+  </p>
+
+  <p class="text-secondary privacy-sensitive">
+    <% if report.profile.deduct_debts? %>
+      <%= t(".deducting", other: other_total ? format_money(other_total) : t(".unknown")) %>
+    <% else %>
+      <%= t(".not_deducting", other: other_total ? format_money(other_total) : t(".unknown")) %>
+    <% end %>
+  </p>
+
+  <p class="text-xs text-secondary"><%= t(".assumed_unpaid") %></p>
+  <% if report.quote&.source == :manual %>
+    <p class="text-xs text-secondary"><%= t(".manual_price") %></p>
+  <% end %>
+  <% if report.years_left_out.positive? %>
+    <p class="text-xs text-warning"><%= t(".left_out", count: report.years_left_out) %></p>
+  <% end %>
+  <p class="text-xs text-secondary"><%= t(".footnote") %></p>
+</div>

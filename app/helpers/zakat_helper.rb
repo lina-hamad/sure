@@ -15,12 +15,13 @@ module ZakatHelper
   SOURCES = {
     nisab: "https://www.darifta.ps/fatawa/showfatwa.php?subfatwa=%D8%AA%D9%82%D8%AF%D9%8A%D8%B1+%D9%86%D8%B5%D8%A7%D8%A8+%D8%B2%D9%83%D8%A7%D8%A9+%D8%A7%D9%84%D9%86%D9%82%D9%88%D8%AF",
     debts: "https://www.darifta.ps/fatawa/showfatwa.php?subfatwa=%D8%AD%D9%83%D9%85+%D8%B2%D9%83%D8%A7%D8%A9+%D8%A7%D9%84%D9%85%D8%A7%D9%84+%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7",
+    missed_years: "https://islamqa.info/ar/answers/69940",
     shares: "https://iifa-aifi.org/en/32294.html",
     jewelry: "https://www.aliftaa.jo/fatwa/525/"
   }.freeze
 
   RULES = %i[
-    nisab rate hawl debts shares long_term_shares receivables deposits retirement insurance bonds
+    nisab rate hawl missed_years debts shares long_term_shares receivables deposits retirement insurance bonds
     jewelry joint exempt scope
   ].freeze
 

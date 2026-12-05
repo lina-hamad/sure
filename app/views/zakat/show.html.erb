@@ -31,7 +31,8 @@
   <%= render "zakat/summary", report: @report %>
 
   <% if hawl.missed_years.positive? %>
-    <%= render DS::Alert.new(variant: :warning, message: t(".missed_years", count: hawl.missed_years)) %>
+    <%= render "zakat/section", title: t("zakat.past_years.title"), hint: t("zakat.past_years.hint"), open: true,
+          body: render("zakat/past_years", report: @report) %>
   <% end %>
   <% if hawl.status == :not_set || pending.any? %>
     <%= render "zakat/todo", profile: @report.profile, ask_date: hawl.status == :not_set, lines: pending %>
