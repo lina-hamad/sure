@@ -68,12 +68,11 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
 
   test "saves the nisab metal and the optional rules" do
     patch zakat_profile_path, params: { zakat_profile: {
-      nisab_metal: "silver", manual_silver_price: "1.2", deduct_debts: "1", include_worn_jewelry: "0"
+      nisab_metal: "silver", deduct_debts: "1", include_worn_jewelry: "0"
     } }
 
     profile = @user.reload.zakat_profile
     assert_equal "silver", profile.nisab_metal
-    assert_equal "USD", profile.manual_silver_price_currency
     assert profile.deduct_debts
     assert_not profile.include_worn_jewelry
   end
@@ -112,12 +111,16 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "saves the Zakat year" do
-    patch zakat_profile_path, params: { zakat_profile: { last_paid_on: "2025-01-10", manual_gold_price: "110" } }
+    patch zakat_profile_path, params: { zakat_profile: { last_paid_on: "2025-01-10" } }
 
     assert_redirected_to zakat_path
-    profile = @user.reload.zakat_profile
-    assert_equal Date.new(2025, 1, 10), profile.last_paid_on
-    assert_equal "USD", profile.manual_gold_price_currency
+    assert_equal Date.new(2025, 1, 10), @user.reload.zakat_profile.last_paid_on
+  end
+
+  test "ignores a metal price typed by the user" do
+    patch zakat_profile_path, params: { zakat_profile: { nisab_metal: "gold", manual_gold_price: "1" } }
+
+    assert_nil @user.reload.zakat_profile.manual_gold_price
   end
 
   test "saves and clears how an account counts" do

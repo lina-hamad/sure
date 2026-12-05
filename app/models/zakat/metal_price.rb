@@ -1,8 +1,15 @@
-# Price of one gram of the nisab metal in a given currency. A user's own figure
-# takes precedence. The market figure comes from Zakat::CurrencyApi, or else from
-# Yahoo Finance's COMEX front-month future, which can differ from the spot price.
+# Price of one gram of the nisab metal in a given currency. A fixed figure on the
+# profile (only the demo family sets one) takes precedence. The market figure
+# comes first from Sure's own exchange rates, where gold and silver are the
+# currencies XAU and XAG (one troy ounce each), straight in the family currency.
+# If the instance's provider does not cover them, it comes from Zakat::CurrencyApi,
+# or else from Yahoo Finance's COMEX front-month future, which can differ from the
+# spot price.
 class Zakat::MetalPrice
   SYMBOLS = { "gold" => "GC=F", "silver" => "SI=F" }.freeze
+  CURRENCY_CODES = { "gold" => "XAU", "silver" => "XAG" }.freeze
+  # Markets close at weekends, so the latest rate can be a few days old.
+  SURE_RATE_DAYS_BACK = 3
   GRAMS_PER_TROY_OUNCE = BigDecimal("31.1034768")
   PROVIDER = :yahoo_finance
   # Oldest price shown in place of one the provider cannot deliver right now.
@@ -33,7 +40,7 @@ class Zakat::MetalPrice
       end
 
       def market_quote(metal, date:, currency:)
-        price = fetch_ounce_price(metal, date)
+        price = fetch_ounce_price(metal, date, currency)
         return nil unless price
 
         per_gram = Money.new(price[:amount] / GRAMS_PER_TROY_OUNCE, price[:currency])
@@ -41,16 +48,37 @@ class Zakat::MetalPrice
         Quote.new(metal: metal, per_gram: per_gram.exchange_to(currency, date: price[:date]), date: price[:date], source: :market)
       end
 
-      def fetch_ounce_price(metal, date)
-        Rails.cache.fetch([ "zakat/metal_price", metal, date ], expires_in: 12.hours, skip_nil: true) do
-          request_ounce_price(metal, date)
+      def fetch_ounce_price(metal, date, currency)
+        Rails.cache.fetch([ "zakat/metal_price", metal, currency, date ], expires_in: 12.hours, skip_nil: true) do
+          request_ounce_price(metal, date, currency)
         end || last_known_price(metal, date)
       end
 
-      def request_ounce_price(metal, date)
+      def request_ounce_price(metal, date, currency)
+        sure_ounce_price(metal, date, currency) || other_ounce_price(metal, date)
+      end
+
+      # The open dataset or Yahoo, in USD. Remembered as the last known price.
+      def other_ounce_price(metal, date)
         price = Zakat::CurrencyApi.ounce_price(metal, date) || yahoo_ounce_price(metal, date)
         Rails.cache.write(last_price_key(metal), price, expires_in: FALLBACK_DAYS.days) if price
         price
+      end
+
+      # One troy ounce in the family currency from Sure's exchange rates, the same
+      # rates every account is converted with. Nil when the provider has none.
+      def sure_ounce_price(metal, date, currency)
+        code = CURRENCY_CODES.fetch(metal)
+
+        (0..SURE_RATE_DAYS_BACK).each do |days_back|
+          rate = ExchangeRate.find_or_fetch_rate(from: code, to: currency, date: date - days_back)
+          return { amount: rate.rate.to_d, currency: currency, date: rate.date } if rate && rate.rate.to_d.positive?
+        end
+
+        nil
+      rescue StandardError => e
+        Rails.logger.warn("Zakat metal price from exchange rates failed: #{e.class}: #{e.message}")
+        nil
       end
 
       def yahoo_ounce_price(metal, date)

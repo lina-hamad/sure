@@ -39,32 +39,26 @@ class Zakat::AssessmentTest < ActiveSupport::TestCase
     assert_not result.incomplete?
   end
 
-  test "deducts only the part of a loan that is due now" do
-    create_zakat_account(Depository.new, balance: 12_000)
-    loan = create_zakat_account(Loan.new, balance: 21_000)
-    classify(loan, "debt_due", due_amount: 1000)
-
-    result = assessment(profile: deducting_debts)
-
-    assert_equal Money.new(1000, "USD"), result.deductible_debts
-    assert_equal Money.new(275, "USD"), result.zakat_due(@quote)
-  end
-
-  test "deducts a whole credit card balance when debts are deducted" do
-    create_zakat_account(Depository.new, balance: 12_000)
-    create_zakat_account(CreditCard.new, balance: 2000)
-
-    assert_equal Money.new(10_000, "USD"), assessment(profile: deducting_debts).net_base
-  end
-
-  test "flags a loan until the due amount is known when debts are deducted" do
+  test "deducts every debt in full when the user chooses to" do
     create_zakat_account(Depository.new, balance: 12_000)
     create_zakat_account(Loan.new, balance: 5000)
+    create_zakat_account(CreditCard.new, balance: 2000)
 
     result = assessment(profile: deducting_debts)
 
-    assert_equal Money.new(12_000, "USD"), result.net_base
-    assert result.incomplete?
+    assert_equal Money.new(7000, "USD"), result.deductible_debts
+    assert_equal Money.new(5000, "USD"), result.net_base
+    assert_not result.incomplete?
+  end
+
+  test "debts larger than the wealth leave nothing due, never a negative base" do
+    create_zakat_account(Depository.new, balance: 12_000)
+    create_zakat_account(Loan.new, balance: 21_000)
+
+    result = assessment(profile: deducting_debts)
+
+    assert_equal Money.new(0, "USD"), result.net_base
+    assert_equal Money.new(0, "USD"), result.zakat_due(@quote)
   end
 
   test "does not guess about property or ordinary investments" do
@@ -97,6 +91,19 @@ class Zakat::AssessmentTest < ActiveSupport::TestCase
 
     assert_equal %i[exempt exempt exempt], result.lines.map(&:status)
     assert_equal %i[interest company_zakat], result.notices
+  end
+
+  test "counts only the uninvested cash of a long-term shares account (agreed point 24)" do
+    shares = create_zakat_account(Investment.new, balance: 10_000, subtype: "brokerage")
+    shares.balances.create!(date: Date.current, currency: "USD", balance: 10_000, start_cash_balance: 2_000, start_non_cash_balance: 8_000)
+    classify(shares, "long_term")
+
+    result = assessment
+    line = result.lines.first
+
+    assert_equal :zakatable, line.status
+    assert_equal Money.new(2_000, "USD"), line.counted
+    assert_equal [ :company_zakat ], result.notices
   end
 
   test "does not count retirement or life insurance before they are received" do

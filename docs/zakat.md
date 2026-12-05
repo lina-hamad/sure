@@ -9,14 +9,14 @@ It is a calculation aid, not a religious ruling. It supports a limited set of ca
 The page shows the amount first, with one sentence saying why. Below it, **To make this accurate** lists only what is still missing: the date and any account that cannot be counted yet. How the amount was calculated, the other accounts, the monthly view, settings and rules open on demand.
 
 1. Enter the date you last paid Zakat. If you have never paid, enter the date your wealth first reached the nisab.
-2. Make your choices: gold or silver nisab (gold by default), whether to deduct debts (off), whether to count worn jewelry (off).
+2. Make your choices: gold or silver nisab (gold by default), whether to deduct your debts in full (off), whether to count worn jewelry (off).
 3. Complete the accounts marked **Needs information**.
-4. Optionally enter your own price for one gram of 24k gold or pure silver, for example the figure your local fatwa authority uses.
+The gold and silver price always comes from the market. Users cannot type their own, so nobody can move their nisab.
 
 ## The calculation
 
 ```
-net zakatable wealth = zakatable assets − debts payable now, if you chose to deduct them   (never below 0)
+net zakatable wealth = zakatable assets − all debts, if you chose to deduct them            (never below 0)
 nisab                = 85 g × price of 1 g of gold, or 595 g × price of 1 g of silver
 Zakat                = net zakatable wealth × 2.5% (Gregorian year: 2.577%)               (0 if below the nisab)
 ```
@@ -62,10 +62,10 @@ For each of the last 12 month ends that has a balance record, the page shows net
 | Investment: bonds and savings certificates | Bond (not counted) | Any investment choice |
 | Investment: fixed and recurring deposits (India) | Term deposit (not counted) | Any investment choice |
 | Investment: sovereign gold bond | Not supported | Any investment choice |
-| Other investments (brokerage, funds, ...) | Needs information | Trading (counted), long-term (not counted), gold or silver, and the rows above |
+| Other investments (brokerage, funds, ...) | Needs information | Trading (counted), long-term (the shares are not counted; cash left uninvested in the account is), gold or silver, and the rows above |
 | Property, vehicle | Needs information | Own use or rented (not counted), held for sale or investment (counted), undivided inheritance |
 | Other asset | Needs information | Gold or silver, trade goods (counted); worn jewelry (your choice); money owed to you, guarantee, undivided inheritance, own use (not counted) |
-| Credit card, loan, other liability | Not deducted | If you deduct debts: amount payable now, or nothing payable. A credit card defaults to its whole balance; loans ask. |
+| Credit card, loan, other liability | Not deducted | If you choose to deduct debts, every debt is deducted in full |
 
 An account that cannot be counted is never silently treated as zero. It is listed with its reason, and the page warns that the result is incomplete when it is waiting for information, has no balance record on the assessment date, or has no exchange rate.
 
@@ -82,9 +82,10 @@ Unless marked as research, the choices below were made by the team's religious c
 | Rule | Basis |
 |---|---|
 | Nisab: 85 g of gold by default, 595 g of silver by choice | Consultant. Gold: [Palestinian Dar al-Ifta, fatwa 886](https://www.darifta.ps/fatawa/showfatwa.php?subfatwa=%D8%AA%D9%82%D8%AF%D9%8A%D8%B1+%D9%86%D8%B5%D8%A7%D8%A8+%D8%B2%D9%83%D8%A7%D8%A9+%D8%A7%D9%84%D9%86%D9%82%D9%88%D8%AF) |
-| Debts not deducted by default; optionally those payable now | Consultant. The option follows [Palestinian Dar al-Ifta, fatwa 891](https://www.darifta.ps/fatawa/showfatwa.php?subfatwa=%D8%AD%D9%83%D9%85+%D8%B2%D9%83%D8%A7%D8%A9+%D8%A7%D9%84%D9%85%D8%A7%D9%84+%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7) |
+| Debts not deducted by default; the user can choose to deduct all of them in full | Consultant: "offer both: not deducted, or deducted in full" |
 | Trading shares count at market value | [IIFA resolution 28](https://iifa-aifi.org/en/32294.html) |
 | Long-term shares and funds: Zakat is on the company, not the holder | Consultant. **Differs from** [IIFA resolution 121](https://iifa-aifi.org/en/32840.html) |
+| Cash left uninvested in an investment account counts, even in a long-term account | Agreed point 24, which the consultant did not object to |
 | Money owed to you is not counted until received | Consultant. **Differs from** [IIFA resolution 1](https://iifa-aifi.org/en/32192.html), which counts collectable debts yearly |
 | Term deposits are not counted | Consultant. Other bodies count them |
 | Bonds not counted; all interest disposed of | Consultant |
@@ -110,17 +111,17 @@ Following the consultant gives a lower amount than the linked IIFA resolutions f
 - Wealth gained during the year is counted with the rest on the anniversary.
 - The balance of a savings or checking account is treated as wholly owned and lawful.
 - A joint account is counted in full for the user who owns it in Sure. The other holder should not count it again.
-- The amount payable now on a loan is the figure you enter. It is applied to every date shown, including past months.
 - A classification and your choices apply to every date shown, including earlier years.
 - Gold funds and ETFs count like gold. The consultant was not certain of this one.
 
 ## Gold and silver prices, exchange rates
 
-- The market price is USD per troy ounce divided by 31.1034768, from the open [currency-api](https://github.com/fawazahmed0/exchange-api) dataset (CC0, no key, updated daily, past days kept), read from its CDN or its second host. It is a community project, not an official quote. Only the date and the metal are sent.
+- The market price comes first from **Sure's own exchange rates**, where gold and silver are the currencies XAU and XAG (one troy ounce each). This is the same rate source Sure converts every account with, it gives the price straight in the family currency, and the rates are stored for past dates. The latest rate of the last 3 days is used, as markets close at weekends. Not every provider covers metals: Yahoo Finance and Twelve Data do, Frankfurter (European Central Bank rates) does not.
+- If Sure's provider has no metal price, the price is USD per troy ounce divided by 31.1034768, from the open [currency-api](https://github.com/fawazahmed0/exchange-api) dataset (CC0, no key, updated daily, past days kept), read from its CDN or its second host. It is a community project, not an official quote. Only the date and the metal are sent.
 - If it does not answer, Yahoo Finance's `GC=F` (gold) or `SI=F` (silver) COMEX front-month future is used. Yahoo's interface is unofficial and rate limited, and a future can differ from the spot price.
 - Neither figure is a local retail or official price.
 - A fetched price is cached for 12 hours. If both sources fail, a price up to 7 days old is used and shown with its date. With none available, the amount due is shown as unknown.
-- A price you enter replaces the market price for every date shown.
+- Users cannot enter their own price. Only the demo family pins a fixed price (130 USD a gram of gold), so its figures do not move with the market.
 - Exchange rates come from the instance's configured provider. Not every provider covers every currency; set `EXCHANGE_RATE_PROVIDER=yahoo_finance` for currencies such as JOD.
 
 ## Privacy and permissions

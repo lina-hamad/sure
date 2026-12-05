@@ -2,10 +2,35 @@ require "test_helper"
 require "ostruct"
 
 class Zakat::MetalPriceTest < ActiveSupport::TestCase
-  # Yahoo is exercised below as the fallback.
-  setup { Zakat::CurrencyApi.stubs(:ounce_price).returns(nil) }
+  # The open dataset and Yahoo are exercised below as fallbacks.
+  setup do
+    ExchangeRate.stubs(:find_or_fetch_rate).returns(nil)
+    Zakat::CurrencyApi.stubs(:ounce_price).returns(nil)
+  end
 
-  test "takes the open dataset before Yahoo" do
+  test "takes the price from Sure's own exchange rates first, in the family currency" do
+    ExchangeRate.stubs(:find_or_fetch_rate).with(from: "XAU", to: "JOD", date: Date.current)
+      .returns(ExchangeRate.new(from_currency: "XAU", to_currency: "JOD", date: Date.current, rate: Zakat::MetalPrice::GRAMS_PER_TROY_OUNCE * 80))
+    Zakat::CurrencyApi.expects(:ounce_price).never
+    Provider::Registry.expects(:for_concept).never
+
+    quote = Zakat::MetalPrice.quote(date: Date.current, currency: "JOD")
+
+    assert_equal :market, quote.source
+    assert_equal Money.new(80, "JOD"), quote.per_gram
+  end
+
+  test "uses Sure's latest silver rate from the last few days, as markets close at weekends" do
+    rate = ExchangeRate.new(from_currency: "XAG", to_currency: "USD", date: Date.current - 2, rate: Zakat::MetalPrice::GRAMS_PER_TROY_OUNCE * 2)
+    ExchangeRate.stubs(:find_or_fetch_rate).with(from: "XAG", to: "USD", date: Date.current - 2).returns(rate)
+
+    quote = Zakat::MetalPrice.quote(date: Date.current, currency: "USD", profile: Zakat::Profile.new(nisab_metal: "silver"))
+
+    assert_equal Money.new(2, "USD"), quote.per_gram
+    assert_equal Date.current - 2, quote.date
+  end
+
+  test "takes the open dataset when Sure's exchange rates have no metal price" do
     Zakat::CurrencyApi.stubs(:ounce_price).with("gold", Date.current)
       .returns({ amount: Zakat::MetalPrice::GRAMS_PER_TROY_OUNCE * 120, currency: "USD", date: Date.current })
     Provider::Registry.expects(:for_concept).never

@@ -5,7 +5,7 @@
 # Only accounts the user owns are assessed: Zakat is a personal duty, and an
 # account shared with someone is not their wealth.
 class Zakat::Assessment
-  # status: :zakatable, :exempt, :debt_deducted, :debt_deferred, :debt_ignored,
+  # status: :zakatable, :exempt, :debt_deducted, :debt_ignored,
   # :needs_info, :not_supported, :no_history or :missing_rate
   Line = Data.define(:account, :category, :classification, :status, :balance, :counted, :recorded)
 
@@ -92,9 +92,9 @@ class Zakat::Assessment
     def build_line(account)
       classification = classifications[account.id]
       category = classification&.category || Zakat::Classification.default_category_for(account)
-      amount, recorded = balance_on_date(account)
+      amount, recorded, cash = balance_on_date(account)
       balance = Money.new(amount, account.currency)
-      status, counted_amount = evaluate(account, category, classification, amount)
+      status, counted_amount = evaluate(account, category, amount, cash)
       # Without a record the balance is unknown, not zero.
       status = :no_history if !recorded && status.in?(%i[zakatable debt_deducted])
       counted = zero
@@ -112,41 +112,41 @@ class Zakat::Assessment
     end
 
     # Returns the status and the amount, in account currency, that it applies to.
-    def evaluate(account, category, classification, amount)
+    def evaluate(account, category, amount, cash)
       # An overdrawn or overpaid account holds nothing to count.
       positive = [ amount, 0 ].max
 
-      return [ :debt_ignored, 0 ] if account.liability? && !profile.deduct_debts?
+      # The user's choice, as the consultant asked: no debts deducted, or all of
+      # them in full.
+      if account.liability?
+        return profile.deduct_debts? ? [ :debt_deducted, positive ] : [ :debt_ignored, 0 ]
+      end
 
       case category
       when "not_supported" then [ :not_supported, 0 ]
+      when "long_term" then evaluate_long_term(cash)
       when "jewelry_worn" then profile.include_worn_jewelry? ? [ :zakatable, positive ] : [ :exempt, 0 ]
       when *Zakat::Classification::ZAKATABLE then [ :zakatable, positive ]
       when *Zakat::Classification::EXEMPT then [ :exempt, 0 ]
-      when "debt_deferred" then [ :debt_deferred, 0 ]
-      when "debt_due" then evaluate_due_debt(account, classification, positive)
       else [ :needs_info, 0 ]
       end
     end
 
-    # A credit card balance is due as a whole. For loans and other liabilities
-    # only the user knows which part is payable now.
-    def evaluate_due_debt(account, classification, owed)
-      due = classification&.due_amount
-      due ||= owed if account.accountable_type == "CreditCard"
-      return [ :needs_info, 0 ] if due.nil?
-
-      [ :debt_deducted, [ due, owed ].min ]
+    # The holdings' Zakat is on the company or fund, but cash waiting uninvested
+    # in the account is the holder's money and counts (agreed point 24).
+    def evaluate_long_term(cash)
+      uninvested = [ cash, 0 ].max
+      uninvested.positive? ? [ :zakatable, uninvested ] : [ :exempt, 0 ]
     end
 
-    # [amount, recorded]. recorded is false when there is no balance history on
-    # or before the date.
+    # [amount, recorded, cash]. recorded is false when there is no balance
+    # history on or before the date. cash is the part not held in securities.
     def balance_on_date(account)
       row = balance_rows[[ account.id, account.currency ]]
-      return [ row.end_balance, true ] if row
-      return [ account.balance || 0, true ] if date >= Date.current
+      return [ row.end_balance, true, row.end_cash_balance ] if row
+      return [ account.balance || 0, true, account.cash_balance || 0 ] if date >= Date.current
 
-      [ 0, false ]
+      [ 0, false, 0 ]
     end
 
     def balance_rows
