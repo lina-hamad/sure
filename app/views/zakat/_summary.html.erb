@@ -21,14 +21,14 @@
   <% if report.nisab %>
     <p class="text-sm text-primary mt-2 privacy-sensitive">
       <% if report.below_nisab_at_start? %>
-        <%= t(".below_at_start", net: format_money(report.start_assessment.net_base), nisab: format_money(report.nisab),
+        <%= t(".below_at_start", net: format_money(report.start_net_base), nisab: format_money(report.nisab),
               date: zakat_date(hawl.start_on)) %>
-      <% elsif assessment.net_base >= report.nisab %>
-        <%= t(".above_nisab", net: format_money(assessment.net_base), nisab: format_money(report.nisab),
+      <% elsif report.net_base >= report.nisab %>
+        <%= t(".above_nisab", net: format_money(report.net_base), nisab: format_money(report.nisab),
               rate: zakat_rate(report.profile)) %>
       <% else %>
-        <%= t(".below_nisab", net: format_money(assessment.net_base), nisab: format_money(report.nisab),
-              gap: format_money(report.nisab - assessment.net_base)) %>
+        <%= t(".below_nisab", net: format_money(report.net_base), nisab: format_money(report.nisab),
+              gap: format_money(report.nisab - report.net_base)) %>
       <% end %>
     </p>
     <p class="text-xs text-secondary mt-1"><%= t(".nisab_help") %></p>
@@ -36,6 +36,15 @@
 
   <% if assessment.incomplete? %>
     <p class="text-sm text-warning mt-2"><%= t(".incomplete") %></p>
+  <% end %>
+
+  <% if hawl.missed_years.positive? && (total = report.total_due) %>
+    <p class="text-sm font-medium text-primary mt-2 privacy-sensitive">
+      <%= t(".with_earlier", count: hawl.missed_years, amount: format_money(total)) %>
+    </p>
+    <% unless report.total_final? || assessment.incomplete? %>
+      <p class="text-sm text-warning mt-1"><%= t(".total_not_final") %></p>
+    <% end %>
   <% end %>
 
   <% if hawl.complete? && !report.below_nisab_at_start? %>
@@ -47,7 +56,7 @@
       <% if (start = report.start_assessment) %>
         <div class="flex justify-between gap-4 py-2">
           <dt class="text-secondary"><%= t(".start_of_year", date: zakat_date(hawl.start_on)) %></dt>
-          <dd class="text-primary tabular-nums privacy-sensitive"><%= format_money(start.net_base) %></dd>
+          <dd class="text-primary tabular-nums privacy-sensitive"><%= format_money(report.start_net_base) %></dd>
         </div>
       <% end %>
       <div class="flex justify-between gap-4 py-2">
@@ -62,9 +71,15 @@
           <dd class="text-secondary"><%= t(".debts_not_deducted") %></dd>
         <% end %>
       </div>
+      <% if report.earlier_unpaid.positive? %>
+        <div class="flex justify-between gap-4 py-2">
+          <dt class="text-secondary"><%= t(".earlier_unpaid") %></dt>
+          <dd class="text-primary tabular-nums privacy-sensitive">−<%= format_money(report.earlier_unpaid) %></dd>
+        </div>
+      <% end %>
       <div class="flex justify-between gap-4 py-2">
         <dt class="font-medium text-primary"><%= t(".net_base") %></dt>
-        <dd class="font-medium text-primary tabular-nums privacy-sensitive"><%= format_money(assessment.net_base) %></dd>
+        <dd class="font-medium text-primary tabular-nums privacy-sensitive"><%= format_money(report.net_base) %></dd>
       </div>
       <div class="flex justify-between gap-4 py-2">
         <dt class="text-secondary">

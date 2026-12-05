@@ -31,6 +31,15 @@ class Demo::ZakatGeneratorTest < ActiveSupport::TestCase
     assert_equal Money.new(0, "USD"), report.zakat_due
   end
 
+  test "paying last two lunar years ago leaves one earlier year to add" do
+    @amina.zakat_profile.update!(last_paid_on: Date.current - 708)
+    report = report_for(@amina)
+
+    assert_equal [ Money.new(BigDecimal("2723.5"), "USD") ], report.past_years.map(&:due)
+    assert_equal Money.new(BigDecimal("5594.5"), "USD"), report.total_due
+    assert report.past_years.none?(&:incomplete) || report.assessment.incomplete?
+  end
+
   test "running it again replaces the family" do
     Demo::ZakatGenerator.new.generate!
 

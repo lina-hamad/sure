@@ -34,6 +34,29 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[name='zakat_profile[last_paid_on]']", count: 1
   end
 
+  test "lists unpaid earlier years with their total, in both languages" do
+    @user.create_zakat_profile!(last_paid_on: Date.current - 354 * 4)
+
+    get zakat_path
+
+    assert_select "h2", "Unpaid years"
+    assert_select "body", /With 3 earlier unpaid years/
+
+    get zakat_path(locale: :ar)
+
+    assert_response :success
+    assert_select "h2", "السنوات التي لم تُزكَّ"
+    assert_select ".translation_missing", count: 0
+  end
+
+  test "has no unpaid years section when only the latest year is due" do
+    @user.create_zakat_profile!(last_paid_on: Date.current - 354)
+
+    get zakat_path
+
+    assert_select "h2", { text: "Unpaid years", count: 0 }
+  end
+
   test "still renders when the metal price is unavailable" do
     Zakat::MetalPrice.stubs(:quote).returns(nil)
 

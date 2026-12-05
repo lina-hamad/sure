@@ -6,9 +6,6 @@ en:
       subtitle: Your expected Zakat, calculated from the accounts you own.
       no_metal_price: The metal price could not be fetched, so the nisab and the amount due are unknown. Enter the price of one gram under Settings.
       disclaimer: This is a calculation aid, not a religious ruling. Ask a qualified scholar about your own case.
-      missed_years:
-        one: Another lunar year has also passed since that date. It is not included here; please calculate it separately.
-        other: "%{count} other lunar years have also passed since that date. They are not included here; please calculate them separately."
       notices:
         interest: You have deposits or bonds. Any interest they earned is not lawful income, so dispose of all of it. Giving 2.5% of it is not enough.
         life_insurance: You have life insurance. It is not counted until you receive it. Please also check with a scholar whether your policy is permissible.
@@ -18,6 +15,11 @@ en:
       estimate_until: Estimate from today's balances. Your year completes on %{date}.
       estimate_today: Estimate if Zakat were due today
       next_due: Your next year completes on %{date}.
+      with_earlier:
+        one: With 1 earlier unpaid year, the total is %{amount}.
+        other: With %{count} earlier unpaid years, the total is %{amount}.
+      total_not_final: Some years or accounts could not be counted, so this total is not final.
+      earlier_unpaid: Unpaid Zakat of earlier years
       unknown: Unknown
       zakatable_total: Zakatable wealth
       debts: Debts
@@ -37,6 +39,23 @@ en:
       nisab_help: The nisab is the smallest wealth on which Zakat is due.
       incomplete: Not final. Some accounts are not counted yet.
       how: How was this calculated?
+    past_years:
+      title: Unpaid years
+      hint: Each completed year calculated on its own, and the total
+      year_end: Year ending %{date}
+      net_base: "Net zakatable wealth %{amount}"
+      nisab: "Nisab %{amount}"
+      unknown: Unknown
+      total: "Total for these years: %{amount}"
+      total_not_final: "Total so far: %{amount}. Not final, because something could not be counted."
+      not_deducting: "Each year is calculated without taking off the unpaid Zakat of earlier years. Scholars differ: taking it off first would by itself make the total %{other}. Turning on \"Deduct all my debts in full\" does that, and deducts your other debts too."
+      deducting: "Because you deduct debts, the unpaid Zakat of earlier years is taken off before each later year. Scholars differ: without that, the total would be %{other}."
+      assumed_unpaid: Every year completed since the date you entered is counted as unpaid. If you paid some, change the date you last paid under Settings.
+      manual_price: Your own metal price is used for every year, which may differ from the price at that time.
+      left_out:
+        one: 1 older year is not calculated or included in the total. Please calculate it separately.
+        other: "%{count} older years are not calculated or included in the total. Please calculate them separately."
+      footnote: "Unknown: there is no balance record or metal price for that year. * Some accounts were not counted."
     todo:
       title: To make this accurate
       date_help: Zakat is due once wealth has stayed with you for a lunar year (the hawl). Enter one of these two dates. Until then this is an estimate for today.
@@ -87,6 +106,7 @@ en:
       nisab: The nisab for money is measured in gold (85 g) by default; you may choose silver (595 g).
       rate: The rate is 2.5% of net zakatable wealth for a lunar year, or 2.577% if you count a Gregorian year.
       hawl: A lunar year is taken as 354 days. Your wealth must reach the nisab both when the year begins and when it completes; dips in between are ignored. The whole balance on the day it completes counts, including money gained during the year.
+      missed_years: Every completed year you did not pay for is still due and is calculated on its own, with the nisab checked at its start and end. Scholars differ on taking the unpaid Zakat of earlier years off later ones; it is done only if you deduct debts.
       debts: Debts are not deducted unless you choose to. If you do, all of them are deducted in full.
       shares: Shares held for trading count at market value.
       long_term_shares: Shares and fund units held long term are not counted; their Zakat is on the company or fund. Cash waiting uninvested in the account still counts.

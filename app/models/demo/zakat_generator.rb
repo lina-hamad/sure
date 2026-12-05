@@ -1,5 +1,5 @@
-# A demo family that walks through the Zakat cases, with 14 months of history so
-# the start of the year is checked on real balances. Run it with
+# A demo family that walks through the Zakat cases, with over two lunar years of
+# balances so both the current year and an unpaid earlier one can be shown. Run it with
 # `bin/rails demo_data:zakat`; running it again replaces the family.
 # The figures it produces are listed in docs/zakat-demo.md.
 class Demo::ZakatGenerator
@@ -14,7 +14,8 @@ class Demo::ZakatGenerator
 
   def initialize(today: Date.current)
     @today = today
-    @start = today - 420
+    @start = today - 780
+    @activity_start = today - 420
   end
 
   def generate!
@@ -34,7 +35,7 @@ class Demo::ZakatGenerator
   end
 
   private
-    attr_reader :today, :start, :admin, :member
+    attr_reader :today, :start, :activity_start, :admin, :member
 
     def remove_previous!
       User.where(email: [ EMAIL, MEMBER_EMAIL ]).includes(:family).filter_map(&:family).uniq.each(&:destroy!)
@@ -78,8 +79,8 @@ class Demo::ZakatGenerator
     def cash_accounts!
       checking = account!("الحساب الجاري", Depository.new(subtype: "checking"), 8_000)
       (1..13).each do |month|
-        transaction!(checking, -2_500, "راتب", start + month * 30)
-        transaction!(checking, 1_800, "مصاريف البيت", start + month * 30 + 14)
+        transaction!(checking, -2_500, "راتب", activity_start + month * 30)
+        transaction!(checking, 1_800, "مصاريف البيت", activity_start + month * 30 + 14)
       end
 
       account!("نقد في البيت", Depository.new(subtype: "checking"), 1_500)
