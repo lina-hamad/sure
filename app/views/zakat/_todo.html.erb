@@ -1,0 +1,26 @@
+<%# locals: (profile:, ask_date:, lines:) %>
+<%= render DS::Card.new(id: "zakat-todo", class: "space-y-4") do %>
+  <h2 class="text-lg font-medium text-primary"><%= t(".title") %></h2>
+
+  <% if ask_date %>
+    <div>
+      <p class="text-sm text-secondary mb-3"><%= t(".date_help") %></p>
+      <%= styled_form_with model: profile, scope: :zakat_profile, url: zakat_profile_path, method: :patch, class: "space-y-3" do |f| %>
+        <%= f.date_field :last_paid_on, label: t("zakat.settings.last_paid_on"), max: Date.current %>
+        <%= f.date_field :nisab_reached_on, label: t("zakat.settings.nisab_reached_on"), max: Date.current %>
+        <%= f.submit t("zakat.settings.save") %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if lines.any? %>
+    <div>
+      <h3 class="text-sm font-medium text-primary"><%= t(".accounts") %></h3>
+      <ul class="divide-y divide-secondary">
+        <% lines.each do |line| %>
+          <%= render "zakat/account_line", line: line %>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+<% end %>

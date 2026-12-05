@@ -6,6 +6,8 @@ It is a calculation aid, not a religious ruling. It supports a limited set of ca
 
 ## Using it
 
+The page shows the amount first, with one sentence saying why. Below it, **To make this accurate** lists only what is still missing: the date and any account that cannot be counted yet. How the amount was calculated, the other accounts, the monthly view, settings and rules open on demand.
+
 1. Enter the date you last paid Zakat. If you have never paid, enter the date your wealth first reached the nisab.
 2. Make your choices: gold or silver nisab (gold by default), whether to deduct debts (off), whether to count worn jewelry (off).
 3. Complete the accounts marked **Needs information**.
@@ -35,7 +37,7 @@ If more than one year has completed, only the latest is calculated and the page 
 
 ### Monthly view
 
-For each of the last 12 month ends, the page shows net zakatable wealth and 2.5% of it, compared with the same nisab as the headline figure. It is an estimate for planning. Zakat on money is not a monthly obligation.
+For each of the last 12 month ends that has a balance record, the page shows net zakatable wealth and 2.5% of it, compared with the same nisab as the headline figure. It is an estimate for planning. Zakat on money is not a monthly obligation.
 
 ## How accounts count
 

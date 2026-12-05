@@ -17,6 +17,23 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{ActionView::RecordIdentifier.dom_id(accounts(:depository), :zakat)}"
   end
 
+  test "asks for the date and unfinished accounts before the details" do
+    get zakat_path
+
+    assert_select "#zakat-todo input[name='zakat_profile[last_paid_on]']"
+    assert_select "#zakat-todo ##{ActionView::RecordIdentifier.dom_id(accounts(:property), :zakat)}"
+    assert_select "input[name='zakat_profile[last_paid_on]']", count: 1
+  end
+
+  test "moves the date into the settings once it is entered" do
+    @user.create_zakat_profile!(last_paid_on: 1.month.ago.to_date)
+
+    get zakat_path
+
+    assert_select "#zakat-todo input[name='zakat_profile[last_paid_on]']", count: 0
+    assert_select "input[name='zakat_profile[last_paid_on]']", count: 1
+  end
+
   test "still renders when the metal price is unavailable" do
     Zakat::MetalPrice.stubs(:quote).returns(nil)
 

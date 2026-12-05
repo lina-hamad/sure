@@ -4,12 +4,11 @@ en:
     show:
       title: Zakat
       subtitle: Your expected Zakat, calculated from the accounts you own.
-      no_metal_price: The metal price could not be fetched, so the nisab and the amount due are unknown. Enter the price of one gram below.
-      no_hawl_date: Add the date you last paid Zakat, or the date your wealth first reached the nisab. Until then this is an estimate for today.
+      no_metal_price: The metal price could not be fetched, so the nisab and the amount due are unknown. Enter the price of one gram under Settings.
+      disclaimer: This is a calculation aid, not a religious ruling. Ask a qualified scholar about your own case.
       missed_years:
         one: Another lunar year has also passed since that date. It is not included here; please calculate it separately.
         other: "%{count} other lunar years have also passed since that date. They are not included here; please calculate them separately."
-      incomplete: Some accounts are not counted yet. Complete them in the account list, because the result may change.
       notices:
         interest: You have deposits or bonds. Any interest they earned is not lawful income, so dispose of all of it. Giving 2.5% of it is not enough.
         life_insurance: You have life insurance. It is not counted until you receive it. Please also check with a scholar whether your policy is permissible.
@@ -30,10 +29,18 @@ en:
       price:
         market: "%{price} per gram, market price of %{date}"
         manual: "%{price} per gram, entered by you"
-      above_nisab: Your net zakatable wealth reaches the nisab, so 2.5% of it is due.
-      below_nisab: Your net zakatable wealth is below the nisab, so no Zakat is due.
+      above_nisab: Your net zakatable wealth is %{net}. That reaches the nisab of %{nisab}, so 2.5% of it is due.
+      below_nisab: Your net zakatable wealth is %{net}. That is %{gap} below the nisab of %{nisab}, so no Zakat is due.
+      nisab_help: The nisab is the smallest wealth on which Zakat is due.
+      incomplete: Not final. Some accounts are not counted yet.
+      how: How was this calculated?
+    todo:
+      title: To make this accurate
+      date_help: Zakat is due once wealth has stayed with you for a lunar year (the hawl). Enter one of these two dates. Until then this is an estimate for today.
+      accounts: Accounts not counted yet
     settings:
-      title: Your Zakat year and choices
+      title: Settings
+      hint: Gold or silver, debts, jewelry and your own metal price
       help: The year is counted from the date you last paid. If you have never paid, use the date your wealth first reached the nisab.
       last_paid_on: Date you last paid Zakat
       nisab_reached_on: Date your wealth first reached the nisab
@@ -52,6 +59,7 @@ en:
       title: How each account was counted
       help: Balances on %{date}. Only accounts you own are included, not accounts shared with you.
       empty: You do not own any accounts yet.
+      all_pending: None counted yet. Your accounts are listed above.
     account_line:
       no_history: There is no balance record for this account on that date.
       change: Change how this account counts
@@ -61,6 +69,7 @@ en:
       save: Save
     months:
       title: Month by month
+      empty: No earlier month has a balance record yet.
       help: What 2.5% of your net zakatable wealth would have been at the end of each month. This is an estimate, not a monthly obligation.
       month: Month
       net_base: Net zakatable wealth
@@ -69,6 +78,7 @@ en:
       footnote: Uses the same nisab for every month. * Some accounts were not counted.
     rules:
       title: Rules used
+      hint: What counts, what does not, and the sources
       source: Source
       nisab: The nisab for money is measured in gold (85 g) by default; you may choose silver (595 g).
       rate: The rate is 2.5% of net zakatable wealth for a lunar year.
@@ -85,7 +95,6 @@ en:
       joint: An account held jointly is counted as one whole by the person who owns it here. Its other holder should not count it again.
       exempt: A home, a private car and other personal belongings are not counted. Property held for sale or investment is. Rented property is not, but rent you keep in an account is.
       scope: Not covered are crops, livestock, mined resources, company Zakat, Zakat al-Fitr, undivided inheritance and sold trade goods' cost and profit. Interest is not separated from balances.
-      disclaimer: This is a calculation aid, not a religious ruling. Ask a qualified scholar about your own case.
     categories:
       cash: Cash or bank money
       crypto: Cryptocurrency

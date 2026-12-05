@@ -1,0 +1,14 @@
+<%# locals: (title:, hint:, body:, open: false) %>
+<%= render DS::Disclosure.new(variant: :card, open: open) do |disclosure| %>
+  <% disclosure.with_summary_content do %>
+    <div class="flex items-center gap-3">
+      <%= icon "chevron-right", class: "[details[open]>summary_&]:rotate-90 motion-safe:transition-transform motion-safe:duration-150" %>
+      <div>
+        <h2 class="text-base font-medium text-primary"><%= title %></h2>
+        <p class="text-xs text-secondary"><%= hint %></p>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="pt-2"><%= body %></div>
+<% end %>

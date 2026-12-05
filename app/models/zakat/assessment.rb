@@ -9,6 +9,9 @@ class Zakat::Assessment
   # :needs_info, :not_supported, :no_history or :missing_rate
   Line = Data.define(:account, :category, :classification, :status, :balance, :counted, :recorded)
 
+  # Statuses that leave an account out until something is completed.
+  PENDING = %i[needs_info no_history missing_rate].freeze
+
   # Categories the user should be warned about, whatever they count for.
   NOTICES = {
     interest: %w[bond time_deposit],
@@ -43,10 +46,14 @@ class Zakat::Assessment
     [ zakatable_total - deductible_debts, zero ].max
   end
 
-  # True when some account could change the result once the user completes it
-  # or an exchange rate becomes available.
+  # Accounts that could change the result once the user completes them or an
+  # exchange rate becomes available.
+  def pending_lines
+    lines.select { |line| line.status.in?(PENDING) }
+  end
+
   def incomplete?
-    lines.any? { |line| line.status.in?(%i[needs_info no_history missing_rate]) }
+    pending_lines.any?
   end
 
   def notices

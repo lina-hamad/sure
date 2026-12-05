@@ -34,13 +34,15 @@ class Zakat::Report
     assessment.zakat_due(quote)
   end
 
-  # Month-end estimates, newest first. Each month is measured against the same
-  # nisab as the headline figure and ignores the lunar year.
+  # Month-end estimates, newest first, for months with at least one balance
+  # record. Each month is measured against the same nisab as the headline figure
+  # and ignores the lunar year.
   def months
-    @months ||= (1..MONTHS).map do |months_ago|
+    @months ||= (1..MONTHS).filter_map do |months_ago|
       date = (today << months_ago).end_of_month
       month = Zakat::Assessment.new(user: user, date: date, profile: profile, accounts: assessment.accounts,
                                     classifications: assessment.classifications)
+      next if month.lines.none?(&:recorded)
 
       Month.new(date: date, net_base: month.net_base, estimate: month.zakat_due(quote), incomplete: month.incomplete?)
     end

@@ -1,8 +1,7 @@
 <%# locals: (report:) %>
-<%= render DS::Card.new do %>
-  <h2 class="text-lg font-medium text-primary"><%= t(".title") %></h2>
-  <p class="text-sm text-secondary mt-1 mb-4"><%= t(".help") %></p>
-
+<% if report.months.empty? %>
+  <p class="text-sm text-secondary"><%= t(".empty") %></p>
+<% else %>
   <%= render DS::Table.new(rows: report.months, inset: true, label: t(".title")) do |table| %>
     <% table.with_column(t(".month")) { |month| l(month.date, format: "%b %Y") } %>
     <% table.with_column(t(".net_base"), numeric: true, class: "privacy-sensitive") { |month| format_money(month.net_base) } %>

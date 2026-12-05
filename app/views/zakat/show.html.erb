@@ -1,5 +1,6 @@
 <% assessment = @report.assessment %>
 <% hawl = @report.hawl %>
+<% pending = assessment.pending_lines %>
 
 <div class="space-y-4 pb-6 lg:pb-12">
   <header class="flex flex-wrap items-start justify-between gap-3">
@@ -26,22 +27,30 @@
   <% if @report.quote.nil? %>
     <%= render DS::Alert.new(variant: :warning, message: t(".no_metal_price")) %>
   <% end %>
-  <% if hawl.status == :not_set %>
-    <%= render DS::Alert.new(variant: :info, message: t(".no_hawl_date")) %>
-  <% end %>
+
+  <%= render "zakat/summary", report: @report %>
+
   <% if hawl.missed_years.positive? %>
     <%= render DS::Alert.new(variant: :warning, message: t(".missed_years", count: hawl.missed_years)) %>
-  <% end %>
-  <% if assessment.incomplete? %>
-    <%= render DS::Alert.new(variant: :warning, message: t(".incomplete")) %>
   <% end %>
   <% assessment.notices.each do |notice| %>
     <%= render DS::Alert.new(variant: :warning, message: t(".notices.#{notice}")) %>
   <% end %>
 
-  <%= render "zakat/summary", report: @report %>
-  <%= render "zakat/settings", profile: @report.profile %>
-  <%= render "zakat/accounts", assessment: assessment %>
-  <%= render "zakat/months", report: @report %>
-  <%= render "zakat/rules" %>
+  <% if hawl.status == :not_set || pending.any? %>
+    <%= render "zakat/todo", profile: @report.profile, ask_date: hawl.status == :not_set, lines: pending %>
+  <% end %>
+
+  <%= render "zakat/section", title: t("zakat.accounts.title"),
+        hint: t("zakat.accounts.help", date: zakat_date(assessment.date)),
+        body: render("zakat/accounts", lines: assessment.lines - pending, any_accounts: assessment.lines.any?) %>
+  <%= render "zakat/section", title: t("zakat.months.title"), hint: t("zakat.months.help"),
+        body: render("zakat/months", report: @report) %>
+  <%= render "zakat/section", title: t("zakat.settings.title"), hint: t("zakat.settings.hint"),
+        open: @report.quote.nil?,
+        body: render("zakat/settings", profile: @report.profile, show_dates: hawl.status != :not_set) %>
+  <%= render "zakat/section", title: t("zakat.rules.title"), hint: t("zakat.rules.hint"),
+        body: render("zakat/rules") %>
+
+  <p class="text-xs text-secondary"><%= t(".disclaimer") %></p>
 </div>
