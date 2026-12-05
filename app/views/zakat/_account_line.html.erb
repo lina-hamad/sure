@@ -1,0 +1,23 @@
+<%# locals: (line:, writable:) %>
+<% category = line.category %>
+<li class="flex items-center gap-3 py-2.5">
+  <div class="grow min-w-0">
+    <p class="text-sm text-primary truncate"><%= line.account.name %></p>
+    <p class="text-xs <%= category.needs_answer? ? "text-warning" : "text-secondary" %>" title="<%= t("zakat.categories.#{category.key}.ruling") %>">
+      <%= t("zakat.categories.#{category.key}.name") %>
+      <% if line.estimated %> · <%= t("zakat.show.accounts.estimated") %><% end %>
+      <% if line.missing_rate %> · <%= t("zakat.show.accounts.missing_rate") %><% end %>
+    </p>
+  </div>
+  <div class="shrink-0 text-end">
+    <p class="text-sm font-medium privacy-sensitive <%= line.counted.amount.positive? ? "text-primary" : "text-subdued" %>"><%= line.counted.format %></p>
+    <% if line.counted != line.balance %>
+      <p class="text-xs text-subdued privacy-sensitive"><%= t("zakat.show.accounts.of_balance", balance: line.balance.format) %></p>
+    <% end %>
+  </div>
+  <% if writable %>
+    <%= link_to edit_zakat_account_path(line.account), data: { turbo_frame: :modal }, class: "shrink-0 p-1.5 rounded-md text-secondary hover:text-primary hover:bg-surface-hover", aria: { label: t("zakat.show.accounts.edit_for", account: line.account.name) } do %>
+      <%= icon("pencil", size: "sm", color: "current") %>
+    <% end %>
+  <% end %>
+</li>

@@ -1,0 +1,125 @@
+<%= content_for :page_title, t(".title") %>
+<% a = @assessment %>
+<% s = a.snapshot %>
+<% start_s = a.hawl_start_snapshot %>
+<% rate_pct = number_to_percentage(@profile.rate * 100, precision: 3, strip_insignificant_zeros: true) %>
+<% counted_lines, excluded_lines = s.asset_lines.partition { |line| line.counted.amount.positive? } %>
+<% needs_answer = s.asset_lines.count { |line| line.category.needs_answer? } %>
+
+<div class="space-y-4 pb-12 max-w-4xl mx-auto">
+  <header class="flex flex-wrap justify-between items-center gap-3">
+    <div>
+      <h1 class="text-xl lg:text-3xl font-medium text-primary"><%= t(".title") %></h1>
+      <p class="text-sm text-secondary"><%= t(".subtitle") %></p>
+    </div>
+    <div class="flex items-center gap-2">
+      <%= form_with url: zakat_path, method: :get, class: "flex items-center gap-2", data: { controller: "auto-submit-form" } do |f| %>
+        <%= f.date_field :date, value: a.date, max: Date.current,
+              aria: { label: t(".zakat_date") },
+              data: { auto_submit_form_target: "auto" },
+              class: "rounded-lg border border-secondary bg-container px-3 py-1.5 text-sm text-primary" %>
+      <% end %>
+      <%= render DS::Link.new(text: t(".settings"), icon: "settings-2", variant: :secondary, size: :sm, href: edit_zakat_profile_path, frame: :modal) %>
+    </div>
+  </header>
+
+  <%# The answer. %>
+  <section class="bg-container rounded-xl shadow-border-xs p-6 text-center space-y-4" id="zakat-result">
+    <% if a.needs_prices? %>
+      <div class="space-y-2 py-4">
+        <%= icon("coins", size: "xl", class: "mx-auto text-secondary") %>
+        <p class="text-primary font-medium"><%= t(".result.needs_prices") %></p>
+        <p class="text-sm text-secondary"><%= t(".result.needs_prices_hint") %></p>
+        <div class="pt-2 flex justify-center">
+          <%= render DS::Link.new(text: t(".result.enter_prices"), variant: :primary, href: edit_zakat_profile_path, frame: :modal) %>
+        </div>
+      </div>
+    <% else %>
+      <div class="space-y-1">
+        <p class="text-sm text-secondary"><%= t(".result.label", date: l(a.date, format: :long)) %></p>
+        <p class="text-4xl lg:text-5xl font-medium text-primary privacy-sensitive" id="zakat-due"><%= a.zakat_due.format %></p>
+      </div>
+
+      <% if a.hawl_complete? %>
+        <p class="inline-flex items-center gap-1.5 rounded-full bg-success/10 text-success px-3 py-1 text-sm"><%= icon("circle-check", size: "sm", color: "current") %><%= t(".result.status_due") %></p>
+      <% elsif !s.meets_nisab? %>
+        <p class="inline-flex items-center gap-1.5 rounded-full bg-surface-inset text-secondary px-3 py-1 text-sm"><%= icon("circle-minus", size: "sm", color: "current") %><%= t(".result.status_below_nisab") %></p>
+      <% else %>
+        <p class="inline-flex items-center gap-1.5 rounded-full bg-warning/10 text-warning px-3 py-1 text-sm"><%= icon("hourglass", size: "sm", color: "current") %><%= t(".result.status_hawl_pending") %></p>
+      <% end %>
+
+      <dl class="grid grid-cols-3 gap-2 pt-2 border-t border-secondary">
+        <div class="pt-3">
+          <dt class="text-xs text-secondary"><%= t(".figures.base") %></dt>
+          <dd class="text-sm lg:text-base font-medium text-primary privacy-sensitive"><%= s.base.format %></dd>
+        </div>
+        <div class="pt-3">
+          <dt class="text-xs text-secondary"><%= t(".figures.nisab", basis: t("zakat.settings.nisab_bases.#{@profile.nisab_basis}")) %></dt>
+          <dd class="text-sm lg:text-base font-medium text-primary"><%= a.nisab.format %></dd>
+        </div>
+        <div class="pt-3">
+          <dt class="text-xs text-secondary"><%= t(".figures.rate") %></dt>
+          <dd class="text-sm lg:text-base font-medium text-primary"><%= rate_pct %></dd>
+        </div>
+      </dl>
+    <% end %>
+  </section>
+
+  <% if needs_answer.positive? %>
+    <p class="flex items-center gap-2 rounded-lg bg-warning/10 text-warning px-4 py-2 text-sm">
+      <%= icon("circle-alert", size: "sm", color: "current") %><%= t(".needs_answer", number: needs_answer) %>
+    </p>
+  <% end %>
+
+  <%# How it was worked out, one line per step. %>
+  <% unless a.needs_prices? %>
+    <%= render "panel", icon: "list-ordered", title: t(".steps.title"), hint: t(".steps.hint"), id: "zakat-steps" do %>
+      <ol class="divide-y divide-subdued">
+        <%= render "step", number: 1, title: t("zakat.show.steps.collect.title"), text: t("zakat.show.steps.collect.text", number: a.accounts.size, currency: a.currency), value: s.total_wealth.format %>
+        <%= render "step", number: 2, title: t("zakat.show.steps.base.title"), text: t("zakat.show.steps.base.text"), value: s.zakatable_total.format %>
+        <%= render "step", number: 3, title: t("zakat.show.steps.debts.title"), text: t("zakat.show.steps.debts.#{@profile.debt_deduction}", total: s.debts_total.format), value: "− #{s.debts_deducted.format}" %>
+        <%= render "step", number: 4, title: t("zakat.show.steps.nisab.title"), text: t("zakat.show.steps.nisab.basis_#{@profile.nisab_basis}"), value: a.nisab.format, ok: s.meets_nisab? %>
+        <%= render "step", number: 5, title: t("zakat.show.steps.hawl.title"), text: t("zakat.show.steps.hawl.text", start: l(a.hawl_start_date, format: :long), start_base: start_s.base.format), value: (a.hawl_complete? ? t("zakat.show.steps.hawl.complete") : t("zakat.show.steps.hawl.incomplete")), ok: a.hawl_complete? %>
+        <%= render "step", number: 6, title: t("zakat.show.steps.due.title"), text: t("zakat.show.steps.due.#{@profile.calendar}", rate: rate_pct), value: a.zakat_due.format, strong: true,
+              formula: (a.hawl_complete? ? "#{s.base.format} × #{rate_pct}" : nil) %>
+      </ol>
+    <% end %>
+  <% end %>
+
+  <%# The accounts and how each one counts. %>
+  <%= render "panel", icon: "wallet", title: t(".accounts.title"), hint: t(".accounts.hint", counted: counted_lines.size, excluded: excluded_lines.size), id: "zakat-accounts" do %>
+    <div class="space-y-4">
+      <% [[counted_lines, "zakat.show.accounts.counted"], [excluded_lines, "zakat.show.accounts.excluded"]].each do |lines, heading| %>
+        <% next if lines.empty? %>
+        <div>
+          <h3 class="text-xs font-medium text-secondary mb-1"><%= t(heading, number: lines.size) %></h3>
+          <ul class="divide-y divide-subdued">
+            <% lines.each do |line| %>
+              <%= render "account_line", line: line, writable: @writable_account_ids.include?(line.account.id) %>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% unless a.needs_prices? %>
+    <%= render "panel", icon: "calendar-days", title: t(".monthly.title"), hint: t(".monthly.text"), id: "zakat-monthly" do %>
+      <%= turbo_frame_tag "zakat-monthly-table", src: monthly_zakat_path(date: a.date), loading: :lazy do %>
+        <p class="text-sm text-secondary py-2"><%= t("zakat.show.monthly.loading") %></p>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <% if a.notices.any? %>
+    <%= render "panel", icon: "info", title: t(".notices.title"), hint: t(".notices.hint", number: a.notices.size), id: "zakat-notices" do %>
+      <ul class="space-y-2">
+        <% a.notices.each do |notice| %>
+          <li class="text-sm text-primary"><%= t("zakat.notices.#{notice}") %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% end %>
+
+  <p class="text-xs text-subdued text-center pt-2"><%= t(".disclaimer") %></p>
+</div>

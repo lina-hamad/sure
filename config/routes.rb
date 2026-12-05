@@ -490,6 +490,14 @@ Rails.application.routes.draw do
     delete :destroy_all, on: :collection
   end
 
+  resource :zakat, only: :show, controller: "zakat" do
+    get :monthly
+  end
+  namespace :zakat do
+    resource :profile, only: %i[edit update]
+    resources :accounts, only: %i[edit update], controller: "account_settings"
+  end
+
   resources :reports, only: %i[index] do
     patch :update_preferences, on: :collection
     get :export_transactions, on: :collection

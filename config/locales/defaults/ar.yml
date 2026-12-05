@@ -4,6 +4,7 @@ ar:
     errors:
       messages:
         record_invalid: 'فشل التحقّق من: %{errors}'
+        required: "%{attribute} مطلوب"
         restrict_dependent_destroy:
           has_many: لا يمكن حذف السجل لوجود سجلات تعتمد عليه %{record}
           has_one: لا يمكن حذف السجل لوجود سجل يعتمد عليه %{record}

@@ -1,0 +1,16 @@
+<%# locals: (icon:, title:, hint:, id:) %>
+<%= render DS::Disclosure.new(variant: :card, id: id) do |disclosure| %>
+  <% disclosure.with_summary_content do %>
+    <div class="flex items-center gap-3">
+      <span class="shrink-0 w-9 h-9 rounded-lg bg-surface-inset text-secondary flex items-center justify-center"><%= icon(icon, size: "sm", color: "current") %></span>
+      <span class="grow min-w-0">
+        <span class="block text-sm font-medium text-primary"><%= title %></span>
+        <span class="block text-xs text-secondary truncate"><%= hint %></span>
+      </span>
+      <%= icon("chevron-down", size: "sm", class: "text-secondary [details[open]>summary_&]:rotate-180 motion-safe:transition-transform") %>
+    </div>
+  <% end %>
+  <div class="pt-4 mt-4 border-t border-subdued">
+    <%= yield %>
+  </div>
+<% end %>

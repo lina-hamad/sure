@@ -1,0 +1,175 @@
+---
+en:
+  zakat:
+    account_settings:
+      edit:
+        category: Zakat category
+        company_pays:
+          "no": "No"
+          unknown: I don't know
+          "yes": "Yes"
+        company_pays_hint: Only for shares and funds held long term. If the company or fund pays zakat, nothing is due from you.
+        company_pays_label: Does the company or fund pay zakat for you?
+        default: 'Default from the account type: %{category}'
+        save: Save
+        title: Zakat for %{account}
+        use_default: Use the default
+        zakatable_percent: Zakatable share of market value (%)
+        zakatable_percent_hint: From the company's zakat report. Leave empty and Sure estimates 25%.
+      update:
+        saved: Zakat answers saved for %{account}.
+    categories:
+      bonds:
+        name: Conventional bonds
+        ruling: Not zakatable, it is a debt. Dispose of all the interest; it is not zakat.
+      cash:
+        name: Cash
+        ruling: Zakatable. Cash and current or savings accounts in any currency, including money saved for a need, count at their balance on the zakat date.
+      crypto:
+        name: Crypto
+        ruling: Zakatable at market value, whether held for savings or trading.
+      debt:
+        name: Debt you owe
+        ruling: Deducted only if you choose to deduct debts.
+      gold_silver:
+        name: Gold and silver
+        ruling: Zakatable at market value. Gold funds are treated as gold (preferred view).
+      inheritance:
+        name: Undivided inheritance
+        ruling: No zakat until it is divided and you receive it.
+      jewelry:
+        name: Jewelry worn
+        ruling: Counts only if your setting makes worn jewelry zakatable. Jewelry kept as savings counts as gold and silver.
+      life_insurance:
+        name: Life insurance savings
+        ruling: No zakat until you receive it.
+      personal_use:
+        name: Personal use
+        ruling: No zakat on your home, car, land kept without intent to sell, or property under construction.
+      receivable:
+        name: Money owed to you
+        ruling: Not zakatable for the lender.
+      rental:
+        name: Rented property
+        ruling: No zakat on its value. The rent counts inside your cash.
+      restricted:
+        name: Restricted deposit
+        ruling: No zakat while it is held. When refunded it joins your cash.
+      retirement:
+        name: Retirement and locked savings
+        ruling: No zakat until you receive it.
+      shares:
+        name: Shares and funds held long term
+        ruling: The cash in the account counts. The holdings count only if the company does not pay zakat, at its zakatable share (estimated at 25% of market value if unknown).
+      term_deposit:
+        name: Term deposit
+        ruling: Not zakatable for the depositor while locked.
+      trade:
+        name: Trade goods
+        ruling: Zakatable at market value on the zakat date, not book value. Goods, land, property or vehicles offered for sale, and shares held for trading.
+      unclassified:
+        name: Needs your answer
+        ruling: Not counted until you pick a category.
+    notices:
+      dispose_interest: You hold conventional bonds. Dispose of all the interest you received; it is not zakat.
+      inheritance: An undivided inheritance has no zakat until it is divided and received; then the heirs pay zakat on it.
+      life_insurance: Life insurance savings have no zakat until you receive them.
+      restricted_refund: When a restricted deposit is refunded, it joins your cash. To be cautious (IIFA 143) you may pay one year of zakat on it.
+      retirement: Retirement and locked savings have no zakat until you receive them; their year starts then.
+      unclassified: Some accounts need your answer before they can count. Use the pencil next to them.
+    profiles:
+      update:
+        saved: Zakat settings saved.
+    settings:
+      calendar: Year
+      calendars:
+        gregorian: Gregorian (2.577%)
+        hijri: Hijri (2.5%)
+      debt_deduction: Debts you owe
+      debt_deductions:
+        full: Deduct in full
+        none: Do not deduct (IZO)
+      gold_price: Gold, per gram (%{currency})
+      jewelry:
+        "false": Not zakatable
+        "true": Zakatable
+      jewelry_label: Jewelry worn by a woman
+      nisab_basis: Nisab basis
+      nisab_bases:
+        average: Average of gold and silver
+        gold: Gold, 85 g
+        silver: Silver, 595 g
+      nisab_hint: Gold suits rich countries, silver suits poor ones. The average sits between them.
+      prices: Today's prices
+      rulings: Rulings
+      save: Save
+      silver_price: Silver, per gram (%{currency})
+      subtitle: Your own choices. They apply only to you.
+      title: Zakat settings
+      year: Your zakat year
+      zakat_date: Zakat date
+    show:
+      accounts:
+        counted: Counts (%{number})
+        edit_for: Edit zakat answers for %{account}
+        estimated: estimated at 25%
+        excluded: Does not count (%{number})
+        hint: "%{counted} count, %{excluded} do not"
+        missing_rate: no exchange rate
+        of_balance: of %{balance}
+        title: Your accounts
+      disclaimer: Based on the International Zakat Organization rulings approved by the project's sheikh. A planning tool; for a binding answer, ask a scholar.
+      figures:
+        base: Zakatable wealth
+        nisab: Nisab (%{basis})
+        rate: Rate
+      monthly:
+        base: Zakatable wealth
+        date: Month
+        loading: Loading…
+        text: What you would owe if your year ended each month
+        title: Month by month
+        zakat: Zakat
+      needs_answer: "%{number} accounts need your answer before they can count. Open Your accounts and use the pencil."
+      notices:
+        hint: "%{number} reminders about your accounts"
+        title: Reminders
+      result:
+        enter_prices: Enter prices
+        label: Your zakat on %{date}
+        needs_prices: Add today's gold and silver prices
+        needs_prices_hint: We need them to work out the nisab.
+        status_below_nisab: Not due, your wealth is below the nisab
+        status_due: Due, a full year above the nisab
+        status_hawl_pending: Not due yet, a full year has not passed
+      settings: Settings
+      steps:
+        base:
+          text: Only what is zakatable
+          title: What counts
+        collect:
+          text: "%{number} accounts, in %{currency}"
+          title: Your wealth
+        debts:
+          full: Deducted in full (%{total})
+          none: Not deducted (IZO)
+          title: Debts
+        due:
+          gregorian: Gregorian year, %{rate}
+          hijri: Hijri year, %{rate}
+          title: Zakat
+        hawl:
+          complete: Complete
+          incomplete: Not complete
+          text: Above the nisab at the start (%{start}, %{start_base}) and the end of the year
+          title: A full year (hawl)
+        hint: Six steps from your accounts to your zakat
+        nisab:
+          basis_average: Average of 85 g gold and 595 g silver
+          basis_gold: Value of 85 g of gold
+          basis_silver: Value of 595 g of silver
+          title: Nisab
+        title: How we worked it out
+      subtitle: Worked out from your accounts, step by step.
+      title: Zakat
+      zakat_date: Zakat date

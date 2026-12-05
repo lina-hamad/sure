@@ -20,6 +20,7 @@ ar:
         reports: التقارير
         goals: الأهداف
         transactions: المعاملات
+        zakat: الزكاة
     auth:
       language: اللغة
       existing_account: لديك حساب بالفعل؟
