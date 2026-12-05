@@ -20,7 +20,7 @@ en:
       next_due: Your next year completes on %{date}.
       unknown: Unknown
       zakatable_total: Zakatable wealth
-      debts: Debts due now
+      debts: Debts
       debts_not_deducted: Not deducted
       net_base: Net zakatable wealth
       nisab:
@@ -28,7 +28,7 @@ en:
         silver: Nisab (%{grams} g of silver)
       price:
         market: "%{price} per gram, market price of %{date}"
-        manual: "%{price} per gram, entered by you"
+        manual: "%{price} per gram, a fixed price for the demo"
       above_nisab: Your net zakatable wealth is %{net}. That reaches the nisab of %{nisab}, so %{rate} of it is due.
       below_nisab: Your net zakatable wealth is %{net}. That is %{gap} below the nisab of %{nisab}, so no Zakat is due.
       below_at_start: When this year began on %{date}, your net zakatable wealth was %{net}, below the nisab of %{nisab}. So a full year has not passed and nothing is due for it. Enter the date your wealth reached the nisab. If you had money then that is not recorded, add it with that date.
@@ -43,15 +43,13 @@ en:
       accounts: Accounts not counted yet
     settings:
       title: Settings
-      hint: Gold or silver, debts, jewelry and your own metal price
+      hint: Gold or silver, debts and jewelry
       help: The year is counted from the date you last paid. If you have never paid, use the date your wealth first reached the nisab.
       last_paid_on: Date you last paid Zakat
       nisab_reached_on: Date your wealth first reached the nisab
       calendar: Count the year as
       nisab_metal: Measure the nisab in
-      manual_gold_price: Price of 1 g of 24k gold in %{currency} (leave empty to use the market price)
-      manual_silver_price: Price of 1 g of pure silver in %{currency} (leave empty to use the market price)
-      deduct_debts: Deduct debts payable now
+      deduct_debts: Deduct all my debts in full
       deduct_debts_help: Scholars differ. Off by default.
       include_worn_jewelry: Count jewelry that is worn
       include_worn_jewelry_help: Scholars differ. Off by default.
@@ -72,7 +70,6 @@ en:
       change: Change how this account counts
       category: This account is
       use_default: Use the default
-      due_amount: Amount payable now in %{currency}
       save: Save
     months:
       title: Month by month
@@ -90,9 +87,9 @@ en:
       nisab: The nisab for money is measured in gold (85 g) by default; you may choose silver (595 g).
       rate: The rate is 2.5% of net zakatable wealth for a lunar year, or 2.577% if you count a Gregorian year.
       hawl: A lunar year is taken as 354 days. Your wealth must reach the nisab both when the year begins and when it completes; dips in between are ignored. The whole balance on the day it completes counts, including money gained during the year.
-      debts: Debts are not deducted unless you choose to. If you do, only the part payable now is deducted.
+      debts: Debts are not deducted unless you choose to. If you do, all of them are deducted in full.
       shares: Shares held for trading count at market value.
-      long_term_shares: Shares and fund units held long term are not counted; their Zakat is on the company or fund.
+      long_term_shares: Shares and fund units held long term are not counted; their Zakat is on the company or fund. Cash waiting uninvested in the account still counts.
       receivables: Money others owe you is not counted until it reaches you.
       deposits: Term deposits and money held as a guarantee are not counted. Interest must be disposed of in full.
       retirement: Retirement savings are not counted until you receive them.
@@ -126,7 +123,6 @@ en:
       zakatable: Counted
       exempt: Not counted
       debt_deducted: Deducted
-      debt_deferred: Not deducted
       debt_ignored: Not deducted
       needs_info: Needs information
       missing_rate: No exchange rate
@@ -145,17 +141,16 @@ en:
       guarantee_deposit: Money held as a guarantee is not counted while it is blocked.
       inheritance_undivided: An undivided inheritance is not counted until it is divided and you receive your share.
       long_term: Zakat on long-term holdings is on the company or fund. Check that it pays.
+      long_term_cash: Only the cash waiting uninvested in this account counts. Zakat on the shares themselves is on the company or fund.
       bond: Conventional bonds are not counted. Dispose of all interest.
       retirement: Retirement savings are not counted until you receive them.
       life_insurance: Life insurance is not counted until you receive it.
       personal_use: Belongings for your own use are not zakatable.
       rental: The rented asset itself is not zakatable.
-      debt_due: The part payable now is deducted.
-      debt_deferred: Deferred debts are not deducted.
+      debt_deducted: Deducted in full, as you chose.
       debt_ignored: You chose not to deduct debts.
       not_supported: This calculator has no rule for this kind of account. It is left out; ask a scholar.
       needs_category: Not counted until you say what this account is.
-      needs_due_amount: Not deducted until you enter the amount payable now.
       missing_rate: Not counted because no exchange rate to your currency is available.
       no_history: Not counted because there is no balance record on that date. If you had it then, add its value with that date.
     account_types:

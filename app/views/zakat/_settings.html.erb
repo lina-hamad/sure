@@ -8,8 +8,6 @@
 
   <%= f.select :calendar, zakat_calendar_options, { label: t(".calendar") } %>
   <%= f.select :nisab_metal, zakat_metal_options, { label: t(".nisab_metal") } %>
-  <%= f.number_field :manual_gold_price, label: t(".manual_gold_price", currency: Current.family.currency), step: "0.01", min: 0 %>
-  <%= f.number_field :manual_silver_price, label: t(".manual_silver_price", currency: Current.family.currency), step: "0.01", min: 0 %>
 
   <% %i[deduct_debts include_worn_jewelry].each do |choice| %>
     <div class="flex items-center justify-between gap-4">

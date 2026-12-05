@@ -3,7 +3,6 @@ module ZakatHelper
     zakatable: :success,
     debt_deducted: :info,
     exempt: :neutral,
-    debt_deferred: :neutral,
     debt_ignored: :neutral,
     needs_info: :warning,
     missing_rate: :warning,
@@ -14,7 +13,6 @@ module ZakatHelper
   # Only rules whose published source says what the calculator does are linked.
   SOURCES = {
     nisab: "https://www.darifta.ps/fatawa/showfatwa.php?subfatwa=%D8%AA%D9%82%D8%AF%D9%8A%D8%B1+%D9%86%D8%B5%D8%A7%D8%A8+%D8%B2%D9%83%D8%A7%D8%A9+%D8%A7%D9%84%D9%86%D9%82%D9%88%D8%AF",
-    debts: "https://www.darifta.ps/fatawa/showfatwa.php?subfatwa=%D8%AD%D9%83%D9%85+%D8%B2%D9%83%D8%A7%D8%A9+%D8%A7%D9%84%D9%85%D8%A7%D9%84+%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7",
     shares: "https://iifa-aifi.org/en/32294.html",
     jewelry: "https://www.aliftaa.jo/fatwa/525/"
   }.freeze
@@ -37,13 +35,19 @@ module ZakatHelper
   def zakat_line_reason(line)
     case line.status
     when :needs_info
-      line.category == "debt_due" ? t("zakat.reasons.needs_due_amount") : t("zakat.reasons.needs_category")
-    when :missing_rate, :no_history, :debt_ignored
+      t("zakat.reasons.needs_category")
+    when :missing_rate, :no_history, :debt_ignored, :debt_deducted
       t("zakat.reasons.#{line.status}")
     else
-      key = line.category == "jewelry_worn" && line.status == :zakatable ? "jewelry_counted" : line.category
-      t("zakat.reasons.#{key}")
+      t("zakat.reasons.#{zakat_reason_key(line)}")
     end
+  end
+
+  # A counted line of a category that is normally left out has its own reason.
+  def zakat_reason_key(line)
+    return line.category unless line.status == :zakatable
+
+    { "jewelry_worn" => "jewelry_counted", "long_term" => "long_term_cash" }.fetch(line.category, line.category)
   end
 
   def zakat_category_options(account)

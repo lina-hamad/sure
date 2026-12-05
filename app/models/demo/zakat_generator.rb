@@ -64,8 +64,6 @@ class Demo::ZakatGenerator
         Zakat::Profile.create!(user: user, last_paid_on: today - 354,
                                manual_gold_price: GOLD_PRICE, manual_gold_price_currency: "USD")
       end
-
-      Zakat::Classification.find_by!(user: admin, account: @loan).update!(due_amount: 1_000)
     end
 
     def create_accounts!
@@ -91,7 +89,9 @@ class Demo::ZakatGenerator
     end
 
     def investment_accounts!
-      account!("أسهم طويلة الأجل", Investment.new(subtype: "brokerage"), 12_000, category: "long_term")
+      # 100 shares bought at 100: 10,000 held long term, 2,000 cash left uninvested.
+      long_term = account!("أسهم طويلة الأجل", Investment.new(subtype: "brokerage"), 12_000, category: "long_term")
+      buy_shares!(long_term, 100, 100, start + 10)
       account!("محفظة مضاربة", Investment.new(subtype: "brokerage"), 12_000, category: "trading")
       account!("تقاعد 401k", Investment.new(subtype: "401k"), 25_000)
       account!("صندوق ذهب ETF", Investment.new(subtype: "gold_etf"), 4_000)
@@ -122,7 +122,7 @@ class Demo::ZakatGenerator
     end
 
     def debts!
-      @loan = account!("قرض السكن", Loan.new(subtype: "mortgage"), 180_000, category: "debt_due")
+      account!("قرض السكن", Loan.new(subtype: "mortgage"), 180_000)
       account!("بطاقة ائتمان", CreditCard.new, 1_200)
     end
 
@@ -148,6 +148,17 @@ class Demo::ZakatGenerator
       )
       Zakat::Classification.create!(user: owner, account: account, category: category) if category
       account
+    end
+
+    # A buy moves cash out of the account and into holdings, so its amount is positive.
+    def buy_shares!(account, qty, price, date)
+      security = Security.find_or_create_by!(ticker: "ZKTD") do |s|
+        s.name = "Zakat demo company"
+        s.country_code = "US"
+      end
+
+      account.entries.create!(entryable: Trade.new(security: security, qty: qty, price: price, currency: account.currency),
+                              amount: qty * price, name: "شراء أسهم", currency: account.currency, date: date)
     end
 
     # A negative amount is money coming in.
