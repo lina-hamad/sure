@@ -174,8 +174,7 @@ module LanguagesHelper
     "nl",   # Dutch
     "hu",   # Hungarian
     "vi",   # Vietnamese
-    "uk",   # Ukrainian
-    "ar"    # Arabic
+    "uk"    # Ukrainian
   ].freeze
 
   # Locales whose script is written right to left; the layout sets `dir="rtl"` for them.

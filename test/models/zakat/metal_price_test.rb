@@ -30,6 +30,13 @@ class Zakat::MetalPriceTest < ActiveSupport::TestCase
     assert_equal Date.current - 2, quote.date
   end
 
+  test "falls back to the other sources when Sure's exchange-rate provider errors" do
+    ExchangeRate.stubs(:find_or_fetch_rate).raises(StandardError, "provider down")
+    Zakat::CurrencyApi.stubs(:ounce_price).returns({ amount: Zakat::MetalPrice::GRAMS_PER_TROY_OUNCE * 90, currency: "USD", date: Date.current })
+
+    assert_equal Money.new(90, "USD"), Zakat::MetalPrice.quote(date: Date.current, currency: "USD").per_gram
+  end
+
   test "takes the open dataset when Sure's exchange rates have no metal price" do
     Zakat::CurrencyApi.stubs(:ounce_price).with("gold", Date.current)
       .returns({ amount: Zakat::MetalPrice::GRAMS_PER_TROY_OUNCE * 120, currency: "USD", date: Date.current })

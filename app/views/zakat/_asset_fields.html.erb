@@ -1,0 +1,144 @@
+<%# locals: (account:) %>
+<%# The Zakat section of Sure's own account form. Name, value, acquired date and
+    notes stay Sure's fields; this only adds what Zakat needs. %>
+<% profile = Current.user.zakat_profile %>
+<% owned = account.new_record? || account.owned_by?(Current.user) %>
+
+<% if owned && Zakat::AssetType.supports?(account) %>
+  <div class="rounded-xl border border-secondary p-4 space-y-3" id="zakat-asset-fields">
+    <% if profile&.set_up? %>
+      <% classification = account.persisted? ? Zakat::Classification.find_by(user: Current.user, account: account) : nil %>
+      <% if account.accountable_type == "Property" %>
+        <%= render "zakat/property_fields", account: account, classification: classification %>
+      <% else %>
+      <% types = Zakat::AssetType.for(account) %>
+      <% selected = classification&.asset_type || Zakat::AssetType.default_key_for(account) %>
+      <% current = Zakat::AssetType.find(selected) %>
+      <% type_data = types.to_h { |type| [ type.key, { name: t("zakat_asset.types.#{type.key}.name"), percent: type.percent, metal: type.metal,
+                                                         ownership: type.ownership, ruling: t("zakat_asset.types.#{type.key}.ruling") } ] } %>
+
+      <div data-controller="zakat-guide">
+        <div data-controller="zakat-asset"
+             data-zakat-asset-prices-url-value="<%= zakat_metal_prices_path %>"
+             data-zakat-asset-purities-value="<%= Zakat::Classification::METAL_TYPES.transform_values { |type| { metal: type[:metal], purity: type[:purity].to_f } }.to_json %>"
+             data-zakat-asset-types-value="<%= type_data.to_json %>"
+             data-zakat-asset-currency-value="<%= Current.family.currency %>"
+             data-zakat-asset-summary-value="<%= t("zakat_asset.summary", type: "__TYPE__", percent: "__PERCENT__") %>"
+             data-zakat-asset-rule-value="<%= t("zakat_asset.rule_decides") %>"
+             class="space-y-3">
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <span>
+              <span class="block text-sm font-medium text-primary"><%= t("zakat_asset.track") %></span>
+              <span class="block text-xs text-secondary"><%= t("zakat_asset.track_hint") %></span>
+            </span>
+            <%= hidden_field_tag "zakat[track]", "0", id: nil %>
+            <%= check_box_tag "zakat[track]", "1", classification.present?, id: "zakat_track",
+                  class: "checkbox checkbox--light", data: { zakat_asset_target: "track", action: "zakat-asset#toggle" } %>
+          </label>
+
+          <div class="space-y-3" data-zakat-asset-target="fields" <%= "hidden" unless classification %>>
+            <div class="form-field">
+              <div class="form-field__body">
+                <label for="zakat_asset_type" class="form-field__label"><%= t("zakat_asset.type") %></label>
+                <%= select_tag "zakat[asset_type]", options_for_select(types.map { |type| [ t("zakat_asset.types.#{type.key}.name"), type.key ] }, selected),
+                      id: "zakat_asset_type", class: "form-field__input",
+                      data: { zakat_asset_target: "type", action: "zakat-asset#changeType" } %>
+              </div>
+            </div>
+
+            <div class="space-y-3" data-zakat-asset-target="metal" <%= "hidden" unless current&.metal %>>
+              <button type="button" class="w-full flex items-center gap-3 rounded-xl border border-secondary bg-warning/10 p-3 text-start hover:bg-surface-hover"
+                      data-action="zakat-guide#open">
+                <span class="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><%= icon("scale", color: "current") %></span>
+                <span class="grow">
+                  <span class="block text-sm font-medium text-primary"><%= t("zakat_asset.guide.banner") %></span>
+                  <span class="block text-xs text-secondary"><%= t("zakat_asset.guide.banner_hint") %></span>
+                </span>
+                <span class="text-warning"><%= icon("circle-help", color: "current") %></span>
+              </button>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="form-field">
+                  <div class="form-field__body">
+                    <label for="zakat_metal_type" class="form-field__label"><%= t("zakat_asset.metal_type") %></label>
+                    <%= select_tag "zakat[metal_type]",
+                          options_for_select(Zakat::Classification::METAL_TYPES.keys.map { |key| [ t("zakat_asset.metal_types.#{key}"), key ] }, classification&.metal_type),
+                          include_blank: t("zakat_asset.select_type"), id: "zakat_metal_type", class: "form-field__input",
+                          data: { zakat_asset_target: "metalType", action: "zakat-asset#compute" } %>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <div class="form-field__body">
+                    <label for="zakat_weight_grams" class="form-field__label"><%= t("zakat_asset.weight") %></label>
+                    <%= number_field_tag "zakat[weight_grams]", classification&.weight_grams, id: "zakat_weight_grams", min: 0, step: "0.01", autocomplete: "off",
+                          placeholder: t("zakat_asset.weight_placeholder"), class: "form-field__input",
+                          data: { zakat_asset_target: "weight", action: "input->zakat-asset#compute" } %>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-secondary" data-zakat-asset-target="estimate" data-no-price="<%= t("zakat_asset.no_price") %>"><%= t("zakat_asset.estimate_hint") %></p>
+            </div>
+
+            <div class="form-field" data-zakat-asset-target="ownership" <%= "hidden" unless current&.ownership %>>
+              <div class="form-field__body">
+                <label for="zakat_ownership_percentage" class="form-field__label"><%= t("zakat_asset.ownership") %></label>
+                <%= number_field_tag "zakat[ownership_percentage]", classification&.ownership_percentage || 100, id: "zakat_ownership_percentage",
+                      min: 0.01, max: 100, step: "0.01", autocomplete: "off", class: "form-field__input" %>
+              </div>
+            </div>
+
+            <p class="text-xs text-secondary"><%= t("zakat_asset.acquired_hint") %></p>
+
+            <details class="group rounded-xl border border-secondary bg-surface">
+              <summary class="flex items-center gap-3 cursor-pointer p-3 list-none">
+                <span class="text-secondary"><%= icon("sliders-horizontal", color: "current") %></span>
+                <span class="grow">
+                  <span class="block text-sm font-medium text-primary"><%= t("zakat_asset.defaults_applied") %></span>
+                  <span class="block text-xs text-secondary" data-zakat-asset-target="summary"></span>
+                </span>
+                <span class="text-sm font-medium text-success flex items-center gap-1">
+                  <%= t("zakat_asset.settings.customize") %><%= icon("chevron-down", size: "sm", color: "current", class: "group-open:rotate-180") %>
+                </span>
+              </summary>
+              <div class="space-y-4 px-3 pb-3">
+                <p class="flex gap-2 text-xs text-secondary">
+                  <%= icon("info", size: "sm", color: "current") %><span data-zakat-asset-target="ruling"></span>
+                </p>
+                <div class="form-field" data-zakat-asset-target="percentField">
+                  <div class="form-field__body">
+                    <label for="zakat_zakatable_percentage" class="form-field__label"><%= t("zakat_asset.settings.zakatable_percentage") %></label>
+                    <%= number_field_tag "zakat[zakatable_percentage]", classification&.zakatable_percentage || current&.percent, id: "zakat_zakatable_percentage",
+                          min: 0, max: 100, step: "0.01", autocomplete: "off", class: "form-field__input",
+                          data: { zakat_asset_target: "percent", action: "input->zakat-asset#customized" } %>
+                  </div>
+                </div>
+                <% { personal_jewelry: false, include_in_zakat: true, already_paid: false }.each do |field, default| %>
+                  <div class="flex items-center justify-between gap-3" <%= "data-zakat-asset-target=jewelry" if field == :personal_jewelry %> <%= "hidden" if field == :personal_jewelry && !current&.metal %>>
+                    <div>
+                      <p class="text-sm text-primary"><%= t("zakat_asset.settings.#{field}") %></p>
+                      <p class="text-xs text-secondary"><%= t("zakat_asset.settings.#{field}_hint") %></p>
+                    </div>
+                    <%= render DS::Toggle.new(id: "zakat_#{field}", name: "zakat[#{field}]", checked: classification ? classification.public_send(field) : default) %>
+                  </div>
+                <% end %>
+                <p class="text-xs text-secondary"><%= t("zakat_asset.settings.notes_hint") %></p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <%= render "zakat/weighing_guide" %>
+      </div>
+      <% end %>
+    <% else %>
+      <div class="flex items-start gap-3">
+        <span class="text-success"><%= icon("moon", color: "current") %></span>
+        <div class="space-y-1">
+          <p class="text-sm font-medium text-primary"><%= t("zakat_asset.setup_first.title") %></p>
+          <p class="text-xs text-secondary"><%= t("zakat_asset.setup_first.text") %></p>
+          <%= link_to t("zakat_asset.setup_first.link"), zakat_setup_path, class: "text-sm font-medium text-success underline", data: { turbo_frame: "_top" } %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

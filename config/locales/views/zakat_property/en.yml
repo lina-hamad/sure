@@ -1,0 +1,89 @@
+---
+en:
+  zakat_property:
+    track_hint: Answer a few questions and the app decides whether this property counts for Zakat.
+    choose: Choose...
+    result_after_save: The Zakat result appears here once you save.
+    sections:
+      basics: Property basics
+      acquisition: Acquisition and purpose
+      current: Current details
+      intention: Change of intention
+    fields:
+      property_type: Property type
+      ownership: Your ownership (%)
+      acquisition_method: How did you get it?
+      acquired_on: Date acquired
+      original_purpose: What was it for when you got it?
+      purchase_price: Purchase price (%{currency})
+      current_use: How is it used now?
+      monthly_rental_income: Monthly rental income
+      annual_expenses: Annual expenses
+      mixed_use: Used for more than one purpose
+      purpose_changed: Has your intention for this property changed since you got it?
+      previous_purpose: Previous purpose
+      new_purpose: New purpose
+      purpose_changed_on: Date of the change
+    hints:
+      value: The name and market value are the ones in this form above.
+      rent_and_expenses: Rent you receive is counted as cash in the account it is paid into. Expenses and any mortgage are not deducted here.
+      mixed_use: For example, part lived in and part rented out.
+    acquisition_methods:
+      purchased: Purchased
+      inherited: Inherited
+      gifted: Received as a gift
+      other: Other
+    purposes:
+      personal_use: Personal use
+      rental: Rental income
+      trade_resale: Trade / resale
+      business_use: Business use
+      not_sure: Not sure
+    current_uses:
+      personal_use: Lived in or used personally
+      rented_out: Rented out
+      business_use: Used for my business
+      held_for_sale: Offered for sale
+      vacant: Vacant
+      under_development: Under development
+      mixed_use: Mixed use
+      other: Other
+    changed:
+      'no': 'No'
+      'yes': 'Yes'
+    statuses:
+      non_zakatable: Not zakatable
+      non_zakatable_property: Property not zakatable
+      trade_asset: Trade asset
+      non_trade_property: Not a trade asset
+      requires_information: Needs information
+      requires_fiqh_review: Needs scholar review
+    result:
+      title: Zakat result
+      property_value: Property value
+      included: Included at market value
+      excluded: Not included
+      not_decided: Not decided yet
+      rental_income: Rental income
+      rent_as_cash: Counted as cash when received
+      not_applicable: Not applicable
+      ownership: Your share
+      missing: 'To decide, answer: %{fields}.'
+      review_warning: No Zakat figure is given for this property until a scholar reviews this case.
+    reasons:
+      missing: Some answers are missing, so this property is not decided yet.
+      residence: A home you live in is for personal use, and there is no Zakat on it.
+      personal_use: Property kept for your own use is not zakatable.
+      land_for_personal_use: Land kept for your own use, not for sale, is not zakatable.
+      rental: The rented property itself is not zakatable. Zakat is on the rent once you hold it, as cash.
+      rental_vacant: A rental property that is empty for now is still not zakatable. Rent you hold is counted as cash.
+      rental_land: Rented land is not zakatable. Zakat is on the rent once you hold it, as cash.
+      business_premises: Premises your business uses are not zakatable.
+      trade: You bought it to sell, so it is a trade asset and counted at its market value.
+      development: You bought it to develop and sell, so it is a trade asset and counted at its market value.
+      not_acquired_by_purchase: It came to you without a purchase, so it is not a trade asset even if you plan to sell it.
+      inherited_or_gifted_for_sale: Inherited or gifted property is not a trade asset just because it is offered for sale.
+      later_offered_for_sale: It was not bought to sell, and it is now offered for sale. This case needs a scholar's review.
+      intention_changed: Your intention for this property changed. This case needs a scholar's review.
+      mixed_use: A property used for more than one purpose needs a scholar's review.
+      conflict: The original purpose and the current use do not match a known case. This needs a scholar's review.

@@ -8,20 +8,12 @@
       <h1 class="text-2xl font-semibold text-primary"><%= t(".title") %></h1>
       <p class="text-sm text-secondary mt-1"><%= t(".subtitle") %></p>
     </div>
+    <%# One request at a time: the form lets only the first press through, and
+        Turbo disables the button and shows "Calculating..." while it runs. %>
+    <%= render DS::Button.new(text: t("zakat.calculate.button"), href: zakat_calculate_path, method: :post, icon: "calculator",
+          id: "zakat-calculate", data: { turbo_submits_with: t("zakat.calculate.working") },
+          form: { data: { controller: "zakat-calculate", action: "submit->zakat-calculate#guard turbo:submit-end->zakat-calculate#reset" } }) %>
 
-    <%# Saves the user's language, so the same address and the rest of the app follow it.
-        Turbo is off because the page direction lives on <html>, which Turbo keeps. %>
-    <nav class="flex gap-1" aria-label="<%= t("layouts.auth.language") %>">
-      <% { "en" => "English", "ar" => "العربية" }.each do |locale, name| %>
-        <%= render DS::Button.new(
-              text: name, lang: locale, size: :sm,
-              variant: I18n.locale.to_s == locale ? :secondary : :ghost,
-              href: user_path(Current.user), method: :patch,
-              params: { user: { locale: locale, redirect_to: "zakat" } },
-              form: { data: { turbo: false } }
-            ) %>
-      <% end %>
-    </nav>
   </header>
 
   <% if @report.quote.nil? %>
@@ -41,6 +33,9 @@
   <% assessment.notices.each do |notice| %>
     <%= render DS::Alert.new(variant: :warning, message: t(".notices.#{notice}")) %>
   <% end %>
+
+  <%= render "zakat/section", title: t("zakat.timeline.title"), hint: t("zakat.timeline.hint"), open: true,
+        body: turbo_frame_tag("zakat_timeline", src: zakat_timeline_path, loading: :lazy) { tag.p(t("zakat.timeline.loading"), class: "text-sm text-secondary") } %>
 
   <%= render "zakat/section", title: t("zakat.accounts.title"),
         hint: t("zakat.accounts.help", date: zakat_date(assessment.date)),

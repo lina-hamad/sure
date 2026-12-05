@@ -502,9 +502,15 @@ Rails.application.routes.draw do
   resource :plan, only: :show
 
   get "zakat", to: "zakat#show"
+  get "zakat/timeline", to: "zakat#timeline", as: :zakat_timeline
+  post "zakat/calculate", to: "zakat#calculate", as: :zakat_calculate
   scope :zakat, module: :zakat, as: :zakat do
     patch "profile", to: "profiles#update", as: :profile
     patch "accounts/:account_id/classification", to: "classifications#update", as: :account_classification
+    get "setup", to: "setups#show", as: :setup
+    patch "setup", to: "setups#update"
+    get "assets", to: "assets#index", as: :assets
+    get "metal_prices", to: "metal_prices#show", as: :metal_prices
   end
 
   # Family-wide investment hub, built on the Reports section framework.

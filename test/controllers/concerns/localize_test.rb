@@ -52,6 +52,13 @@ class LocalizeTest < ActionDispatch::IntegrationTest
     assert_select "html[lang=ar][dir=rtl]"
   end
 
+  test "ignores a language that is not supported in the cookie" do
+    cookies[:locale] = "xx"
+    get new_session_url, headers: { "Accept-Language" => "en" }
+
+    assert_select "html[lang=en][dir=ltr]"
+  end
+
   test "keeps left to right for English" do
     get new_session_url(locale: "en")
     assert_select "html[lang=en][dir=ltr]"

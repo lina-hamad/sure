@@ -1,0 +1,8 @@
+---
+en:
+  zakat:
+    calculate:
+      button: Calculate Zakat
+      working: Calculating...
+      done: Zakat calculated with today's prices and balances.
+      too_many: You pressed Calculate many times in a row. Please wait a minute and try again.

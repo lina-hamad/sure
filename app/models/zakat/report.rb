@@ -105,6 +105,25 @@ class Zakat::Report
     end
   end
 
+  # Net zakatable wealth on any date, measured the way the headline figure is:
+  # the same classifications and choices, less the same earlier unpaid Zakat.
+  def net_base_on(date)
+    less(assessment_on(date).net_base, earlier_unpaid)
+  end
+
+  # Whether any account has a balance record on or before the date.
+  def recorded_on?(date)
+    assessment_on(date).lines.any?(&:recorded)
+  end
+
+  def timeline
+    @timeline ||= Zakat::Timeline.new(self)
+  end
+
+  def year_days
+    Zakat::CALENDARS.fetch(profile.calendar).fetch(:year_days)
+  end
+
   private
     def assessment_on(date)
       @assessments ||= {}
@@ -165,10 +184,6 @@ class Zakat::Report
 
     def unpaid_total(years)
       years.filter_map(&:due).sum(zero)
-    end
-
-    def year_days
-      Zakat::CALENDARS.fetch(profile.calendar).fetch(:year_days)
     end
 
     def less(amount, deduction)

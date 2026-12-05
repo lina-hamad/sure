@@ -1,0 +1,153 @@
+<%= content_for :page_title, t("zakat_assets.title") %>
+<% overview = @overview %>
+<% currency = overview.currency %>
+<% cash = overview.cash_group %>
+<% other = overview.other_group %>
+
+<div class="space-y-5 pb-10 max-w-4xl mx-auto" data-controller="zakat-search">
+  <%= render "zakat/setups/steps", current: "assets" %>
+
+  <header class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold text-primary flex items-center gap-2">
+        <span class="text-success"><%= icon("wallet", color: "current") %></span><%= t("zakat_assets.title") %>
+      </h1>
+      <p class="text-sm text-secondary"><%= t("zakat_assets.subtitle") %></p>
+    </div>
+    <%= render DS::Link.new(text: t("zakat_assets.see_zakat"), href: zakat_path, variant: :primary, icon: "arrow-right", icon_position: :right) %>
+  </header>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="bg-container rounded-xl shadow-border-xs p-5 text-center" id="zakat-total-assets">
+      <p class="text-sm text-secondary"><%= t("zakat_assets.total_assets") %></p>
+      <p class="text-3xl font-semibold text-primary privacy-sensitive"><%= format_money(overview.total_assets) %></p>
+      <p class="text-xs text-secondary"><%= t("zakat_assets.accounts_count", count: overview.asset_rows.size) %></p>
+    </div>
+    <div class="bg-container rounded-xl shadow-border-xs p-5 text-center" id="zakat-total-liabilities">
+      <p class="text-sm text-secondary"><%= t("zakat_assets.liabilities") %></p>
+      <p class="text-3xl font-semibold privacy-sensitive <%= overview.deduct_debts? ? "text-blue-600" : "text-secondary" %>">−<%= format_money(overview.total_liabilities) %></p>
+      <p class="text-xs text-secondary"><%= overview.deduct_debts? ? t("zakat_assets.deducted") : t("zakat_assets.not_deducted") %></p>
+    </div>
+  </div>
+
+  <label class="flex items-center gap-2 rounded-xl border border-secondary bg-container px-4 py-2.5">
+    <span class="text-secondary"><%= icon("search", size: "sm", color: "current") %></span>
+    <span class="sr-only"><%= t("zakat_assets.search") %></span>
+    <input type="search" autocomplete="off" placeholder="<%= t("zakat_assets.search") %>" class="w-full bg-transparent border-0 p-0 text-sm text-primary focus:ring-0"
+           data-zakat-search-target="input" data-action="input->zakat-search#filter">
+  </label>
+
+  <%= render DS::Tabs.new(active_tab: "assets") do |tabs| %>
+    <% tabs.with_nav do |nav| %>
+      <% nav.with_btn(id: "assets", label: t("zakat_assets.tabs.assets", count: overview.asset_rows.size)) %>
+      <% nav.with_btn(id: "liabilities", label: t("zakat_assets.tabs.liabilities", count: overview.liability_rows.size)) %>
+    <% end %>
+
+    <% tabs.with_panel(tab_id: "assets") do %>
+      <div class="space-y-4 pt-4">
+        <section class="bg-container rounded-xl shadow-border-xs" id="zakat-cash-savings" data-zakat-search-target="group">
+          <div class="flex flex-wrap items-start justify-between gap-3 p-5 border-b border-secondary">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-lg bg-surface-inset text-success flex items-center justify-center"><%= icon("banknote", color: "current") %></span>
+              <div>
+                <h2 class="text-base font-semibold text-primary"><%= t("zakat_assets.cash.title") %></h2>
+                <p class="text-xs text-secondary"><%= t("zakat_assets.cash.hint") %></p>
+              </div>
+            </div>
+            <div class="text-end">
+              <p class="text-lg font-semibold text-primary privacy-sensitive"><%= format_money(cash.total(currency)) %></p>
+              <p class="text-xs text-success privacy-sensitive"><%= t("zakat_assets.cash.counts", amount: format_money(cash.counted(currency))) %></p>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 text-xs text-secondary bg-surface flex gap-2">
+            <%= icon("info", size: "sm", color: "current") %><span><%= t("zakat_assets.cash.ruling") %></span>
+          </div>
+
+          <% if cash.rows.any? %>
+            <ul class="divide-y divide-secondary">
+              <% cash.rows.each do |row| %>
+                <%= render "zakat/assets/row", row: row %>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="px-5 py-6 text-sm text-secondary"><%= t("zakat_assets.cash.empty") %></p>
+          <% end %>
+
+          <div class="px-5 py-3 border-t border-secondary">
+            <%= render DS::Link.new(text: t("zakat_assets.cash.add"), href: new_depository_path(step: "method_select"), variant: :ghost, icon: "plus", frame: :modal) %>
+          </div>
+        </section>
+
+        <% gold = overview.gold_group %>
+        <section class="bg-container rounded-xl shadow-border-xs" id="zakat-gold-silver" data-zakat-search-target="group">
+          <div class="flex flex-wrap items-start justify-between gap-3 p-5 border-b border-secondary">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><%= icon("gem", color: "current") %></span>
+              <div>
+                <h2 class="text-base font-semibold text-primary"><%= t("zakat_assets.gold.title") %></h2>
+                <p class="text-xs text-secondary"><%= t("zakat_assets.gold.hint") %></p>
+              </div>
+            </div>
+            <div class="text-end">
+              <p class="text-lg font-semibold text-primary privacy-sensitive"><%= format_money(gold.total(currency)) %></p>
+              <p class="text-xs text-success privacy-sensitive"><%= t("zakat_assets.cash.counts", amount: format_money(gold.counted(currency))) %></p>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 text-xs text-secondary bg-surface flex gap-2">
+            <%= icon("info", size: "sm", color: "current") %><span><%= t("zakat_assets.gold.ruling") %></span>
+          </div>
+
+          <% if gold.rows.any? %>
+            <ul class="divide-y divide-secondary">
+              <% gold.rows.each do |row| %>
+                <%= render "zakat/assets/row", row: row %>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="px-5 py-6 text-sm text-secondary"><%= t("zakat_assets.gold.empty") %></p>
+          <% end %>
+
+          <div class="px-5 py-3 border-t border-secondary">
+            <%= render DS::Link.new(text: t("zakat_assets.gold.add"), href: new_other_asset_path, variant: :ghost, icon: "plus", frame: :modal) %>
+          </div>
+        </section>
+
+        <% if other.rows.any? %>
+          <section class="bg-container rounded-xl shadow-border-xs" id="zakat-other-assets" data-zakat-search-target="group">
+            <div class="p-5 border-b border-secondary">
+              <h2 class="text-base font-semibold text-primary"><%= t("zakat_assets.other.title") %></h2>
+              <p class="text-xs text-secondary"><%= t("zakat_assets.other.hint") %></p>
+            </div>
+            <ul class="divide-y divide-secondary">
+              <% other.rows.each do |row| %>
+                <%= render "zakat/assets/row", row: row %>
+              <% end %>
+            </ul>
+          </section>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% tabs.with_panel(tab_id: "liabilities") do %>
+      <section class="bg-container rounded-xl shadow-border-xs mt-4" data-zakat-search-target="group">
+        <div class="px-5 py-3 text-xs text-secondary bg-surface flex gap-2 rounded-t-xl">
+          <%= icon("info", size: "sm", color: "current") %>
+          <span><%= overview.deduct_debts? ? t("zakat_assets.debts.deducted") : t("zakat_assets.debts.not_deducted") %></span>
+        </div>
+        <% if overview.liability_rows.any? %>
+          <ul class="divide-y divide-secondary">
+            <% overview.liability_rows.each do |row| %>
+              <%= render "zakat/assets/row", row: row %>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="px-5 py-6 text-sm text-secondary"><%= t("zakat_assets.debts.empty") %></p>
+        <% end %>
+      </section>
+    <% end %>
+  <% end %>
+
+  <p class="hidden text-sm text-secondary text-center" data-zakat-search-target="empty"><%= t("zakat_assets.no_match") %></p>
+</div>

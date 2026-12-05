@@ -32,7 +32,16 @@ class Zakat::MetalPrice
       nil
     end
 
+    # Forgets the cached price of the day so the next quote asks the provider again.
+    def refresh(date:, currency:, profile: nil)
+      Rails.cache.delete(cache_key(profile&.nisab_metal || "gold", currency, date))
+    end
+
     private
+      def cache_key(metal, currency, date)
+        [ "zakat/metal_price", metal, currency, date ]
+      end
+
       def manual_quote(profile, metal, date:, currency:)
         price = Money.new(profile["manual_#{metal}_price"], profile["manual_#{metal}_price_currency"].presence || currency)
 
@@ -49,7 +58,7 @@ class Zakat::MetalPrice
       end
 
       def fetch_ounce_price(metal, date, currency)
-        Rails.cache.fetch([ "zakat/metal_price", metal, currency, date ], expires_in: 12.hours, skip_nil: true) do
+        Rails.cache.fetch(cache_key(metal, currency, date), expires_in: 12.hours, skip_nil: true) do
           request_ounce_price(metal, date, currency)
         end || last_known_price(metal, date)
       end

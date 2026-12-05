@@ -37,7 +37,7 @@ This fork adds a **Zakat** page and an Arabic, right-to-left interface.
 - Nothing is stored: adding, editing, deleting or importing records, backdated ones included, changes the result once balances are recalculated.
 - You choose a gold or silver nisab, a Hijri or Gregorian year, and whether to deduct debts or count worn jewelry.
 
-Read [the rules, sources, assumptions and limits](docs/zakat.md) and [the demo script](docs/zakat-demo.md). Try it with `bin/rails demo_data:zakat`.
+Read [the rules, sources, assumptions and limits](docs/zakat.md), [the demo script](docs/zakat-demo.md) and [the architecture, design decisions and security](docs/zakat-architecture.md). Try it with `bin/rails demo_data:zakat`.
 
 ## Backstory
 

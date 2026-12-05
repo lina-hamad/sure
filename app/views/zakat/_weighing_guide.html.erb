@@ -1,0 +1,96 @@
+<%# A five-slide guide to weighing gold and silver, opened from the asset form.
+    A native <dialog> so it stacks above the account modal. %>
+<dialog data-zakat-guide-target="dialog" aria-labelledby="zakat-guide-title"
+        class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-container text-primary p-0 shadow-xl backdrop:bg-overlay">
+  <div class="p-6 space-y-4">
+    <div class="flex items-start justify-between gap-3">
+      <h2 id="zakat-guide-title" class="sr-only"><%= t("zakat_asset.guide.title") %></h2>
+      <span></span>
+      <button type="button" class="text-secondary hover:text-primary" data-action="zakat-guide#close" aria-label="<%= t("zakat_asset.guide.close") %>">
+        <%= icon("x", color: "current") %>
+      </button>
+    </div>
+
+    <section data-zakat-guide-target="slide" class="space-y-3">
+      <h3 class="text-lg font-semibold text-primary flex items-center gap-2"><%= icon("scale", color: "current") %><%= t("zakat_asset.guide.scale.title") %></h3>
+      <p class="text-sm text-secondary"><%= t("zakat_asset.guide.scale.text") %></p>
+      <ul class="text-sm text-primary list-disc ps-5 space-y-1">
+        <% %w[precision grams tare].each do |key| %><li><%= t("zakat_asset.guide.scale.#{key}") %></li><% end %>
+      </ul>
+    </section>
+
+    <section data-zakat-guide-target="slide" class="space-y-3" hidden>
+      <h3 class="text-lg font-semibold text-primary flex items-center gap-2"><%= icon("hand", color: "current") %><%= t("zakat_asset.guide.weigh.title") %></h3>
+      <p class="text-sm text-secondary"><%= t("zakat_asset.guide.weigh.text") %></p>
+      <ol class="space-y-2">
+        <% 4.times do |i| %>
+          <li class="flex gap-3 text-sm text-primary">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-warning/10 text-warning text-xs font-medium flex items-center justify-center"><%= i + 1 %></span>
+            <span><%= t("zakat_asset.guide.weigh.step_#{i + 1}") %></span>
+          </li>
+        <% end %>
+      </ol>
+    </section>
+
+    <section data-zakat-guide-target="slide" class="space-y-3" hidden>
+      <h3 class="text-lg font-semibold text-primary flex items-center gap-2"><%= icon("sparkles", color: "current") %><%= t("zakat_asset.guide.karat.title") %></h3>
+      <p class="text-sm text-secondary"><%= t("zakat_asset.guide.karat.text") %></p>
+      <table class="w-full text-sm border border-secondary rounded-lg overflow-hidden">
+        <thead class="bg-surface text-secondary">
+          <tr><th class="p-2 text-start font-normal"><%= t("zakat_asset.guide.karat.stamp") %></th><th class="p-2 text-start font-normal"><%= t("zakat_asset.guide.karat.type") %></th><th class="p-2 text-end font-normal"><%= t("zakat_asset.guide.karat.purity") %></th></tr>
+        </thead>
+        <tbody class="divide-y divide-secondary">
+          <% { "999" => "gold_24", "916" => "gold_22", "875" => "gold_21", "750" => "gold_18", "585" => "gold_14", "925" => "silver_925" }.each do |stamp, key| %>
+            <tr>
+              <td class="p-2 font-mono text-primary"><%= stamp %></td>
+              <td class="p-2 text-primary"><%= t("zakat_asset.metal_types.#{key}") %></td>
+              <td class="p-2 text-end text-secondary"><%= number_to_percentage(Zakat::Classification::METAL_TYPES.dig(key, :purity) * 100, precision: 1) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <p class="text-xs text-secondary"><%= t("zakat_asset.guide.karat.unsure") %></p>
+    </section>
+
+    <section data-zakat-guide-target="slide" class="space-y-3" hidden>
+      <h3 class="text-lg font-semibold text-primary flex items-center gap-2"><%= icon("smartphone", color: "current") %><%= t("zakat_asset.guide.add.title") %></h3>
+      <ol class="space-y-2">
+        <% 4.times do |i| %>
+          <li class="flex gap-3 text-sm text-primary">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-success/10 text-success text-xs font-medium flex items-center justify-center"><%= i + 1 %></span>
+            <span><%= t("zakat_asset.guide.add.step_#{i + 1}") %></span>
+          </li>
+        <% end %>
+      </ol>
+      <p class="rounded-lg bg-warning/10 border border-secondary p-3 text-xs text-primary"><%= t("zakat_asset.guide.add.tip") %></p>
+    </section>
+
+    <section data-zakat-guide-target="slide" class="space-y-3" hidden>
+      <h3 class="text-lg font-semibold text-primary flex items-center gap-2"><%= icon("gem", color: "current") %><%= t("zakat_asset.guide.jewelry.title") %></h3>
+      <p class="text-sm text-secondary"><%= t("zakat_asset.guide.jewelry.text") %></p>
+      <div class="rounded-xl border border-secondary bg-success/10 p-3 space-y-1">
+        <p class="text-sm font-medium text-success"><%= t("zakat_asset.guide.jewelry.worn_title") %></p>
+        <p class="text-xs text-primary"><%= t("zakat_asset.guide.jewelry.worn_text") %></p>
+        <p class="text-xs text-primary"><strong><%= t("zakat_asset.guide.jewelry.worn_ruling_label") %></strong> <%= t("zakat_asset.guide.jewelry.worn_ruling") %></p>
+      </div>
+      <div class="rounded-xl border border-secondary bg-warning/10 p-3 space-y-1">
+        <p class="text-sm font-medium text-warning"><%= t("zakat_asset.guide.jewelry.kept_title") %></p>
+        <p class="text-xs text-primary"><%= t("zakat_asset.guide.jewelry.kept_text") %></p>
+        <p class="text-xs text-primary"><strong><%= t("zakat_asset.guide.jewelry.kept_ruling_label") %></strong> <%= t("zakat_asset.guide.jewelry.kept_ruling") %></p>
+      </div>
+    </section>
+
+    <div class="flex items-center justify-between pt-2">
+      <button type="button" class="inline-flex items-center gap-1 text-sm font-medium text-primary disabled:opacity-40" data-zakat-guide-target="prev" data-action="zakat-guide#prev">
+        <%= icon("chevron-left", size: "sm", color: "current") %><%= t("zakat_asset.guide.back") %>
+      </button>
+      <div class="flex gap-1.5" aria-hidden="true">
+        <% 5.times do %><span class="w-2 h-2 rounded-full bg-gray-300" data-zakat-guide-target="dot"></span><% end %>
+      </div>
+      <button type="button" class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium bg-surface-inset text-primary" data-zakat-guide-target="next" data-action="zakat-guide#next"
+              data-next-label="<%= t("zakat_asset.guide.next") %>" data-done-label="<%= t("zakat_asset.guide.done") %>">
+        <%= t("zakat_asset.guide.next") %>
+      </button>
+    </div>
+  </div>
+</dialog>

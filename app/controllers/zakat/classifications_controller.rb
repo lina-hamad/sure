@@ -21,7 +21,9 @@ class Zakat::ClassificationsController < ApplicationController
       @account = Current.user.owned_accounts.where(family_id: Current.family.id).find(params[:account_id])
     end
 
+    # Debts are deducted in full or not at all by the profile's choice, so there
+    # is no amount to take per account.
     def classification_params
-      params.require(:zakat_classification).permit(:category, :due_amount)
+      params.require(:zakat_classification).permit(:category)
     end
 end

@@ -1,0 +1,143 @@
+<%# locals: (account:, classification:) %>
+<%# The facts a property's Zakat treatment is decided from (Shafi'i). No toggle
+    or percentage: Zakat::PropertyClassifier decides, and the result is shown below. %>
+<% facts = classification || Zakat::Classification.new(asset_type: Zakat::AssetType.default_key_for(account), ownership_percentage: 100) %>
+<% purposes = Zakat::PropertyClassifier::PURPOSES %>
+<% purpose_options = purposes.map { |key| [ t("zakat_property.purposes.#{key}"), key ] } %>
+
+<div data-controller="zakat-property" class="space-y-4">
+  <label class="flex items-center justify-between gap-3 cursor-pointer">
+    <span>
+      <span class="block text-sm font-medium text-primary"><%= t("zakat_asset.track") %></span>
+      <span class="block text-xs text-secondary"><%= t("zakat_property.track_hint") %></span>
+    </span>
+    <%= hidden_field_tag "zakat[track]", "0", id: nil %>
+    <%= check_box_tag "zakat[track]", "1", classification.present?, id: "zakat_track",
+          class: "checkbox checkbox--light", data: { zakat_property_target: "track", action: "zakat-property#update" } %>
+  </label>
+
+  <div class="space-y-5" data-zakat-property-target="fields" <%= "hidden" unless classification %>>
+    <%# 1. Property basics %>
+    <section class="space-y-3">
+      <h3 class="flex items-center gap-2 text-sm font-semibold text-primary">
+        <span class="w-6 h-6 rounded-full bg-success text-inverse text-xs flex items-center justify-center">1</span><%= t("zakat_property.sections.basics") %>
+      </h3>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="form-field"><div class="form-field__body">
+          <label for="zakat_asset_type" class="form-field__label"><%= t("zakat_property.fields.property_type") %></label>
+          <%= select_tag "zakat[asset_type]", options_for_select(Zakat::AssetType.for(account).map { |type| [ t("zakat_asset.types.#{type.key}.name"), type.key ] }, facts.asset_type),
+                id: "zakat_asset_type", class: "form-field__input" %>
+        </div></div>
+        <div class="form-field"><div class="form-field__body">
+          <label for="zakat_ownership_percentage" class="form-field__label"><%= t("zakat_property.fields.ownership") %></label>
+          <%= number_field_tag "zakat[ownership_percentage]", facts.ownership_percentage || 100, id: "zakat_ownership_percentage",
+                min: 0.01, max: 100, step: "0.01", autocomplete: "off", class: "form-field__input" %>
+        </div></div>
+      </div>
+      <p class="text-xs text-secondary"><%= t("zakat_property.hints.value") %></p>
+    </section>
+
+    <%# 2. Acquisition and original purpose %>
+    <section class="space-y-3">
+      <h3 class="flex items-center gap-2 text-sm font-semibold text-primary">
+        <span class="w-6 h-6 rounded-full bg-success text-inverse text-xs flex items-center justify-center">2</span><%= t("zakat_property.sections.acquisition") %>
+      </h3>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="form-field"><div class="form-field__body">
+          <label for="zakat_acquisition_method" class="form-field__label"><%= t("zakat_property.fields.acquisition_method") %></label>
+          <%= select_tag "zakat[acquisition_method]",
+                options_for_select(Zakat::PropertyClassifier::ACQUISITION_METHODS.map { |key| [ t("zakat_property.acquisition_methods.#{key}"), key ] }, facts.acquisition_method),
+                include_blank: t("zakat_property.choose"), id: "zakat_acquisition_method", class: "form-field__input",
+                data: { zakat_property_target: "acquisition", action: "zakat-property#update" } %>
+        </div></div>
+        <div class="form-field"><div class="form-field__body">
+          <label for="zakat_acquired_on" class="form-field__label"><%= t("zakat_property.fields.acquired_on") %></label>
+          <%= date_field_tag "zakat[acquired_on]", facts.acquired_on, id: "zakat_acquired_on", max: Date.current, autocomplete: "off", class: "form-field__input" %>
+        </div></div>
+      </div>
+
+      <fieldset class="space-y-2">
+        <legend class="text-sm text-primary mb-1"><%= t("zakat_property.fields.original_purpose") %></legend>
+        <div class="flex flex-wrap gap-2">
+          <% purposes.each do |key| %>
+            <label class="inline-flex items-center gap-2 rounded-lg border border-secondary px-3 py-2 text-sm text-primary cursor-pointer has-[:checked]:border-success has-[:checked]:bg-success/10">
+              <%= radio_button_tag "zakat[original_purpose]", key, facts.original_purpose == key, class: "accent-green-600" %><%= t("zakat_property.purposes.#{key}") %>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <div class="form-field" data-zakat-property-target="purchasePrice"><div class="form-field__body">
+        <label for="zakat_purchase_price" class="form-field__label"><%= t("zakat_property.fields.purchase_price", currency: account.currency || Current.family.currency) %></label>
+        <%= number_field_tag "zakat[purchase_price]", facts.purchase_price, id: "zakat_purchase_price", min: 0, step: "0.01", autocomplete: "off", class: "form-field__input" %>
+      </div></div>
+    </section>
+
+    <%# 3. Current details %>
+    <section class="space-y-3">
+      <h3 class="flex items-center gap-2 text-sm font-semibold text-primary">
+        <span class="w-6 h-6 rounded-full bg-success text-inverse text-xs flex items-center justify-center">3</span><%= t("zakat_property.sections.current") %>
+      </h3>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="form-field"><div class="form-field__body">
+          <label for="zakat_current_use" class="form-field__label"><%= t("zakat_property.fields.current_use") %></label>
+          <%= select_tag "zakat[current_use]",
+                options_for_select(Zakat::PropertyClassifier::CURRENT_USES.map { |key| [ t("zakat_property.current_uses.#{key}"), key ] }, facts.current_use),
+                include_blank: t("zakat_property.choose"), id: "zakat_current_use", class: "form-field__input",
+                data: { zakat_property_target: "currentUse", action: "zakat-property#update" } %>
+        </div></div>
+        <div class="form-field" data-zakat-property-target="rent"><div class="form-field__body">
+          <label for="zakat_monthly_rental_income" class="form-field__label"><%= t("zakat_property.fields.monthly_rental_income") %></label>
+          <%= number_field_tag "zakat[monthly_rental_income]", facts.monthly_rental_income, id: "zakat_monthly_rental_income", min: 0, step: "0.01", autocomplete: "off", class: "form-field__input" %>
+        </div></div>
+        <div class="form-field"><div class="form-field__body">
+          <label for="zakat_annual_expenses" class="form-field__label"><%= t("zakat_property.fields.annual_expenses") %></label>
+          <%= number_field_tag "zakat[annual_expenses]", facts.annual_expenses, id: "zakat_annual_expenses", min: 0, step: "0.01", autocomplete: "off", class: "form-field__input" %>
+        </div></div>
+      </div>
+      <p class="text-xs text-secondary"><%= t("zakat_property.hints.rent_and_expenses") %></p>
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="text-sm text-primary"><%= t("zakat_property.fields.mixed_use") %></p>
+          <p class="text-xs text-secondary"><%= t("zakat_property.hints.mixed_use") %></p>
+        </div>
+        <%= render DS::Toggle.new(id: "zakat_mixed_use", name: "zakat[mixed_use]", checked: facts.mixed_use) %>
+      </div>
+    </section>
+
+    <%# 4. Change of intention %>
+    <section class="space-y-3">
+      <h3 class="flex items-center gap-2 text-sm font-semibold text-primary">
+        <span class="w-6 h-6 rounded-full bg-success text-inverse text-xs flex items-center justify-center">4</span><%= t("zakat_property.sections.intention") %>
+      </h3>
+      <p class="text-sm text-secondary"><%= t("zakat_property.fields.purpose_changed") %></p>
+      <div class="flex gap-2">
+        <% { "0" => "no", "1" => "yes" }.each do |value, key| %>
+          <label class="inline-flex items-center gap-2 rounded-lg border border-secondary px-3 py-2 text-sm text-primary cursor-pointer has-[:checked]:border-success has-[:checked]:bg-success/10">
+            <%= radio_button_tag "zakat[purpose_changed]", value, facts.purpose_changed == (value == "1"), class: "accent-green-600",
+                  data: { zakat_property_target: "changed", action: "zakat-property#update" } %><%= t("zakat_property.changed.#{key}") %>
+          </label>
+        <% end %>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3" data-zakat-property-target="change">
+        <% %i[previous_purpose new_purpose].each do |field| %>
+          <div class="form-field"><div class="form-field__body">
+            <label for="zakat_<%= field %>" class="form-field__label"><%= t("zakat_property.fields.#{field}") %></label>
+            <%= select_tag "zakat[#{field}]", options_for_select(purpose_options, facts.public_send(field)), include_blank: t("zakat_property.choose"),
+                  id: "zakat_#{field}", class: "form-field__input" %>
+          </div></div>
+        <% end %>
+        <div class="form-field"><div class="form-field__body">
+          <label for="zakat_purpose_changed_on" class="form-field__label"><%= t("zakat_property.fields.purpose_changed_on") %></label>
+          <%= date_field_tag "zakat[purpose_changed_on]", facts.purpose_changed_on, id: "zakat_purpose_changed_on", max: Date.current, autocomplete: "off", class: "form-field__input" %>
+        </div></div>
+      </div>
+    </section>
+
+    <% if classification && (result = classification.property_result) %>
+      <%= render "zakat/property_result", result: result, classification: classification %>
+    <% else %>
+      <p class="text-xs text-secondary"><%= t("zakat_property.result_after_save") %></p>
+    <% end %>
+  </div>
+</div>

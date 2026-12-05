@@ -1,0 +1,31 @@
+<div class="max-w-3xl mx-auto text-center space-y-6 py-6">
+  <div class="mx-auto w-20 h-20 rounded-2xl bg-container shadow-border-xs flex items-center justify-center text-warning">
+    <%= icon("moon", size: "2xl", color: "current") %>
+  </div>
+
+  <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-inset px-3 py-1 text-xs font-medium text-primary">
+    <%= icon("sparkles", size: "xs", color: "current") %><%= t("zakat_setup.welcome.badge") %>
+  </span>
+
+  <div class="space-y-2">
+    <h1 class="text-3xl lg:text-4xl font-semibold text-primary">
+      <%= t("zakat_setup.welcome.greeting") %> <span class="text-success"><%= Current.user.first_name.presence || Current.user.display_name %></span>
+    </h1>
+    <p class="text-base lg:text-lg text-secondary max-w-xl mx-auto"><%= t("zakat_setup.welcome.subtitle") %></p>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-3 text-start">
+    <% { "records" => "wallet", "school" => "book-open", "explained" => "list-checks" }.each do |key, icon_name| %>
+      <div class="bg-container rounded-xl shadow-border-xs p-5 space-y-3">
+        <span class="w-10 h-10 rounded-lg bg-surface-inset text-success flex items-center justify-center"><%= icon(icon_name, color: "current") %></span>
+        <p class="text-sm font-medium text-primary"><%= t("zakat_setup.welcome.cards.#{key}.title") %></p>
+        <p class="text-sm text-secondary"><%= t("zakat_setup.welcome.cards.#{key}.text") %></p>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="space-y-2">
+    <%= render DS::Link.new(text: t("zakat_setup.welcome.start"), href: zakat_setup_path(step: "fiqh"), variant: :primary, icon: "arrow-right", icon_position: :right) %>
+    <p class="text-xs text-secondary"><%= t("zakat_setup.welcome.footnote") %></p>
+  </div>
+</div>

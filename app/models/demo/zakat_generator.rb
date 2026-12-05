@@ -42,14 +42,14 @@ class Demo::ZakatGenerator
     end
 
     def create_family!
-      @family = Family.create!(name: "Zakat demo", currency: "USD", locale: "ar", country: "JO", timezone: "Asia/Amman", date_format: "%d-%m-%Y")
+      @family = Family.create!(name: "Zakat demo", currency: "USD", locale: "en", country: "JO", timezone: "Asia/Amman", date_format: "%d-%m-%Y")
       @admin = create_user!(EMAIL, "Amina", "admin")
       @member = create_user!(MEMBER_EMAIL, "Omar", "member")
     end
 
     def create_user!(email, first_name, role)
       family.users.create!(email: email, password: PASSWORD, first_name: first_name, last_name: "Zakat",
-                           role: role, locale: "ar", onboarded_at: Time.current)
+                           role: role, locale: "en", onboarded_at: Time.current)
     end
 
     def create_exchange_rates!
@@ -62,7 +62,7 @@ class Demo::ZakatGenerator
     # Both start their year 354 days ago, so it completes today.
     def create_profiles!
       [ admin, member ].each do |user|
-        Zakat::Profile.create!(user: user, last_paid_on: today - 354,
+        Zakat::Profile.create!(user: user, last_paid_on: today - 354, setup_completed_at: Time.current,
                                manual_gold_price: GOLD_PRICE, manual_gold_price_currency: "USD")
       end
     end

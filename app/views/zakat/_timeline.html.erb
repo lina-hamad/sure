@@ -1,0 +1,30 @@
+<%# locals: (timeline:) %>
+<%= turbo_frame_tag "zakat_timeline" do %>
+  <% if timeline.available? %>
+    <div class="space-y-3">
+      <div class="h-64 w-full privacy-sensitive"
+           data-controller="multi-series-chart"
+           data-multi-series-chart-data-value="<%= timeline.to_json %>"
+           data-multi-series-chart-currency-value="<%= timeline.nisab.currency.iso_code %>"
+           role="img"
+           aria-label="<%= t("zakat.timeline.aria", start: zakat_date(timeline.start_on), end: zakat_date(timeline.end_on)) %>"></div>
+
+      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-secondary">
+        <li class="flex items-center gap-1.5"><span class="inline-block w-3 h-0.5 bg-green-600"></span><%= t("zakat.timeline.wealth") %></li>
+        <li class="flex items-center gap-1.5"><span class="inline-block w-3 h-0.5 bg-gray-400"></span><%= t("zakat.timeline.nisab") %></li>
+      </ul>
+
+      <ul class="space-y-1 text-sm text-primary">
+        <li><%= t(timeline.above_at_start? ? "zakat.timeline.start_above" : "zakat.timeline.start_below", date: zakat_date(timeline.start_on)) %></li>
+        <li><%= t(timeline.above_at_end? ? "zakat.timeline.end_above" : "zakat.timeline.end_below", date: zakat_date(timeline.end_on)) %></li>
+        <% if timeline.above_at_start? %>
+          <li class="text-secondary">
+            <%= timeline.dips.any? ? t("zakat.timeline.dips", number: timeline.dips.size) : t("zakat.timeline.no_dips") %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% else %>
+    <p class="text-sm text-secondary"><%= t("zakat.timeline.unavailable") %></p>
+  <% end %>
+<% end %>

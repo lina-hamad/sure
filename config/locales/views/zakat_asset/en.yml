@@ -1,0 +1,143 @@
+---
+en:
+  zakat_asset:
+    type: Zakat type
+    defaults_applied: Default zakat settings applied
+    summary: "%{type} · %{percent} zakatable"
+    rule_decides: only uninvested cash counts
+    ownership: Your share of this asset (%)
+    types:
+      gold_silver:
+        name: Gold & silver
+        ruling: "Zakatable at the value of its pure gold or silver on your Zakat day. Jewelry you wear follows your setting. (Agreed point 28; IZO)"
+      business_inventory:
+        name: Business inventory / stock
+        ruling: "Goods held for sale are zakatable at their market value on your Zakat day, not their cost. (Agreed points 39 and 41; IZO accounting standards)"
+      business_cash:
+        name: Business cash
+        ruling: "Cash held by the business counts in full, like your own cash. (Agreed point 19)"
+      business_equipment:
+        name: Business equipment / fixed assets
+        ruling: "Equipment, machines and premises used to run the business are not zakatable. (Agreed point 41; IZO)"
+      money_owed:
+        name: Money owed to you
+        ruling: "Not counted for the lender until it is received, as our scholar ruled. You may set a percentage if you prefer another view. (Q3)"
+      other_personal:
+        name: Other personal item
+        ruling: "Personal belongings, collectibles and gems are not zakatable unless held for sale. (Agreed point 31)"
+      other:
+        name: Other
+        ruling: "Counted in full at its value by default. If only part of it is zakatable, set that percentage here."
+      crypto_held:
+        name: Crypto held as savings
+        ruling: "Zakatable in full at market value on your Zakat day, as our scholar ruled. (Q9)"
+      crypto_traded:
+        name: Actively traded crypto
+        ruling: "Zakatable in full at market value on your Zakat day, like trade goods. (Q9; agreed point 23)"
+      retirement_pretax:
+        name: Retirement account (pre-tax, e.g. 401k)
+        ruling: "Not counted until you receive it, as our scholar ruled; its year starts then. Other scholars count 25% to 75%: set it under Customize if you follow them. (Q8)"
+      retirement_after_tax:
+        name: Retirement account (after-tax, e.g. Roth, ISA)
+        ruling: "Not counted until you receive it, as our scholar ruled. (Q8)"
+      trading_shares:
+        name: Shares held for trading
+        ruling: "Zakatable in full at market value on your Zakat day. (Agreed point 23; IIFA 28)"
+      long_term_shares:
+        name: Shares held long term
+        ruling: "Zakat on the shares is on the company; only the cash left uninvested in the account counts. Check that the company pays. (Q5; agreed point 24)"
+      gold_fund:
+        name: Gold fund or ETF
+        ruling: "Treated as gold, at market value; the preferred view of our scholar. (Q12)"
+      primary_residence:
+        name: Primary residence
+      rental_property:
+        name: Rental property
+      second_home:
+        name: Vacation / second home
+      commercial_property:
+        name: Commercial property
+      vacant_land:
+        name: Vacant land
+      development_flip:
+        name: Development / flip
+      other_property:
+        name: Other
+    track: Track for Zakat
+    track_hint: Add the details Zakat needs. Everything else is the account as usual.
+    metal_type: Metal type
+    select_type: Select type
+    weight: Weight (grams)
+    weight_placeholder: Weight in grams
+    estimate_hint: Choose the metal and enter the weight; the value above is filled from today's price.
+    no_price: Today's metal price is unavailable, so enter the value above yourself.
+    acquired_hint: The "Opening balance date" above is used as the date you acquired it, for the hawl. If unsure, prefer an earlier date to leaving it out.
+    metal_types:
+      gold_24: 24K gold (999)
+      gold_22: 22K gold (916)
+      gold_21: 21K gold (875)
+      gold_18: 18K gold (750)
+      gold_14: 14K gold (585)
+      silver_999: Fine silver (999)
+      silver_925: Sterling silver (925)
+    settings:
+      title: Zakat settings
+      customize: Customize
+      personal_jewelry: Personal jewelry?
+      personal_jewelry_hint: Worn regularly. Counted or not depending on your school and settings.
+      include_in_zakat: Include in Zakat calculation?
+      include_in_zakat_hint: Turn off to leave this asset out entirely.
+      already_paid: Zakat already paid on it?
+      already_paid_hint: Turn on if its Zakat was already paid for this year, so it is not counted twice.
+      zakatable_percentage: Zakatable percentage
+      notes_hint: Notes go in the account's own Notes field, under Additional details.
+    setup_first:
+      title: Set up Zakat first
+      text: To track this asset for Zakat, first choose your school, nisab and hawl. It takes about two minutes.
+      link: Set up Zakat
+    guide:
+      title: How to weigh your gold and silver
+      banner: How do I weigh my gold and silver?
+      banner_hint: A step-by-step guide, with the karat table
+      close: Close
+      back: Back
+      next: Next
+      done: Got it
+      scale:
+        title: Get a jewelry scale
+        text: A small digital jewelry scale is enough. They are inexpensive and sold in most hardware and kitchen shops.
+        precision: It should read to at least 0.01 g.
+        grams: Set it to grams (g), not ounces or carats.
+        tare: Use the TARE button to bring it back to 0.00 g before each item.
+      weigh:
+        title: Weigh each item
+        text: Weigh every gold or silver piece on its own and write down its weight.
+        step_1: Turn the scale on and wait until it shows 0.00 g.
+        step_2: Place the item in the middle of the scale.
+        step_3: Wait for the number to settle, then note the weight.
+        step_4: Press TARE before weighing the next item.
+      karat:
+        title: Know the karat
+        text: Look for the stamp on the piece, usually inside a ring or on a clasp. It tells you how pure the metal is.
+        stamp: Stamp
+        type: Metal
+        purity: Pure metal
+        unsure: No stamp, or not sure? A local jeweller can test it, often for free.
+      add:
+        title: Add it to the app
+        step_1: Add each piece as its own asset, for example "Wedding ring" or "Gold bracelet".
+        step_2: Tick "Track for Zakat".
+        step_3: Choose the metal type and enter the weight in grams.
+        step_4: The value is worked out from today's gold or silver price, and Zakat follows it every day.
+        tip: Jewelry you wear? Open Zakat settings and turn on "Personal jewelry". The next slide explains why it matters.
+      jewelry:
+        title: Worn jewelry or savings?
+        text: Scholars treat gold and silver you wear differently from gold and silver you keep as wealth.
+        worn_title: Worn jewelry
+        worn_text: Pieces you wear regularly and permissibly, such as a wedding ring, a necklace or bracelets.
+        worn_ruling_label: "In this app:"
+        worn_ruling: Not counted by default, as in the Shafi'i school and our scholar's ruling. You can choose to count it in your Zakat settings.
+        kept_title: Kept as wealth
+        kept_text: Bars, coins, and jewelry kept in a safe or rarely worn.
+        kept_ruling_label: "All scholars:"
+        kept_ruling: Zakatable, at the value of its pure gold or silver.

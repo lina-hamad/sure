@@ -1,7 +1,13 @@
 class Zakat::Profile < ApplicationRecord
+  # Every school is shown in the setup so users see where the product is going,
+  # but only the rulings reviewed for the Shafi'i school can be chosen today.
+  MADHABS = %w[shafii hanafi maliki hanbali].freeze
+  AVAILABLE_MADHABS = %w[shafii].freeze
+
   belongs_to :user
 
   validates :user_id, uniqueness: true
+  validates :madhab, inclusion: { in: AVAILABLE_MADHABS }
   validates :nisab_metal, inclusion: { in: Zakat::NISAB_GRAMS.keys }
   validates :calendar, inclusion: { in: Zakat::CALENDARS.keys }
   validates :manual_gold_price, :manual_silver_price, numericality: { greater_than: 0 }, allow_nil: true
@@ -19,6 +25,11 @@ class Zakat::Profile < ApplicationRecord
 
   def rate
     Zakat::CALENDARS.fetch(calendar)[:rate]
+  end
+
+  # Until the first-time setup is finished, the Zakat pages send the user there.
+  def set_up?
+    persisted? && setup_completed_at.present?
   end
 
   private

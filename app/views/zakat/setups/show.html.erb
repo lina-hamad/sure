@@ -1,0 +1,9 @@
+<%= content_for :page_title, t("zakat_setup.title") %>
+
+<div class="pb-10">
+  <% if @step == "welcome" %>
+    <%= render "zakat/setups/welcome" %>
+  <% else %>
+    <%= render "zakat/setups/fiqh", profile: @profile %>
+  <% end %>
+</div>

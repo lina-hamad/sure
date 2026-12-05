@@ -1,5 +1,6 @@
 class InvestmentsController < ApplicationController
   include AccountableResource
+  include ZakatAccountFields
 
   permitted_accountable_attributes :id, :subtype
 

@@ -78,4 +78,12 @@ class LanguagesHelperTest < ActionView::TestCase
   test "timezone options ignore an unknown saved zone" do
     assert_equal timezone_options, timezone_options("Not/AZone")
   end
+
+  test "text_direction is right to left only for right-to-left scripts, and Arabic is not offered" do
+    assert_equal "rtl", text_direction("ar")
+    assert_equal "rtl", text_direction("ar-JO")
+    assert_equal "ltr", text_direction("en")
+    assert_equal "ltr", text_direction("fr")
+    assert_not_includes LanguagesHelper::SUPPORTED_LOCALES, "ar"
+  end
 end

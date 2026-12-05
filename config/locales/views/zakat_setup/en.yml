@@ -1,0 +1,128 @@
+---
+en:
+  zakat:
+    setups:
+      update:
+        success: Your Zakat profile is ready.
+  zakat_setup:
+    title: Set up Zakat
+    steps:
+      label: Zakat setup steps
+      welcome: Welcome
+      fiqh: Fiqh
+      assets: Assets
+      zakat: Your Zakat
+    welcome:
+      badge: First-time setup
+      greeting: Assalamu Alaikum,
+      subtitle: Let's set up your Zakat profile. It takes about two minutes, and every year after that is just a review.
+      cards:
+        records:
+          title: From your own records
+          text: Your accounts and their daily balances are already here. Nothing to type again each year.
+        school:
+          title: Your school of fiqh
+          text: The rulings of the school you follow are applied to every calculation.
+        explained:
+          title: Every step explained
+          text: Each account shows whether it counts and why, with the ruling behind it.
+      start: Get started
+      footnote: Takes about two minutes · You can change everything later
+    fiqh:
+      title: Your fiqh preferences
+      subtitle: Applied automatically every time your Zakat is calculated.
+      defaults_note: Every choice has a sensible default and can be changed later in the Zakat settings.
+      coming_soon: Coming soon
+      back: Back
+      continue: Continue
+      tabs:
+        school: School
+        nisab: Nisab
+        hawl: Hawl
+        optional: Optional
+      school:
+        tradition: Which tradition do you follow?
+        sunni: Sunni
+        sunni_hint: Four madhabs
+        shia: Shia
+        shia_hint: Ja'fari (Twelver)
+        madhab: Madhab
+        madhab_note: Only the Shafi'i rulings have been reviewed by our scholar so far. The other schools are on the way.
+      nisab:
+        title: Nisab standard
+        gold: Gold, 85 g
+        gold_hint: The default. Suits countries with a higher cost of living.
+        silver: Silver, 595 g
+        silver_hint: A lower threshold, so more wealth reaches it. Better for the poor.
+        note: Our scholar's advice is to choose by the standard of living where you are.
+      hawl:
+        calendar: Calendar
+        hijri: Hijri
+        hijri_hint: Lunar year, 354 days, 2.5%
+        gregorian: Gregorian
+        gregorian_hint: Solar year, 365 days, 2.577%
+        calendar_note: Most scholars recommend the Hijri year for Zakat. Not sure? Keep the default.
+        start_help: This is the day your Zakat year starts. One lunar year later your Zakat is due. If you are not sure, keep today; you can change it later.
+        start_date: Zakat year start date
+      optional:
+        deduct_debts: Deduct all my debts
+        deduct_debts_hint: Off by default. Scholars differ; turning it on takes every debt off your wealth in full.
+        include_worn_jewelry: Count jewelry I wear
+        include_worn_jewelry_hint: Off by default. Worn jewelry is not zakatable in the Shafi'i school.
+    madhabs:
+      shafii:
+        name: Shafi'i
+        hint: Available
+      hanafi:
+        name: Hanafi
+        hint: Under review
+      maliki:
+        name: Maliki
+        hint: Under review
+      hanbali:
+        name: Hanbali
+        hint: Under review
+  zakat_assets:
+    title: My Assets
+    subtitle: Your accounts, grouped the way Zakat counts them. Add or edit accounts as usual; this page follows.
+    see_zakat: See my Zakat
+    total_assets: Total assets
+    accounts_count:
+      one: 1 account
+      other: "%{count} accounts"
+    liabilities: Debts
+    deducted: Deducted in full, as you chose
+    not_deducted: Not deducted, as you chose
+    search: Search accounts and amounts…
+    no_match: No account matches your search.
+    tabs:
+      assets:
+        one: Assets (1)
+        other: Assets (%{count})
+      liabilities:
+        one: Debts (1)
+        other: Debts (%{count})
+    cash:
+      title: Cash & Savings
+      hint: Checking and savings accounts, and cash at home
+      counts: "%{amount} counts for Zakat"
+      ruling: Cash at home and in current or savings accounts counts in full at its balance on your Zakat day, in any currency, including money saved for a need. An overdrawn account counts as zero.
+      empty: No cash or savings accounts yet.
+      add: Add a cash or savings account
+    gold:
+      title: Gold & Silver
+      hint: Bars, coins and jewelry, entered by weight and karat
+      ruling: Gold and silver kept as savings count at the value of their pure metal on your Zakat day. Jewelry you wear is not counted unless you chose to count it. Gold and silver are added to your other wealth to reach the nisab.
+      empty: No gold or silver yet. Add each piece with its weight and karat.
+      add: Add gold or silver
+      weight: "%{weight} g · %{type} · %{pure} g pure"
+      worn: worn jewelry
+    other:
+      title: Other assets
+      hint: Investments, gold, property and more. Each gets its own section next.
+    debts:
+      deducted: Your debts are deducted in full from your zakatable wealth.
+      not_deducted: Your debts are not deducted. You can change this in the Zakat settings.
+      empty: No debts recorded.
+    status:
+      overdrawn: Overdrawn, counts as zero

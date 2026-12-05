@@ -1,6 +1,20 @@
 ---
 en:
   zakat:
+    timeline:
+      title: The hawl line
+      hint: Your zakatable wealth across the year, against the nisab
+      loading: Loading the hawl line…
+      wealth: Net zakatable wealth
+      nisab: Nisab
+      aria: "Net zakatable wealth from %{start} to %{end}, every two weeks, against the nisab"
+      start_above: "The year began on %{date} above the nisab."
+      start_below: "The year began on %{date} below the nisab, so nothing is due for it."
+      end_above: "It ends on %{date} above the nisab."
+      end_below: "It ends on %{date} below the nisab, so nothing is due for it."
+      dips: "Your wealth dipped under the nisab %{number} times during the year. Only the first and last day count, so these dips do not break the year."
+      no_dips: Your wealth stayed above the nisab all year.
+      unavailable: The hawl line needs a metal price and at least two balance records in the year.
     show:
       title: Zakat
       subtitle: Your expected Zakat, calculated from the accounts you own.
@@ -140,15 +154,20 @@ en:
       debt_deferred: A debt with nothing payable now
       not_supported: Not covered by this calculator
     statuses:
+      excluded_by_user: Left out
+      already_paid: Already paid
       zakatable: Counted
       exempt: Not counted
       debt_deducted: Deducted
       debt_ignored: Not deducted
       needs_info: Needs information
+      fiqh_review: Needs scholar review
       missing_rate: No exchange rate
       no_history: No record
       not_supported: Not supported
     reasons:
+      excluded_by_user: You chose to leave this asset out of Zakat.
+      already_paid: You marked its Zakat as already paid for this year, so it is not counted twice.
       cash: Money you hold is zakatable.
       crypto: Counted at market value, like money.
       gold_silver: Gold and silver kept as wealth are zakatable.

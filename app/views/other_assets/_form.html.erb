@@ -1,3 +1,5 @@
 <%# locals: (account:, url:) %>
 
-<%= render "accounts/form", account: account, url: url %>
+<%= render "accounts/form", account: account, url: url do |form| %>
+  <%= render "zakat/asset_fields", account: account %>
+<% end %>

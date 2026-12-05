@@ -1,0 +1,14 @@
+<%# locals: (form:, field:, value:, title:, subtitle:, icon_name:, disabled: false, badge: nil) %>
+<label class="relative flex items-center gap-3 rounded-xl border p-4 transition-colors
+              <%= disabled ? "border-secondary opacity-60 cursor-not-allowed" : "border-secondary cursor-pointer hover:bg-surface-hover has-[:checked]:border-success has-[:checked]:bg-success/5" %>">
+  <%= form.radio_button field, value, disabled: disabled, class: "peer sr-only" %>
+  <span class="shrink-0 w-10 h-10 rounded-lg bg-surface-inset text-success flex items-center justify-center"><%= icon(icon_name, color: "current") %></span>
+  <span class="grow min-w-0">
+    <span class="block text-sm font-medium text-primary"><%= title %></span>
+    <span class="block text-xs text-secondary"><%= subtitle %></span>
+  </span>
+  <% if badge %>
+    <span class="shrink-0 rounded-full bg-surface-inset px-2 py-0.5 text-xs text-secondary"><%= badge %></span>
+  <% end %>
+  <span class="shrink-0 hidden peer-checked:block text-success"><%= icon("circle-check", color: "current") %></span>
+</label>

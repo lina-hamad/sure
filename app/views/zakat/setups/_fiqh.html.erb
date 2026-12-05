@@ -1,0 +1,119 @@
+<%# locals: (profile:) %>
+<%= render "zakat/setups/steps", current: "fiqh" %>
+
+<div class="max-w-2xl mx-auto bg-container rounded-2xl shadow-border-xs overflow-hidden" id="zakat-setup-fiqh">
+  <div class="px-6 py-5 border-b border-secondary bg-surface">
+    <h1 class="text-xl font-semibold text-primary"><%= t("zakat_setup.fiqh.title") %></h1>
+    <p class="text-sm text-secondary"><%= t("zakat_setup.fiqh.subtitle") %></p>
+  </div>
+
+  <%= styled_form_with model: profile, scope: :zakat_profile, url: zakat_setup_path, method: :patch do |f| %>
+    <div class="px-6 py-5 space-y-5">
+      <% if profile.errors.any? %>
+        <%= render DS::Alert.new(variant: :error, message: profile.errors.full_messages.to_sentence) %>
+      <% end %>
+      <p class="text-xs text-secondary"><%= t("zakat_setup.fiqh.defaults_note") %></p>
+
+      <%= render DS::Tabs.new(active_tab: "school") do |tabs| %>
+        <% tabs.with_nav do |nav| %>
+          <% nav.with_btn(id: "school", label: t("zakat_setup.fiqh.tabs.school")) %>
+          <% nav.with_btn(id: "nisab", label: t("zakat_setup.fiqh.tabs.nisab")) %>
+          <% nav.with_btn(id: "hawl", label: t("zakat_setup.fiqh.tabs.hawl")) %>
+          <% nav.with_btn(id: "optional", label: t("zakat_setup.fiqh.tabs.optional")) %>
+        <% end %>
+
+        <% tabs.with_panel(tab_id: "school") do %>
+          <div class="space-y-5 pt-4">
+            <fieldset class="space-y-2">
+              <legend class="text-sm font-medium text-primary mb-2"><%= t("zakat_setup.fiqh.school.tradition") %></legend>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="flex items-center gap-3 rounded-xl border border-success bg-success/5 p-4">
+                  <span class="w-10 h-10 rounded-lg bg-surface-inset text-success flex items-center justify-center"><%= icon("book-open", color: "current") %></span>
+                  <span class="grow">
+                    <span class="block text-sm font-medium text-primary"><%= t("zakat_setup.fiqh.school.sunni") %></span>
+                    <span class="block text-xs text-secondary"><%= t("zakat_setup.fiqh.school.sunni_hint") %></span>
+                  </span>
+                  <span class="text-success"><%= icon("circle-check", color: "current") %></span>
+                </div>
+                <div class="flex items-center gap-3 rounded-xl border border-secondary p-4 opacity-60" aria-disabled="true">
+                  <span class="w-10 h-10 rounded-lg bg-surface-inset text-secondary flex items-center justify-center"><%= icon("book-open", color: "current") %></span>
+                  <span class="grow">
+                    <span class="block text-sm font-medium text-primary"><%= t("zakat_setup.fiqh.school.shia") %></span>
+                    <span class="block text-xs text-secondary"><%= t("zakat_setup.fiqh.school.shia_hint") %></span>
+                  </span>
+                  <span class="rounded-full bg-surface-inset px-2 py-0.5 text-xs text-secondary"><%= t("zakat_setup.fiqh.coming_soon") %></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="space-y-2">
+              <legend class="text-sm font-medium text-primary mb-2"><%= t("zakat_setup.fiqh.school.madhab") %></legend>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <% Zakat::Profile::MADHABS.each do |madhab| %>
+                  <% available = Zakat::Profile::AVAILABLE_MADHABS.include?(madhab) %>
+                  <%= render "zakat/setups/choice_card", form: f, field: :madhab, value: madhab,
+                        title: t("zakat_setup.madhabs.#{madhab}.name"), subtitle: t("zakat_setup.madhabs.#{madhab}.hint"),
+                        icon_name: "landmark", disabled: !available, badge: (t("zakat_setup.fiqh.coming_soon") unless available) %>
+                <% end %>
+              </div>
+              <p class="text-xs text-secondary"><%= t("zakat_setup.fiqh.school.madhab_note") %></p>
+            </fieldset>
+          </div>
+        <% end %>
+
+        <% tabs.with_panel(tab_id: "nisab") do %>
+          <div class="space-y-3 pt-4">
+            <p class="text-sm font-medium text-primary"><%= t("zakat_setup.fiqh.nisab.title") %></p>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <%= render "zakat/setups/choice_card", form: f, field: :nisab_metal, value: "gold",
+                    title: t("zakat_setup.fiqh.nisab.gold"), subtitle: t("zakat_setup.fiqh.nisab.gold_hint"), icon_name: "coins" %>
+              <%= render "zakat/setups/choice_card", form: f, field: :nisab_metal, value: "silver",
+                    title: t("zakat_setup.fiqh.nisab.silver"), subtitle: t("zakat_setup.fiqh.nisab.silver_hint"), icon_name: "coins" %>
+            </div>
+            <p class="text-xs text-secondary"><%= t("zakat_setup.fiqh.nisab.note") %></p>
+          </div>
+        <% end %>
+
+        <% tabs.with_panel(tab_id: "hawl") do %>
+          <div class="space-y-4 pt-4">
+            <p class="text-sm font-medium text-primary"><%= t("zakat_setup.fiqh.hawl.calendar") %></p>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <%= render "zakat/setups/choice_card", form: f, field: :calendar, value: "hijri",
+                    title: t("zakat_setup.fiqh.hawl.hijri"), subtitle: t("zakat_setup.fiqh.hawl.hijri_hint"), icon_name: "moon" %>
+              <%= render "zakat/setups/choice_card", form: f, field: :calendar, value: "gregorian",
+                    title: t("zakat_setup.fiqh.hawl.gregorian"), subtitle: t("zakat_setup.fiqh.hawl.gregorian_hint"), icon_name: "sun" %>
+            </div>
+            <p class="text-xs text-secondary"><%= t("zakat_setup.fiqh.hawl.calendar_note") %></p>
+
+            <div class="flex gap-3 rounded-xl bg-surface-inset p-4 text-sm text-primary">
+              <span class="text-success"><%= icon("calendar-days", color: "current") %></span>
+              <p><%= t("zakat_setup.fiqh.hawl.start_help") %></p>
+            </div>
+            <%= f.date_field :nisab_reached_on, label: t("zakat_setup.fiqh.hawl.start_date"), max: Date.current %>
+          </div>
+        <% end %>
+
+        <% tabs.with_panel(tab_id: "optional") do %>
+          <div class="space-y-4 pt-4">
+            <% %i[deduct_debts include_worn_jewelry].each do |choice| %>
+              <div class="flex items-center justify-between gap-4 rounded-xl border border-secondary p-4">
+                <div>
+                  <p class="text-sm font-medium text-primary"><%= t("zakat_setup.fiqh.optional.#{choice}") %></p>
+                  <p class="text-xs text-secondary"><%= t("zakat_setup.fiqh.optional.#{choice}_hint") %></p>
+                </div>
+                <%= f.toggle choice %>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="flex items-center justify-between px-6 py-4 border-t border-secondary bg-surface">
+      <%= link_to zakat_setup_path(step: "welcome"), class: "inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-secondary" do %>
+        <%= icon("arrow-left", size: "sm", color: "current") %><%= t("zakat_setup.fiqh.back") %>
+      <% end %>
+      <%= render DS::Button.new(text: t("zakat_setup.fiqh.continue"), icon: "arrow-right", icon_position: :right, type: :submit) %>
+    </div>
+  <% end %>
+</div>

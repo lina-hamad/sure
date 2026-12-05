@@ -12,4 +12,6 @@
                           {} %>
     <p class="text-xs text-secondary mt-1"><%= t("cryptos.form.tax_treatment_hint") %></p>
   <% end %>
+
+  <%= render "zakat/asset_fields", account: account %>
 <% end %>

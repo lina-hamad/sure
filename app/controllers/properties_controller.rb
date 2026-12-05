@@ -1,5 +1,6 @@
 class PropertiesController < ApplicationController
   include AccountableResource, StreamExtensions
+  include ZakatAccountFields
 
   before_action :set_property, only: [ :balances, :address, :update_balances, :update_address, :refresh_valuation, :link_valuation ]
   before_action :require_property_write_permission!, only: [ :update_balances, :update_address, :refresh_valuation, :link_valuation ]
@@ -33,6 +34,7 @@ class PropertiesController < ApplicationController
   def update
     if @account.update(property_params)
       @account.accountable.lock_saved_attributes!
+      save_zakat_details
       @success_message = "Property details updated successfully."
 
       if @account.active?

@@ -4,7 +4,10 @@ module ZakatHelper
     debt_deducted: :info,
     exempt: :neutral,
     debt_ignored: :neutral,
+    excluded_by_user: :neutral,
+    already_paid: :neutral,
     needs_info: :warning,
+    fiqh_review: :warning,
     missing_rate: :warning,
     no_history: :warning,
     not_supported: :error
@@ -23,6 +26,14 @@ module ZakatHelper
     jewelry joint exempt scope
   ].freeze
 
+  # Today's price of a gram of pure gold and silver in the currency, for the asset
+  # form to turn a weight into a value. A metal with no price is left out.
+  def zakat_gram_prices(currency)
+    Zakat::NISAB_GRAMS.keys.index_with do |metal|
+      Zakat::MetalPrice.quote(date: Date.current, currency: currency, profile: Zakat::Profile.new(nisab_metal: metal))&.per_gram&.amount&.to_f
+    end.compact.symbolize_keys
+  end
+
   # Isolated left-to-right, so a numeric date keeps its order inside Arabic text.
   def zakat_date(date)
     "⁦#{format_date(date)}⁩"
@@ -34,10 +45,15 @@ module ZakatHelper
 
   # Why the line was counted, left out or deducted.
   def zakat_line_reason(line)
+    # A property with facts is decided by its own classifier, with its own reason.
+    if (result = line.classification&.property_result)
+      return t("zakat_property.reasons.#{result.case_key}")
+    end
+
     case line.status
     when :needs_info
       t("zakat.reasons.needs_category")
-    when :missing_rate, :no_history, :debt_ignored, :debt_deducted
+    when :missing_rate, :no_history, :debt_ignored, :debt_deducted, :excluded_by_user, :already_paid
       t("zakat.reasons.#{line.status}")
     else
       t("zakat.reasons.#{zakat_reason_key(line)}")

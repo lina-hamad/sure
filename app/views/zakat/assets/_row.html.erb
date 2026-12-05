@@ -1,0 +1,31 @@
+<%# locals: (row:) %>
+<% account = row.account %>
+<% subtype = account.long_subtype_label if account.subtype.present? %>
+<li class="flex items-center gap-3 px-5 py-3" data-zakat-search-target="row"
+    data-search="<%= [account.name, subtype, t("zakat.account_types.#{account.accountable_type}"), row.value&.amount].compact.join(" ").downcase %>">
+  <%= link_to account_path(account), class: "grow min-w-0 group" do %>
+    <p class="text-sm font-medium text-primary truncate group-hover:underline"><%= account.name %></p>
+    <p class="text-xs text-secondary">
+      <%= t("zakat.account_types.#{account.accountable_type}") %><% if subtype %> · <%= subtype %><% end %>
+      <% unless account.currency == Current.family.currency %> · <%= account.currency %><% end %>
+    </p>
+    <% if (classification = row.line.classification)&.metal_type %>
+      <p class="text-xs text-secondary">
+        <%= t("zakat_assets.gold.weight", weight: number_with_precision(classification.weight_grams, precision: 2, strip_insignificant_zeros: true),
+              type: t("zakat_asset.metal_types.#{classification.metal_type}"),
+              pure: number_with_precision(classification.pure_grams, precision: 2, strip_insignificant_zeros: true)) %>
+        <% if classification.personal_jewelry %> · <%= t("zakat_assets.gold.worn") %><% end %>
+      </p>
+    <% end %>
+  <% end %>
+  <div class="shrink-0 text-end">
+    <p class="text-sm font-medium tabular-nums privacy-sensitive <%= row.overdrawn? ? "text-destructive" : "text-primary" %>"><%= format_money(row.line.balance) %></p>
+    <p class="text-xs <%= row.status == :zakatable ? "text-success" : "text-secondary" %>">
+      <% if row.overdrawn? %>
+        <%= t("zakat_assets.status.overdrawn") %>
+      <% else %>
+        <%= t("zakat.statuses.#{row.status}") %>
+      <% end %>
+    </p>
+  </div>
+</li>

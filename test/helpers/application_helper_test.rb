@@ -16,6 +16,25 @@ class ApplicationHelperTest < ActionView::TestCase
     singleton_class.send(:remove_method, :lucide_icon) if singleton_class.method_defined?(:lucide_icon)
   end
 
+  test "#icon mirrors arrows in right-to-left languages, and only arrows" do
+    capture = []
+
+    singleton_class.send(:define_method, :lucide_icon) do |key, **opts|
+      capture << [ key, opts[:class] ]
+      "<svg></svg>".html_safe
+    end
+
+    icon("chevron-left")
+    icon("arrow-right")
+    icon("key")
+
+    assert_includes capture[0].last, "rtl:-scale-x-100"
+    assert_includes capture[1].last, "rtl:-scale-x-100"
+    assert_not_includes capture[2].last.to_s, "rtl:-scale-x-100"
+  ensure
+    singleton_class.send(:remove_method, :lucide_icon) if singleton_class.method_defined?(:lucide_icon)
+  end
+
   test "#icon falls back when lucide icon is unknown" do
     calls = []
 

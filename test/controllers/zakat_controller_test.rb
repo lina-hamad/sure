@@ -5,6 +5,8 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
 
   setup do
     sign_in @user = users(:family_admin)
+    # The Zakat pages ask for the first-time setup until it is done.
+    @user.create_zakat_profile!(setup_completed_at: Time.current)
     ensure_tailwind_build
     Zakat::MetalPrice.stubs(:quote).returns(Zakat::MetalPrice::Quote.new(metal: "gold", per_gram: Money.new(100, "USD"), date: Date.current, source: :market))
   end
@@ -17,6 +19,23 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{ActionView::RecordIdentifier.dom_id(accounts(:depository), :zakat)}"
   end
 
+  test "loads the hawl line on its own, after the headline figure" do
+    get zakat_path
+    assert_select "turbo-frame#zakat_timeline[loading=lazy][src=?]", zakat_timeline_path
+
+    get zakat_timeline_path
+    assert_response :success
+    assert_select "turbo-frame#zakat_timeline [data-controller=multi-series-chart][role=img]"
+  end
+
+  test "shows the hawl line in Arabic with every text translated" do
+    get zakat_timeline_path(locale: :ar)
+
+    assert_response :success
+    assert_select ".translation_missing", count: 0
+    assert_select "turbo-frame#zakat_timeline", text: /النصاب/
+  end
+
   test "asks for the date and unfinished accounts before the details" do
     get zakat_path
 
@@ -26,7 +45,7 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "moves the date into the settings once it is entered" do
-    @user.create_zakat_profile!(last_paid_on: 1.month.ago.to_date)
+    @user.zakat_profile.update!(last_paid_on: 1.month.ago.to_date)
 
     get zakat_path
 
@@ -35,7 +54,7 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "lists unpaid earlier years with their total, in both languages" do
-    @user.create_zakat_profile!(last_paid_on: Date.current - 354 * 4)
+    @user.zakat_profile.update!(last_paid_on: Date.current - 354 * 4)
 
     get zakat_path
 
@@ -50,7 +69,7 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "has no unpaid years section when only the latest year is due" do
-    @user.create_zakat_profile!(last_paid_on: Date.current - 354)
+    @user.zakat_profile.update!(last_paid_on: Date.current - 354)
 
     get zakat_path
 
@@ -82,7 +101,7 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to zakat_path
     assert flash[:alert].present?
-    assert_nil @user.reload.zakat_profile
+    assert_equal "gold", @user.reload.zakat_profile.nisab_metal
   end
 
   test "shows the page in Arabic, right to left, with every text translated" do
@@ -135,6 +154,14 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     assert_not Zakat::Classification.exists?(user: @user, account: account)
   end
 
+  test "takes no amount per debt, as debts are deducted in full or not at all" do
+    loan = accounts(:loan)
+
+    patch zakat_account_classification_path(loan), params: { zakat_classification: { category: "debt_due", due_amount: "5" } }
+
+    assert_nil Zakat::Classification.find_by(user: @user, account: loan)&.due_amount
+  end
+
   test "does not let a user classify an account they do not own" do
     sign_in users(:family_member)
 
@@ -143,6 +170,46 @@ class ZakatControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :not_found
+  end
+
+  test "the Calculate button disables itself while it runs" do
+    get zakat_path
+
+    assert_select "form[action=?][method=post] button#zakat-calculate[data-turbo-submits-with]", zakat_calculate_path
+  end
+
+  test "pressing Calculate many times refreshes the price once and saves nothing" do
+    Rails.stubs(:cache).returns(ActiveSupport::Cache::MemoryStore.new)
+    Zakat::MetalPrice.expects(:refresh).once
+
+    assert_no_difference -> { Zakat::Classification.count + Zakat::Profile.count } do
+      5.times do
+        post zakat_calculate_path
+        assert_redirected_to zakat_path
+      end
+    end
+    assert_equal I18n.t("zakat.calculate.done"), flash[:notice]
+  end
+
+  test "Calculate refreshes the price again after the cooldown" do
+    Rails.stubs(:cache).returns(ActiveSupport::Cache::MemoryStore.new)
+    Zakat::MetalPrice.expects(:refresh).twice
+
+    post zakat_calculate_path
+    travel ZakatController::CALCULATE_COOLDOWN + 1.second do
+      post zakat_calculate_path
+    end
+  end
+
+  test "Calculate stops after too many presses in a minute" do
+    # The test cache keeps nothing, so report an 11th press in this minute.
+    ZakatController.cache_store.stubs(:increment).returns(11)
+    Zakat::MetalPrice.expects(:refresh).never
+
+    post zakat_calculate_path
+
+    assert_redirected_to zakat_path
+    assert_equal I18n.t("zakat.calculate.too_many"), flash[:alert]
   end
 
   private

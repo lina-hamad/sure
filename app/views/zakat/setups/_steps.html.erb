@@ -1,0 +1,25 @@
+<%# locals: (current:) %>
+<% steps = %w[welcome fiqh assets zakat] %>
+<% current_index = steps.index(current) %>
+<ol class="flex items-start justify-center gap-2 sm:gap-4 mb-6" aria-label="<%= t("zakat_setup.steps.label") %>">
+  <% steps.each_with_index do |step, index| %>
+    <% done = index < current_index %>
+    <% active = index == current_index %>
+    <li class="flex items-center gap-2 sm:gap-4" <%= "aria-current=step" if active %>>
+      <div class="flex flex-col items-center gap-1 w-16">
+        <span class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium border
+                     <%= done ? "bg-success text-inverse border-success" : active ? "border-success text-success bg-container" : "border-secondary text-secondary bg-container" %>">
+          <% if done %>
+            <%= icon("check", size: "sm", color: "current") %>
+          <% else %>
+            <%= index + 1 %>
+          <% end %>
+        </span>
+        <span class="text-xs text-center <%= active || done ? "text-primary font-medium" : "text-secondary" %>"><%= t("zakat_setup.steps.#{step}") %></span>
+      </div>
+      <% unless index == steps.size - 1 %>
+        <span class="hidden sm:block h-px w-10 -mt-5 <%= done ? "bg-success" : "bg-gray-200" %>"></span>
+      <% end %>
+    </li>
+  <% end %>
+</ol>

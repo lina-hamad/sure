@@ -44,6 +44,10 @@ Every year completed since the date entered counts as unpaid. When there is more
 - At most 10 earlier years are calculated; the page says how many older ones were left out.
 - Scholars differ on whether the unpaid Zakat of an earlier year comes off the wealth of later years. The calculator ties this to **Deduct all my debts in full**: off (default) it is not deducted, on it is. The page also shows the total under the other view.
 
+### The hawl line
+
+A chart of net zakatable wealth across the year being assessed, every 14 days, against the nisab. It says whether the year began and ended above the nisab (the rule) and how many times the wealth dipped below it in between (for information; dips do not break the year). It loads after the rest of the page.
+
 ### Monthly view
 
 For each of the last 12 month ends that has a balance record, the page shows net zakatable wealth and 2.5% of it, compared with the same nisab as the headline figure. It is an estimate for planning. Zakat on money is not a monthly obligation.
@@ -161,6 +165,8 @@ No Zakat result is stored. Each page load reads the current balances, so adding,
 
 ## For developers
 
+Architecture, design decisions and security: [zakat-architecture.md](zakat-architecture.md).
+
 | Part | Location |
 |---|---|
 | Rule constants | `app/models/zakat.rb` |
@@ -169,6 +175,7 @@ No Zakat result is stored. Each page load reads the current balances, so adding,
 | Zakat year | `app/models/zakat/hawl.rb` |
 | Gold and silver price | `app/models/zakat/metal_price.rb`, `app/models/zakat/currency_api.rb` |
 | Page data, including months | `app/models/zakat/report.rb` |
+| The hawl line (chart) | `app/models/zakat/timeline.rb`, `app/views/zakat/_timeline.html.erb` |
 | Tables | `zakat_profiles`, `zakat_classifications` |
 | Tests | `test/models/zakat/`, `test/controllers/zakat_controller_test.rb` |
 

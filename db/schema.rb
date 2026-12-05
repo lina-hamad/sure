@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_020000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -3179,9 +3179,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_020000) do
     t.decimal "due_amount", precision: 19, scale: 4
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "metal_type"
+    t.decimal "weight_grams", precision: 12, scale: 3
+    t.boolean "personal_jewelry", default: false, null: false
+    t.decimal "zakatable_percentage", precision: 5, scale: 2
+    t.boolean "include_in_zakat", default: true, null: false
+    t.boolean "already_paid", default: false, null: false
+    t.string "asset_type"
+    t.decimal "ownership_percentage", precision: 5, scale: 2
+    t.string "acquisition_method"
+    t.date "acquired_on"
+    t.string "original_purpose"
+    t.decimal "purchase_price", precision: 19, scale: 4
+    t.string "current_use"
+    t.decimal "monthly_rental_income", precision: 19, scale: 4
+    t.decimal "annual_expenses", precision: 19, scale: 4
+    t.boolean "mixed_use", default: false, null: false
+    t.boolean "purpose_changed", default: false, null: false
+    t.string "previous_purpose"
+    t.string "new_purpose"
+    t.date "purpose_changed_on"
     t.index ["account_id"], name: "index_zakat_classifications_on_account_id"
     t.index ["user_id", "account_id"], name: "index_zakat_classifications_on_user_id_and_account_id", unique: true
     t.check_constraint "due_amount IS NULL OR due_amount >= 0::numeric", name: "chk_zakat_classifications_due_amount"
+    t.check_constraint "ownership_percentage IS NULL OR ownership_percentage > 0::numeric AND ownership_percentage <= 100::numeric", name: "chk_zakat_classifications_ownership"
+    t.check_constraint "weight_grams IS NULL OR weight_grams > 0::numeric", name: "chk_zakat_classifications_weight"
+    t.check_constraint "zakatable_percentage IS NULL OR zakatable_percentage >= 0::numeric AND zakatable_percentage <= 100::numeric", name: "chk_zakat_classifications_zakatable_percentage"
   end
 
   create_table "zakat_profiles", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -3198,8 +3221,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_020000) do
     t.boolean "deduct_debts", default: false, null: false
     t.boolean "include_worn_jewelry", default: false, null: false
     t.string "calendar", default: "hijri", null: false
+    t.string "madhab", default: "shafii", null: false
+    t.datetime "setup_completed_at"
     t.index ["user_id"], name: "index_zakat_profiles_on_user_id", unique: true
     t.check_constraint "calendar::text = ANY (ARRAY['hijri'::character varying, 'gregorian'::character varying]::text[])", name: "chk_zakat_profiles_calendar"
+    t.check_constraint "madhab::text = ANY (ARRAY['shafii'::character varying, 'hanafi'::character varying, 'maliki'::character varying, 'hanbali'::character varying]::text[])", name: "chk_zakat_profiles_madhab"
     t.check_constraint "nisab_metal::text = ANY (ARRAY['gold'::character varying, 'silver'::character varying]::text[])", name: "chk_zakat_profiles_nisab_metal"
   end
 

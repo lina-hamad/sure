@@ -11,4 +11,6 @@
   <% if sharesight_account %>
     <%= render "sharesight_accounts/settings_fields", form: form, sharesight_account: sharesight_account, account: account %>
   <% end %>
+
+  <%= render "zakat/asset_fields", account: account %>
 <% end %>

@@ -1,0 +1,26 @@
+<%# locals: (result:, classification:) %>
+<%# The classification and its reason, as the engine decided it. An unresolved
+    case says so plainly and is never shown as a ruling. %>
+<div class="rounded-xl border p-4 space-y-2 <%= result.unresolved? ? "border-warning bg-warning/10" : "border-secondary bg-surface" %>" id="zakat-property-result">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p class="text-sm font-semibold text-primary"><%= t("zakat_property.result.title") %></p>
+    <span class="rounded-full px-2 py-0.5 text-xs font-medium <%= result.value_included? ? "bg-success/10 text-success" : result.unresolved? ? "bg-warning/10 text-warning" : "bg-surface-inset text-secondary" %>">
+      <%= t("zakat_property.statuses.#{result.status}") %>
+    </span>
+  </div>
+  <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+    <dt class="text-secondary"><%= t("zakat_property.result.property_value") %></dt>
+    <dd class="text-primary"><%= result.unresolved? ? t("zakat_property.result.not_decided") : (result.value_included? ? t("zakat_property.result.included") : t("zakat_property.result.excluded")) %></dd>
+    <dt class="text-secondary"><%= t("zakat_property.result.rental_income") %></dt>
+    <dd class="text-primary"><%= result.rent_as_cash? ? t("zakat_property.result.rent_as_cash") : t("zakat_property.result.not_applicable") %></dd>
+    <dt class="text-secondary"><%= t("zakat_property.result.ownership") %></dt>
+    <dd class="text-primary"><%= number_to_percentage(classification.ownership_percentage || 100, precision: 2, strip_insignificant_zeros: true) %></dd>
+  </dl>
+  <p class="text-sm text-primary"><%= t("zakat_property.reasons.#{result.case_key}") %></p>
+  <% if result.missing.any? %>
+    <p class="text-xs text-warning"><%= t("zakat_property.result.missing", fields: result.missing.map { |field| t("zakat_property.fields.#{field}") }.to_sentence) %></p>
+  <% end %>
+  <% if result.status == :requires_fiqh_review %>
+    <p class="text-xs text-warning"><%= t("zakat_property.result.review_warning") %></p>
+  <% end %>
+</div>
