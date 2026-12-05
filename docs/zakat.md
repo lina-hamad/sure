@@ -148,6 +148,10 @@ No Zakat result is stored. Each page load reads the current balances, so adding,
 - More than 10 earlier years.
 - Languages other than English and Arabic.
 
+## Known limit: long-term accounts without recorded purchases
+
+Only the uninvested cash of a long-term account counts. Sure knows which part is invested from the recorded trades. When an investment account is entered as a value only, with no share purchases, Sure treats the whole value as cash, so **all of it is counted** although it was marked long term. Record the purchases to separate the shares.
+
 ## Open questions
 
 - What a long-term holder owes if the company does not pay Zakat.

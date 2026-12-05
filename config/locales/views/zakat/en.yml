@@ -109,7 +109,7 @@ en:
       missed_years: Every completed year you did not pay for is still due and is calculated on its own, with the nisab checked at its start and end. The unpaid Zakat of earlier years is taken off before a later year is calculated. Scholars differ.
       debts: Debts are not deducted unless you choose to. If you do, all of them are deducted in full.
       shares: Shares held for trading count at market value.
-      long_term_shares: Shares and fund units held long term are not counted; their Zakat is on the company or fund. Cash waiting uninvested in the account still counts.
+      long_term_shares: Shares and fund units held long term are not counted; their Zakat is on the company or fund. Cash waiting uninvested in the account still counts. If no share purchases are recorded, Sure treats the whole value as cash, so all of it counts.
       receivables: Money others owe you is not counted until it reaches you.
       deposits: Term deposits and money held as a guarantee are not counted. Interest must be disposed of in full.
       retirement: Retirement savings are not counted until you receive them.
