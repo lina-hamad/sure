@@ -1,0 +1,40 @@
+<% current = Zakat::Category.for(@account) %>
+<%= render DS::Dialog.new do |dialog| %>
+  <% dialog.with_header(title: t(".title", account: @account.name)) %>
+  <% dialog.with_body do %>
+    <div class="space-y-4">
+      <p class="text-sm text-secondary">
+        <%= t(".default", category: t("zakat.categories.#{Zakat::Category.default_key_for(@account)}.name")) %>
+      </p>
+
+      <%= styled_form_with model: @setting, url: zakat_account_path(@account), method: :patch, class: "space-y-4", data: { turbo_frame: "_top" } do |f| %>
+        <% if @setting.errors.any? %>
+          <p class="text-sm text-destructive"><%= @setting.errors.full_messages.to_sentence %></p>
+        <% end %>
+
+        <%= f.select :category,
+              Zakat::Category::ASSET_KEYS.map { |k| [ t("zakat.categories.#{k}.name"), k ] },
+              { label: t(".category"), include_blank: t(".use_default") } unless @account.classification == "liability" %>
+
+        <div class="space-y-1">
+          <%= f.select :company_pays_zakat,
+                %w[unknown yes no].map { |k| [ t(".company_pays.#{k}"), k ] },
+                { label: t(".company_pays_label") } %>
+          <p class="text-xs text-secondary"><%= t(".company_pays_hint") %></p>
+        </div>
+
+        <div class="space-y-1">
+          <%= f.number_field :zakatable_percent, label: t(".zakatable_percent"), step: "0.01", min: 0, max: 100 %>
+          <p class="text-xs text-secondary"><%= t(".zakatable_percent_hint") %></p>
+        </div>
+
+        <div class="rounded-lg bg-surface-inset p-3 text-xs text-secondary">
+          <strong class="text-primary"><%= t("zakat.categories.#{current.key}.name") %>:</strong>
+          <%= t("zakat.categories.#{current.key}.ruling") %>
+        </div>
+
+        <%= render DS::Button.new(text: t(".save"), type: :submit, full_width: true) %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

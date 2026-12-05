@@ -1,0 +1,19 @@
+<%# locals: (number:, title:, text:, value:, ok: nil, strong: false, formula: nil) %>
+<li class="flex items-start gap-3 py-3">
+  <span class="shrink-0 w-6 h-6 rounded-full <%= strong ? "bg-inverse text-inverse" : "bg-surface-inset text-primary" %> text-xs font-medium flex items-center justify-center"><%= number %></span>
+  <div class="grow min-w-0">
+    <p class="text-sm font-medium text-primary"><%= title %></p>
+    <p class="text-xs text-secondary"><%= text %></p>
+  </div>
+  <div class="shrink-0 text-end">
+    <p class="text-sm <%= strong ? "font-semibold" : "font-medium" %> text-primary privacy-sensitive flex items-center gap-1 justify-end">
+      <% unless ok.nil? %>
+        <%= icon(ok ? "circle-check" : "circle-x", size: "sm", class: ok ? "text-success" : "text-destructive") %>
+      <% end %>
+      <bdi><%= value %></bdi>
+    </p>
+    <% if formula %>
+      <p class="text-xs text-secondary privacy-sensitive"><bdi dir="ltr"><%= formula %></bdi></p>
+    <% end %>
+  </div>
+</li>

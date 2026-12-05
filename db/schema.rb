@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_010100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -3172,6 +3172,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
     t.index ["status"], name: "index_wise_items_on_status"
   end
 
+  create_table "zakat_account_settings", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id", null: false
+    t.string "category"
+    t.string "company_pays_zakat"
+    t.decimal "zakatable_percent", precision: 7, scale: 4
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_zakat_account_settings_on_account_id", unique: true
+  end
+
+  create_table "zakat_profiles", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "nisab_basis", default: "average", null: false
+    t.string "debt_deduction", default: "none", null: false
+    t.boolean "jewelry_wear_zakatable", default: false, null: false
+    t.string "calendar", default: "hijri", null: false
+    t.date "zakat_date"
+    t.decimal "gold_price_per_gram", precision: 19, scale: 4
+    t.decimal "silver_price_per_gram", precision: 19, scale: 4
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_zakat_profiles_on_user_id", unique: true
+  end
+
   add_foreign_key "account_providers", "accounts", on_delete: :cascade
   add_foreign_key "account_shares", "accounts"
   add_foreign_key "account_shares", "users"
@@ -3385,4 +3409,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
   add_foreign_key "weekly_cleanup_runs", "users", on_delete: :cascade
   add_foreign_key "wise_accounts", "wise_items", on_delete: :cascade
   add_foreign_key "wise_items", "families"
+  add_foreign_key "zakat_account_settings", "accounts", on_delete: :cascade
+  add_foreign_key "zakat_profiles", "users", on_delete: :cascade
 end

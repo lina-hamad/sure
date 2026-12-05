@@ -1,0 +1,25 @@
+<%# locals: (assessment:) %>
+<%= turbo_frame_tag "zakat-monthly-table" do %>
+  <% if assessment.needs_prices? %>
+    <p class="text-sm text-secondary"><%= t("zakat.show.result.needs_prices_hint") %></p>
+  <% else %>
+    <table class="w-full text-sm">
+      <thead class="text-secondary text-xs">
+        <tr>
+          <th class="text-start font-normal pb-2"><%= t("zakat.show.monthly.date") %></th>
+          <th class="text-end font-normal pb-2"><%= t("zakat.show.monthly.base") %></th>
+          <th class="text-end font-normal pb-2"><%= t("zakat.show.monthly.zakat") %></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-subdued">
+        <% assessment.monthly.reverse_each do |month| %>
+          <tr>
+            <td class="py-2 text-primary"><%= l(month.date, format: "%b %Y") %></td>
+            <td class="py-2 text-end privacy-sensitive <%= month.meets_nisab? ? "text-primary" : "text-subdued" %>"><%= month.base.format %></td>
+            <td class="py-2 text-end font-medium privacy-sensitive"><%= month.zakat_if_due.format %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+<% end %>

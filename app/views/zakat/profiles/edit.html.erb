@@ -1,0 +1,34 @@
+<%= render DS::Dialog.new do |dialog| %>
+  <% dialog.with_header(title: t("zakat.settings.title"), subtitle: t("zakat.settings.subtitle")) %>
+  <% dialog.with_body do %>
+    <%= styled_form_with model: @profile, url: zakat_profile_path, method: :patch, class: "space-y-5", id: "zakat-settings", data: { turbo_frame: "_top" } do |f| %>
+      <fieldset class="space-y-3">
+        <legend class="text-xs font-medium text-secondary mb-2"><%= t("zakat.settings.prices") %></legend>
+        <div class="grid grid-cols-2 gap-3">
+          <%= f.number_field :gold_price_per_gram, label: t("zakat.settings.gold_price", currency: Current.family.currency), step: "0.0001", min: 0 %>
+          <%= f.number_field :silver_price_per_gram, label: t("zakat.settings.silver_price", currency: Current.family.currency), step: "0.0001", min: 0 %>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-3">
+        <legend class="text-xs font-medium text-secondary mb-2"><%= t("zakat.settings.rulings") %></legend>
+        <div class="space-y-1">
+          <%= f.select :nisab_basis, ZakatProfile::NISAB_BASES.map { |k| [ t("zakat.settings.nisab_bases.#{k}"), k ] }, label: t("zakat.settings.nisab_basis") %>
+          <p class="text-xs text-secondary"><%= t("zakat.settings.nisab_hint") %></p>
+        </div>
+        <%= f.select :debt_deduction, ZakatProfile::DEBT_DEDUCTIONS.map { |k| [ t("zakat.settings.debt_deductions.#{k}"), k ] }, label: t("zakat.settings.debt_deduction") %>
+        <%= f.select :jewelry_wear_zakatable, [ [ t("zakat.settings.jewelry.false"), false ], [ t("zakat.settings.jewelry.true"), true ] ], label: t("zakat.settings.jewelry_label") %>
+      </fieldset>
+
+      <fieldset class="space-y-3">
+        <legend class="text-xs font-medium text-secondary mb-2"><%= t("zakat.settings.year") %></legend>
+        <div class="grid grid-cols-2 gap-3">
+          <%= f.select :calendar, ZakatProfile::CALENDARS.map { |k| [ t("zakat.settings.calendars.#{k}"), k ] }, label: t("zakat.settings.calendar") %>
+          <%= f.date_field :zakat_date, label: t("zakat.settings.zakat_date"), max: Date.current %>
+        </div>
+      </fieldset>
+
+      <%= render DS::Button.new(text: t("zakat.settings.save"), type: :submit, full_width: true) %>
+    <% end %>
+  <% end %>
+<% end %>

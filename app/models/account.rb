@@ -29,6 +29,7 @@ class Account < ApplicationRecord
   has_many :holding_lots
   has_many :holding_lot_disposals
   has_many :balances, dependent: :destroy
+  has_one :zakat_account_setting, dependent: :destroy
   has_many :recurring_transactions, dependent: :destroy
   has_many :goal_accounts, dependent: :destroy
   has_many :goals, through: :goal_accounts

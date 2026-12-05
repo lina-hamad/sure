@@ -1,0 +1,175 @@
+---
+ar:
+  zakat:
+    account_settings:
+      edit:
+        category: فئة الزكاة
+        company_pays:
+          "no": لا
+          unknown: لا أعرف
+          "yes": نعم
+        company_pays_hint: للأسهم والصناديق المقتناة للاستثمار طويل الأجل فقط. إن كانت الشركة أو الصندوق يزكّي عنك فلا شيء عليك.
+        company_pays_label: هل تدفع الشركة أو الصندوق الزكاة عنك؟
+        default: 'الافتراضي حسب نوع الحساب: %{category}'
+        save: حفظ
+        title: زكاة %{account}
+        use_default: استخدم الافتراضي
+        zakatable_percent: النسبة الزكوية من القيمة السوقية (٪)
+        zakatable_percent_hint: من تقرير زكاة الشركة. إن تركته فارغاً نقدّرها بـ 25٪.
+      update:
+        saved: حُفظت إجابات الزكاة لـ %{account}.
+    categories:
+      bonds:
+        name: سندات تقليدية
+        ruling: لا زكاة فيها لأنها دين. تخلّص من كامل الفوائد، وليست زكاة.
+      cash:
+        name: نقد
+        ruling: زكوي. النقد والحسابات الجارية والتوفير بأي عملة، ومنها المال المدّخر لحاجة، برصيدها يوم الزكاة.
+      crypto:
+        name: عملات رقمية
+        ruling: زكوية بقيمتها السوقية، للادخار كانت أو للتجارة.
+      debt:
+        name: دين عليك
+        ruling: يُخصم فقط إن اخترت خصم الديون.
+      gold_silver:
+        name: ذهب وفضة
+        ruling: زكوي بالقيمة السوقية. صناديق الذهب تُعامل كالذهب (قول مرجّح).
+      inheritance:
+        name: إرث لم يُقسم
+        ruling: لا زكاة فيه حتى يُقسم وتقبضه.
+      jewelry:
+        name: حلي للبس
+        ruling: لا يُحسب إلا إن جعلت حلي اللبس زكوياً في الإعدادات. حلي الادخار يُحسب ذهباً وفضة.
+      life_insurance:
+        name: ادخار التأمين على الحياة
+        ruling: لا زكاة فيه حتى تقبضه.
+      personal_use:
+        name: استعمال شخصي
+        ruling: لا زكاة في بيتك وسيارتك والأرض المدّخرة بلا نية بيع والعقار تحت الإنشاء.
+      receivable:
+        name: دين لك على غيرك
+        ruling: لا زكاة فيه على الدائن.
+      rental:
+        name: عقار مؤجّر
+        ruling: لا زكاة في قيمته. الأجرة تُزكّى ضمن نقدك.
+      restricted:
+        name: وديعة محجوزة
+        ruling: لا زكاة فيها ما دامت محجوزة. عند استردادها تنضم لنقدك.
+      retirement:
+        name: تقاعد وادخار مقيّد
+        ruling: لا زكاة فيه حتى تقبضه.
+      shares:
+        name: أسهم وصناديق للاستثمار طويل الأجل
+        ruling: النقد في الحساب يُحسب. الأسهم تُحسب فقط إن كانت الشركة لا تزكّي، بنسبتها الزكوية (تقديراً 25٪ من القيمة السوقية إن لم تُعرف).
+      term_deposit:
+        name: وديعة لأجل
+        ruling: لا زكاة فيها على المودِع ما دامت مقيّدة.
+      trade:
+        name: عروض تجارة
+        ruling: زكوية بالقيمة السوقية يوم الزكاة، لا بالقيمة الدفترية. البضاعة والأرض والعقار والسيارات المعروضة للبيع، وأسهم المضاربة.
+      unclassified:
+        name: يحتاج إجابتك
+        ruling: لا يُحسب حتى تختار فئته.
+    notices:
+      dispose_interest: عندك سندات تقليدية. تخلّص من كامل الفوائد التي قبضتها، وليست زكاة.
+      inheritance: الإرث الذي لم يُقسم لا زكاة فيه حتى يُقسم ويُقبض، ثم يزكّيه الورثة.
+      life_insurance: لا زكاة في ادخار التأمين على الحياة حتى تقبضه.
+      restricted_refund: عند استرداد الوديعة المحجوزة تنضم لنقدك. والأحوط (مجمع الفقه 143) إخراج زكاة سنة واحدة عنها.
+      retirement: لا زكاة في التقاعد والادخار المقيّد حتى تقبضه، ثم يبدأ حوله.
+      unclassified: بعض الحسابات تحتاج إجابتك قبل أن تُحسب. اضغط القلم بجانبها.
+    profiles:
+      update:
+        saved: حُفظت إعدادات الزكاة.
+    settings:
+      calendar: السنة
+      calendars:
+        gregorian: ميلادية (2.577٪)
+        hijri: هجرية (2.5٪)
+      debt_deduction: الديون التي عليك
+      debt_deductions:
+        full: تُخصم كاملة
+        none: لا تُخصم (منظمة الزكاة العالمية)
+      gold_price: الذهب، للغرام (%{currency})
+      jewelry:
+        "false": غير زكوي
+        "true": زكوي
+      jewelry_label: حلي المرأة للبس
+      nisab_basis: أساس النصاب
+      nisab_bases:
+        average: متوسط الذهب والفضة
+        gold: الذهب، 85 غ
+        silver: الفضة، 595 غ
+      nisab_hint: الذهب يناسب البلاد الغنية، والفضة تناسب البلاد الفقيرة، والمتوسط بينهما.
+      prices: أسعار اليوم
+      rulings: الأحكام
+      save: حفظ
+      silver_price: الفضة، للغرام (%{currency})
+      subtitle: اختياراتك أنت، ولا تؤثر على غيرك.
+      title: إعدادات الزكاة
+      year: حولك
+      zakat_date: يوم الزكاة
+    show:
+      accounts:
+        counted: تُحسب (%{number})
+        edit_for: تعديل إجابات الزكاة لـ %{account}
+        estimated: تقديراً 25٪
+        excluded: لا تُحسب (%{number})
+        hint: "%{counted} تُحسب، و%{excluded} لا تُحسب"
+        missing_rate: لا يوجد سعر صرف
+        of_balance: من %{balance}
+        title: حساباتك
+      disclaimer: مبني على أحكام منظمة الزكاة العالمية التي أقرّها شيخ المشروع. أداة للتخطيط؛ وللفتوى الملزمة اسأل أهل العلم.
+      figures:
+        base: مالك الزكوي
+        nisab: النصاب (%{basis})
+        rate: النسبة
+      monthly:
+        base: المال الزكوي
+        date: الشهر
+        loading: جارٍ التحميل…
+        text: كم تكون زكاتك لو انتهى حولك في كل شهر
+        title: شهراً بشهر
+        zakat: الزكاة
+      needs_answer: "%{number} حسابات تحتاج إجابتك قبل أن تُحسب. افتح «حساباتك» واضغط القلم."
+      notices:
+        hint: "%{number} تنبيهات عن حساباتك"
+        title: تنبيهات
+      result:
+        enter_prices: أدخل الأسعار
+        label: زكاتك في %{date}
+        needs_prices: أضف سعر الذهب والفضة اليوم
+        needs_prices_hint: نحتاجهما لنحسب النصاب.
+        status_below_nisab: غير واجبة، مالك دون النصاب
+        status_due: واجبة، مضى حول كامل فوق النصاب
+        status_hawl_pending: لم تجب بعد، لم يكتمل الحول
+      settings: الإعدادات
+      steps:
+        base:
+          text: ما هو زكوي فقط
+          title: ما يُحسب
+        collect:
+          text: "%{number} حساباً، بعملة %{currency}"
+          title: أموالك
+        debts:
+          full: تُخصم كاملة (%{total})
+          none: لا تُخصم (منظمة الزكاة العالمية)
+          title: الديون
+        due:
+          gregorian: سنة ميلادية، %{rate}
+          hijri: سنة هجرية، %{rate}
+          title: الزكاة
+        hawl:
+          complete: مكتمل
+          incomplete: غير مكتمل
+          text: فوق النصاب في أول الحول (%{start}، %{start_base}) وآخره
+          title: الحول
+        hint: ست خطوات من حساباتك إلى زكاتك
+        nisab:
+          basis_average: متوسط 85 غ ذهب و595 غ فضة
+          basis_gold: قيمة 85 غ من الذهب
+          basis_silver: قيمة 595 غ من الفضة
+          title: النصاب
+        title: كيف حسبناها
+      subtitle: محسوبة من حساباتك، خطوة بخطوة.
+      title: الزكاة
+      zakat_date: يوم الزكاة
